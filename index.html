@@ -671,7 +671,11 @@ chat:[
 ],
 chatSeen:{ master:0, slave:0 }, chatSystem:true, shareTelegram:"", shareTemplate:SHARE_TEMPLATE,
 onboarding:[
-{ id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true }
+{ id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true },
+{ id:"pass", kind:"password", description:"Imposta la password del tuo account", points:10, status:"pending", required:true },
+{ id:101, kind:"task", description:"Scrivi un messaggio di buongiorno al Master", points:5, status:"pending", required:false },
+{ id:102, kind:"task", description:"Prepara un caffè o un tè per il Master", points:5, status:"pending", required:false },
+{ id:103, kind:"task", description:"Metti in ordine una stanza della casa", points:8, status:"pending", required:false }
 ],
 toys:[
 { id:1, name:"Collare", points:20 }, { id:2, name:"Mascherina", points:25 },
