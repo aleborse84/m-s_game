@@ -171,7 +171,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 .quote-name { display:block; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--brass); margin-bottom:.1rem; }
 .quote-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.75rem; line-height:1.4; color:var(--muted); word-break:break-word; }
 .msg-flash { animation:msgFlash 1.5s ease; }
-@keyframes msgFlash { 0%,100%{ box-shadow:0 0 0 0 transparent; } 12%,55%{ box-shadow:0 0 0 2px var(--brass), 0 0 28px -6px var(--brass); } }
+@keyframes msgFlash { 0%,100% { box-shadow:0 0 0 0 transparent; } 12%,55% { box-shadow:0 0 0 2px var(--brass), 0 0 28px -6px var(--brass); } }
 .toast { display:flex; align-items:center; gap:.6rem; padding:.8rem 1.1rem; background:var(--card); border:1px solid var(--line-strong); border-radius:.9rem; box-shadow:var(--card-shadow); font-size:.85rem; animation:toastIn .25s ease; }
 .toast-ok { border-left:3px solid var(--ok); }
 .toast-err { border-left:3px solid var(--blood-bright); }
@@ -190,7 +190,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 .fade-in { animation:fadeIn .35s ease; }
 @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
-/* ===== FIX ZOOM MOBILE: campi a 16px su smartphone/touch (iOS non zooma più al focus) ===== */
+/* ===== FIX ZOOM MOBILE: campi a 16px su smartphone/touch ===== */
 html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 button, .btn, .icon-btn, .chip, .link-btn, .link-danger, .swatch, .name-edit-btn, a, label { touch-action:manipulation; }
 @media (max-width: 640px), (pointer: coarse) {
@@ -228,7 +228,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="flex justify-center mb-4"><svg width="52" height="52" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="27" r="15" stroke="var(--brass)" stroke-width="5"/></svg></div>
 <p class="label text-center mb-2">M&S Game</p>
 <h1 class="font-display text-3xl t-brass text-center mb-2">Entra nella stanza</h1>
-<p class="text-center t-faint text-sm mb-5">Inserisci il codice di 6 caratteri.</p>
+<p class="text-center t-faint text-sm mb-5">Inserisci il codice di 6 caratteri. Non serve nessuna password.</p>
 <div id="join-error" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)"><p id="join-error-text" class="text-xs t-blood font-medium"></p></div>
 <label class="label block mb-2">Codice Stanza</label>
 <input id="join-code" type="text" class="input mb-5 text-center text-2xl tracking-widest font-display uppercase" placeholder="ABC123" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" />
@@ -284,7 +284,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="flex justify-center mb-4"><div class="gate-ring w-16 h-16 rounded-full flex items-center justify-center" style="border:2px solid var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
 <h2 class="font-display text-2xl t-brass mb-2">Il gioco è sigillato</h2>
 <p class="t-muted text-sm mb-1">La Schiava deve completare almeno una azione iniziale.</p>
-<p class="t-faint text-xs mb-4">Le azioni obbligatorie sono nome, colore e password.</p>
+<p class="t-faint text-xs mb-4">L'azione obbligatoria è nome e colore. L'accesso è già garantito dal codice stanza.</p>
 <div class="flex justify-center mb-4"><span id="gate-progress" class="chip chip-brass num"></span></div>
 <button id="gate-name-btn" data-slave-only onclick="startSystemAction('name')" class="btn btn-primary w-full">Imposta nome e colore</button>
 <button id="gate-switch-btn" data-master-only onclick="switchToSlave()" class="btn btn-primary w-full">Passa all'account della Schiava</button>
@@ -392,9 +392,10 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6">
 <div class="flex items-center gap-4 mb-5"><span id="account-ring" class="avatar-ring" style="width:3.2rem;height:3.2rem"><span id="account-avatar" class="font-display text-xl">M</span></span><div class="min-w-0"><p id="account-name" class="font-display text-xl truncate">Master</p><p id="account-role" class="text-xs t-faint">Amministratore</p></div></div>
-<div id="account-pass-status" class="surface rounded-xl px-4 py-3 mb-4 text-xs"></div>
+<div id="account-pass-status" data-master-only class="surface rounded-xl px-4 py-3 mb-4 text-xs"></div>
+<div id="account-code-note" data-slave-only class="surface rounded-xl px-4 py-3 mb-4 text-xs"></div>
 <div class="space-y-3">
-<button id="account-pass-btn" onclick="openPasswordModal()" class="btn btn-brass btn-sm w-full">Cambia la mia password</button>
+<button id="account-pass-btn" data-master-only onclick="openPasswordModal()" class="btn btn-brass btn-sm w-full">Cambia la mia password</button>
 <button data-slave-only onclick="closeAccountModal(); openNameModal()" class="btn btn-ghost btn-sm w-full">Cambia nome e colore</button>
 <button data-master-only onclick="closeAccountModal(); openSettings()" class="btn btn-ghost btn-sm w-full">Apri le Impostazioni</button>
 <button onclick="doLogout()" class="btn btn-refuse btn-sm w-full">Esci dall'account</button>
@@ -403,15 +404,15 @@ input, select, textarea, .input { font-size:16px !important; }
 </div>
 </div>
 </div>
-<!-- PASSWORD MODAL -->
+<!-- PASSWORD MODAL (solo Master, account Firebase) -->
 <div id="password-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closePasswordModal()">
 <div id="password-card" class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6">
-<h2 id="password-title" class="font-display text-xl t-blood mb-1">Password</h2>
+<h2 id="password-title" class="font-display text-xl t-blood mb-1">Password Master</h2>
 <p id="password-hint" class="text-xs t-faint mb-4"></p>
-<label class="label block mb-2">Nuova password</label><input id="new-pass" type="password" class="input mb-3" placeholder="Almeno 4 caratteri" autocomplete="new-password" />
+<label class="label block mb-2">Nuova password</label><input id="new-pass" type="password" class="input mb-3" placeholder="Almeno 6 caratteri" autocomplete="new-password" />
 <label class="label block mb-2">Conferma password</label><input id="confirm-pass" type="password" class="input mb-4" placeholder="Ripeti la password" autocomplete="new-password" />
-<div class="flex gap-3"><button onclick="savePassword()" class="btn btn-primary btn-sm flex-1">Salva</button><button onclick="closePasswordModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
+<div class="flex gap-3"><button id="password-save-btn" onclick="savePassword()" class="btn btn-primary btn-sm flex-1">Salva</button><button onclick="closePasswordModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
 </div>
 </div>
 </div>
@@ -532,7 +533,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div id="ob-admin-status" class="card p-4 mb-6 flex items-center justify-between gap-3 flex-wrap"></div>
 <div id="onboarding-list" class="space-y-3 mb-6"></div>
 <div class="card p-5">
-<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">5/5</span></div>
+<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">4/5</span></div>
 <input type="hidden" id="edit-ob-id" value="" />
 <div class="flex flex-col sm:flex-row gap-3"><input id="new-ob-desc" placeholder="Descrizione" class="input flex-1" /><input id="new-ob-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div>
 <label class="flex items-center gap-3 mt-3 cursor-pointer"><input type="checkbox" id="new-ob-required" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm t-muted">Obbligatoria</span></label>
@@ -579,7 +580,7 @@ input, select, textarea, .input { font-size:16px !important; }
 </div>
 <div id="admin-accounts" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Account</h2>
-<p class="t-faint text-sm mb-6">Due profili. Qui il Master cambia nomi, colori e password. Se il Master modifica il profilo della Schiava, lei non perde punti; se lo cambia lei dopo la prima impostazione, costa 3 punti.</p>
+<p class="t-faint text-sm mb-6">Due profili. Il Master accede con email e password; la Schiava entra solo con il codice stanza, quindi non ha nessuna password. Qui il Master cambia nomi e colori: se modifica il profilo della Schiava lei non perde punti, se lo cambia lei dopo la prima impostazione costa 3 punti.</p>
 <div id="accounts-list" class="space-y-4 mb-6"></div>
 <div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
 </div>
@@ -610,7 +611,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <!-- FIREBASE SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 const firebaseConfig = {
 apiKey: "AIzaSyBudoKHGcu91unZX6x_17JuU2gjG3YsB2U",
@@ -633,17 +634,17 @@ Categoria: {categoria} · {punti} pt{toy}{nota}
 const SHARE_TOKENS = ["gioco","schiava","master","stato","azione","categoria","punti","bonus","toy","scadenza","nota","data"];
 const DEFAULT_COLORS = { master:"#c1121f", slave:"#c9a962" };
 const COLOR_PRESETS = ["#c1121f","#e5383b","#7f0d16","#ff3d81","#c9a962","#e6cf9a","#ff9f1c","#8a6d3b","#4ade80","#2f6f5e","#9ec9b8","#2aabee","#7c5cff","#a1a1aa"];
+const NAME_ACTION_TEMPLATE = { id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true };
 const defaultData = {
 masterName:"Master", slaveName:"Schiava",
-accounts:{ master:{pass:"",set:false,color:DEFAULT_COLORS.master}, slave:{pass:"",set:false,color:DEFAULT_COLORS.slave} },
+accounts:{ master:{color:DEFAULT_COLORS.master}, slave:{color:DEFAULT_COLORS.slave} },
 points:0, theme:"dark", paused:false, pausedAt:null, unlocked:false, nameSet:false, friends:[],
 chat:[
 { id:"seed-1", sender:"system", text:"Chat interna attivata.", date:Date.now()-1000*60*62, kind:"text" }
 ],
 chatSeen:{ master:0, slave:0 }, chatSystem:true, shareTelegram:"", shareTemplate:SHARE_TEMPLATE,
 onboarding:[
-{ id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true },
-{ id:"pass", kind:"password", description:"Imposta la password del tuo account", points:10, status:"pending", required:true },
+{ ...NAME_ACTION_TEMPLATE },
 { id:101, kind:"task", description:"Scrivi un messaggio di buongiorno al Master", points:5, status:"pending", required:false },
 { id:102, kind:"task", description:"Prepara un caffè o un tè per il Master", points:5, status:"pending", required:false },
 { id:103, kind:"task", description:"Metti in ordine una stanza della casa", points:8, status:"pending", required:false }
@@ -702,7 +703,6 @@ const nameOf = r => r === "master" ? data.masterName : r === "slave" ? data.slav
 const initialOf = r => (nameOf(r) || "?").trim().charAt(0).toUpperCase();
 const senderColor = s => (s === "master" || s === "slave") ? accountColor(s) : "var(--faint)";
 const nameAction = () => data.onboarding.find(a => a.kind === "name");
-const passAction = () => data.onboarding.find(a => a.kind === "password");
 const fmtDate = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 const fmtDateTime = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const fmtTime = ts => new Date(ts).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
@@ -711,8 +711,6 @@ function generateRoomCode() { return Math.random().toString(36).substring(2, 8).
 function swatchHtml(handler, current){ return COLOR_PRESETS.map(c=>`<button type="button" data-color="${c}" onclick="${handler}('${c}')" class="swatch ${c.toLowerCase()===String(current).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join(""); }
 function markSwatches(id,color){ const box=$(id); if(!box)return; [...box.children].forEach(b=>b.classList.toggle("swatch-on", b.dataset.color===String(color).toLowerCase())); }
 function obStats(){ return { total:data.onboarding.length, completed:data.onboarding.filter(a=>a.status==="completed").length, refused:data.onboarding.filter(a=>a.status==="refused").length, pending:data.onboarding.filter(a=>a.status==="pending").length }; }
-function resolveTags(text){ const toys=[]; const out=String(text).replace(/\{amica\}/gi,()=>pick(data.friends)||"{amica}").replace(/\{toy\}/gi,()=>{const t=pick(data.toys); if(!t)return"{toy}"; if(!toys.some(x=>x.id===t.id))toys.push({id:t.id,name:t.name,points:t.points}); return t.name;}); return {text:out,toys}; }
-function mergeToys(...lists){ const out=[]; lists.flat().forEach(t=>{if(t&&!out.some(x=>x.id===t.id))out.push({id:t.id,name:t.name,points:t.points});}); return out; }
 function toyBonus(a){ return (a.toys||[]).filter(t=>(a.usedToys||[]).includes(t.id)).reduce((s,t)=>s+t.points,0); }
 function romanize(n){ const map=[[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for(const [v,sym] of map){while(n>=v){s+=sym;n-=v;}} return s||'I'; }
 function timeLeft(ms){ const m=Math.max(1,Math.ceil(ms/60000)); if(m<60)return m+" min"; return Math.floor(m/60)+" h "+(m%60)+" min"; }
@@ -728,12 +726,49 @@ const div=document.createElement("div"); div.className="toast toast-"+type; div.
 if(actionLabel&&actionFn){ const b=document.createElement("button"); b.className="toast-action"; b.textContent=actionLabel; b.onclick=()=>{actionFn();div.classList.add("hide");setTimeout(()=>div.remove(),300);}; div.appendChild(b); }
 $("toasts").appendChild(div); setTimeout(()=>div.classList.add("hide"),actionLabel?5200:2600); setTimeout(()=>div.remove(),actionLabel?5600:3000);
 }
-function shake(id){ const el=$(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+function shake(id){ const el=$(id); if(!el)return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 // DB SYNC
 async function saveData() {
 if (!currentGameId || !data) return;
 try { await set(ref(db, 'games/' + currentGameId), data); }
 catch (e) { toast("Errore salvataggio: " + e.message, "err"); }
+}
+// Migrazione: rimuove definitivamente ogni residuo della password della Schiava
+function migrateData() {
+let changed = false;
+if (!Array.isArray(data.onboarding)) { data.onboarding = JSON.parse(JSON.stringify(defaultData.onboarding)); changed = true; }
+const kept = data.onboarding.filter(a => a && a.kind !== "password");
+if (kept.length !== data.onboarding.length) { data.onboarding = kept; changed = true; }
+if (!data.onboarding.some(a => a.kind === "name")) {
+data.onboarding.unshift({ ...NAME_ACTION_TEMPLATE, status: data.nameSet ? "completed" : "pending" });
+changed = true;
+}
+if (!Array.isArray(data.toys)) { data.toys = defaultData.toys; changed = true; }
+if (!Array.isArray(data.categories)) { data.categories = defaultData.categories; changed = true; }
+if (!Array.isArray(data.ranks) || !data.ranks.length) { data.ranks = defaultData.ranks; changed = true; }
+if (!Array.isArray(data.pending)) { data.pending = []; changed = true; }
+if (!Array.isArray(data.history)) { data.history = []; changed = true; }
+if (!Array.isArray(data.friends)) { data.friends = []; changed = true; }
+if (!Array.isArray(data.chat)) { data.chat = []; changed = true; }
+if (!data.chatSeen || typeof data.chatSeen !== "object") { data.chatSeen = { master:0, slave:0 }; changed = true; }
+if (!data.accounts || typeof data.accounts !== "object") { data.accounts = { master:{color:DEFAULT_COLORS.master}, slave:{color:DEFAULT_COLORS.slave} }; changed = true; }
+["master","slave"].forEach(role => {
+const a = data.accounts[role];
+if (!a || typeof a !== "object") { data.accounts[role] = { color: DEFAULT_COLORS[role] }; changed = true; return; }
+if ("pass" in a) { delete a.pass; changed = true; }
+if ("set" in a) { delete a.set; changed = true; }
+if (!validHex(a.color)) { a.color = DEFAULT_COLORS[role]; changed = true; }
+});
+if (typeof data.points !== "number") { data.points = 0; changed = true; }
+if (!data.masterName) { data.masterName = "Master"; changed = true; }
+if (!data.slaveName) { data.slaveName = "Schiava"; changed = true; }
+if (typeof data.unlocked !== "boolean") { data.unlocked = false; changed = true; }
+if (typeof data.nameSet !== "boolean") { data.nameSet = false; changed = true; }
+if (typeof data.paused !== "boolean") { data.paused = false; changed = true; }
+if (typeof data.chatSystem !== "boolean") { data.chatSystem = true; changed = true; }
+if (typeof data.shareTemplate !== "string") { data.shareTemplate = SHARE_TEMPLATE; changed = true; }
+if (typeof data.shareTelegram !== "string") { data.shareTelegram = ""; changed = true; }
+return changed;
 }
 function connectToGame(gameId, role) {
 currentGameId = gameId;
@@ -756,28 +791,10 @@ showSlaveJoin();
 return;
 }
 data = snapshot.val();
-// Migrate data structure
-if (!Array.isArray(data.onboarding)) data.onboarding = defaultData.onboarding;
-if (!Array.isArray(data.toys)) data.toys = defaultData.toys;
-if (!Array.isArray(data.categories)) data.categories = defaultData.categories;
-if (!Array.isArray(data.ranks) || !data.ranks.length) data.ranks = defaultData.ranks;
-if (!Array.isArray(data.pending)) data.pending = [];
-if (!Array.isArray(data.history)) data.history = [];
-if (!Array.isArray(data.friends)) data.friends = [];
-if (!Array.isArray(data.chat)) data.chat = [];
-if (!data.accounts) data.accounts = defaultData.accounts;
-if (!data.accounts.master) data.accounts.master = {pass:"",set:false,color:DEFAULT_COLORS.master};
-if (!data.accounts.slave) data.accounts.slave = {pass:"",set:false,color:DEFAULT_COLORS.slave};
-if (!data.chatSeen || typeof data.chatSeen !== "object") data.chatSeen = { master:0, slave:0 };
-if (typeof data.points !== "number") data.points = 0;
-if (!data.masterName) data.masterName = "Master";
-if (!data.slaveName) data.slaveName = "Schiava";
-if (typeof data.unlocked !== "boolean") data.unlocked = false;
-if (typeof data.nameSet !== "boolean") data.nameSet = false;
-if (typeof data.paused !== "boolean") data.paused = false;
-if (typeof data.chatSystem !== "boolean") data.chatSystem = true;
+const changed = migrateData();
 applyTheme();
 renderAll();
+if (changed) saveData();
 }, (error) => {
 toast("Errore: " + error.message, "err");
 });
@@ -811,11 +828,8 @@ $("auth-error").classList.add("hidden");
 if (!email || !pass) { $("auth-error-text").textContent="Compila email e password."; $("auth-error").classList.remove("hidden"); shake("auth-card"); return; }
 $("auth-submit-btn").disabled = true;
 try {
-if (isRegistering) {
-await createUserWithEmailAndPassword(fbAuth, email, pass);
-} else {
-await signInWithEmailAndPassword(fbAuth, email, pass);
-}
+if (isRegistering) await createUserWithEmailAndPassword(fbAuth, email, pass);
+else await signInWithEmailAndPassword(fbAuth, email, pass);
 } catch (error) {
 $("auth-error-text").textContent = authErrorMessage(error);
 $("auth-error").classList.remove("hidden");
@@ -838,11 +852,8 @@ if (user) {
 showRoomsList(user.uid);
 } else {
 const savedGameId = localStorage.getItem('ms_slave_gameId');
-if (savedGameId) {
-connectToGame(savedGameId, 'slave');
-} else {
-showMasterAuth();
-}
+if (savedGameId) connectToGame(savedGameId, 'slave');
+else showMasterAuth();
 }
 });
 function showRoomsList(uid) {
@@ -867,15 +878,14 @@ Object.keys(rooms).forEach(code => {
 const div = document.createElement("div");
 div.className = "card p-4 flex justify-between items-center gap-3";
 div.innerHTML = `
-<div>
+<div class="min-w-0">
 <p class="font-display text-lg t-brass tracking-widest">${esc(code)}</p>
 <p class="text-xs t-faint">Creata ${fmtDate(rooms[code].createdAt)}</p>
 </div>
-<div class="flex gap-2">
+<div class="flex gap-2 shrink-0">
 <button onclick="connectToGame('${esc(code)}', 'master')" class="btn btn-brass btn-sm">Entra</button>
 <button onclick="deleteRoom('${esc(code)}', '${esc(uid)}')" class="btn btn-refuse btn-sm">Elimina</button>
-</div>
-`;
+</div>`;
 list.appendChild(div);
 });
 });
@@ -890,7 +900,7 @@ try {
 await set(ref(db, 'games/' + code), newRoomData);
 await update(ref(db, 'users/' + user.uid + '/rooms/' + code), { createdAt: Date.now() });
 connectToGame(code, 'master');
-toast("Stanza creata!", "ok");
+toast("Stanza creata! Codice " + code, "ok");
 } catch (e) {
 toast("Errore: " + e.message, "err");
 }
@@ -946,9 +956,8 @@ $("join-code").disabled = true;
 $("join-submit-btn").disabled = true;
 try {
 const snap = await get(ref(db, 'games/' + code));
-if (snap.exists()) {
-connectToGame(code, 'slave');
-} else {
+if (snap.exists()) connectToGame(code, 'slave');
+else {
 $("join-error-text").textContent="Stanza non trovata. Controlla il codice con il Master.";
 $("join-error").classList.remove("hidden");
 shake("join-card");
@@ -1051,10 +1060,10 @@ $("ob-sub").textContent = locked ? "Completa almeno una azione per sbloccare tut
 $("ob-stats").innerHTML = `<span class="chip chip-ok num">${stats.completed} completate</span><span class="chip num">${stats.refused} rifiutate</span><span class="chip chip-brass num">${stats.pending} in attesa</span>`;
 if (locked) $("gate-progress").textContent = stats.completed + " di " + stats.total + " completate · ne basta una";
 $("onboarding-list-card").innerHTML = pending.map(a => {
-const sys = a.kind !== "task";
+const sys = a.kind === "name";
 let actions;
 if (sys) {
-actions = currentUserRole === "slave" ? `<button onclick="startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">${a.kind === "name" ? "Imposta nome e colore" : "Imposta la password"}</button>` : `<button onclick="switchToSlave()" class="btn btn-brass btn-sm flex-1">Passa alla Schiava</button>`;
+actions = currentUserRole === "slave" ? `<button onclick="startSystemAction('name')" class="btn btn-primary btn-sm flex-1">Imposta nome e colore</button>` : `<button onclick="switchToSlave()" class="btn btn-brass btn-sm flex-1">Passa alla Schiava</button>`;
 } else {
 actions = `<button onclick="completeOnboarding('${a.id}')" class="btn btn-ok btn-sm flex-1">Completata</button>` + (a.required ? "" : `<button onclick="refuseOnboarding('${a.id}')" class="btn btn-refuse btn-sm flex-1">Rifiuta · −2</button>`);
 }
@@ -1075,7 +1084,7 @@ if (after.points > before.points) toast("Nuovo grado: " + after.name, "ok");
 }
 window.startSystemAction = (kind) => {
 if (currentUserRole !== "slave") { toast("Questa azione la completa la Schiava", "info"); return; }
-if (kind === "name") openNameModal(); else openPasswordModal("slave");
+if (kind === "name") openNameModal();
 };
 window.updateSlavePreview = () => {
 const name = ($("name-input").value.trim() || "Schiava");
@@ -1218,7 +1227,7 @@ toast("Azione iniziale salvata", "ok");
 function deleteOnboarding(id) {
 const idx = data.onboarding.findIndex(x => String(x.id) === String(id));
 if (idx === -1) return;
-if (data.onboarding[idx].kind !== "task") { toast("Le azioni di sistema non si possono eliminare", "err"); return; }
+if (data.onboarding[idx].kind !== "task") { toast("L'azione nome e colore non si può eliminare", "err"); return; }
 const [removed] = data.onboarding.splice(idx, 1);
 saveData();
 toast("Azione iniziale eliminata", "info", "Ripristina", () => {
@@ -1311,10 +1320,7 @@ renderReplyBar(); return;
 let html = '<div class="max-w-3xl mx-auto">', lastDay = "";
 list.forEach(m => {
 const key = new Date(m.date).toDateString();
-if (key !== lastDay) {
-lastDay = key;
-html += `<div class="day-sep"><span>${esc(dayLabel(m.date))}</span></div>`;
-}
+if (key !== lastDay) { lastDay = key; html += `<div class="day-sep"><span>${esc(dayLabel(m.date))}</span></div>`; }
 const rc = counts[m.id] || 0;
 const repliesChip = rc ? `<button onclick="jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs">↩ ${rc}</button>` : "";
 if (m.sender === "system") {
@@ -1350,11 +1356,10 @@ ta.placeholder = "Rispondi a " + nameOf(replyTarget.sender) + "…";
 }
 window.jumpToMessage = (id) => {
 const el = document.querySelector(`[data-msg-id="${id}"]`);
-if (el) {
+if (!el) return;
 el.scrollIntoView({ block: "center", behavior: "smooth" });
 const b = el.querySelector(".bubble, .bubble-system");
 if (b) { b.classList.add("msg-flash"); setTimeout(() => b.classList.remove("msg-flash"), 1600); }
-}
 };
 window.copyChatMessage = async (id) => {
 const m = data.chat.find(x => x.id === id);
@@ -1470,10 +1475,7 @@ else if (historySort === "gain") list = list.slice().sort((a, b) => b.pointsChan
 else list = list.slice().sort((a, b) => a.pointsChange - b.pointsChange);
 $("history-count").textContent = list.length + (list.length === 1 ? " voce" : " voci");
 const box = $("history-list");
-if (!list.length) {
-box.innerHTML = `<p class='t-faint text-sm italic text-center py-8'>Nessuna voce</p>`;
-return;
-}
+if (!list.length) { box.innerHTML = `<p class='t-faint text-sm italic text-center py-8'>Nessuna voce</p>`; return; }
 box.innerHTML = list.map(h => {
 const positive = h.pointsChange >= 0, accent = positive ? "var(--ok)" : "var(--blood-bright)";
 return `<div class="card led-card p-4 flex justify-between items-start gap-3" style="border-left:2px solid ${accent}">
@@ -1559,8 +1561,7 @@ $("admin-chat-count").textContent = data.chat.length;
 $("admin-lock-banner").classList.toggle("hidden", !!data.unlocked);
 renderOnboardingAdmin();
 renderAccountsAdmin();
-const sel = $("action-category");
-const prevCat = sel.value;
+const sel = $("action-category"), prevCat = sel.value;
 sel.innerHTML = data.categories.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
 if ([...sel.options].some(o => o.value === prevCat)) sel.value = prevCat;
 sel.onchange = () => { const o = sel.selectedOptions[0]; if (o) $("action-points").value = o.dataset.points; };
@@ -1647,7 +1648,7 @@ const stats = obStats();
 $("ob-admin-status").innerHTML = data.unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
 $("ob-count").textContent = data.onboarding.length + "/5";
 $("onboarding-list").innerHTML = data.onboarding.map(a => {
-const sys = a.kind !== "task";
+const sys = a.kind === "name";
 const chip = a.status === "completed" ? '<span class="chip chip-ok">Completata</span>' : a.status === "refused" ? '<span class="chip chip-blood">Rifiutata</span>' : '<span class="chip">In attesa</span>';
 return `
 <div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
@@ -1669,12 +1670,14 @@ ${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">
 }
 function renderAccountsAdmin() {
 const rows = [
-{ role: "master", desc: "Vede le Impostazioni, assegna azioni, governa il gioco." },
-{ role: "slave", desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni." }
+{ role:"master", desc:"Vede le Impostazioni, assegna azioni, governa il gioco.", access:"Accesso con email e password" },
+{ role:"slave", desc:"Vede card, storico e chat, cambia nome e colore, documenta le azioni.", access:"Entra con il codice stanza" }
 ];
 $("accounts-list").innerHTML = rows.map(r => {
-const acc = data.accounts[r.role], col = accountColor(r.role);
+const col = accountColor(r.role);
 const swatches = COLOR_PRESETS.map(c => `<button type="button" data-color="${c}" onclick="pickAccountColor('${r.role}','${c}')" class="swatch ${c.toLowerCase()===String(col).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join("");
+const accessChip = r.role === "master" ? '<span class="chip chip-ok">Email + password</span>' : '<span class="chip chip-brass">Solo codice stanza</span>';
+const passBtn = r.role === "master" ? `<button onclick="openPasswordModal()" class="btn btn-ghost btn-sm">Cambia password</button>` : "";
 return `
 <div class="card p-5">
 <div class="flex items-center gap-4 flex-wrap mb-4">
@@ -1682,7 +1685,7 @@ return `
 <div class="min-w-0 flex-1">
 <p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p>
 <p class="text-xs t-faint mb-1">${r.desc}</p>
-${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}
+${accessChip}
 </div>
 </div>
 <label class="label block mb-2">Nome</label>
@@ -1695,8 +1698,7 @@ ${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="
 </div>
 <div class="flex gap-3 flex-wrap">
 <button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>
-<button onclick="openPasswordModal('${r.role}')" class="btn btn-ghost btn-sm">${acc.set ? "Cambia password" : "Imposta password"}</button>
-<button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button>
+${passBtn}
 </div>
 </div>`;
 }).join("");
@@ -1740,32 +1742,6 @@ pushSystem("✎ Il Master ha aggiornato il profilo di " + val + ": " + parts.joi
 saveData();
 toast("Profilo aggiornato", "ok");
 }
-function deleteAccountPassword(role) {
-if (currentUserRole !== "master") { toast("Solo il Master", "err"); return; }
-const acc = data.accounts[role];
-if (!acc.set) { toast("Nessuna password", "info"); return; }
-const msg = role === "slave" ? "Eliminare password Schiava?" : "Eliminare password Master?";
-if (!confirm(msg)) return;
-data.accounts[role].pass = "";
-data.accounts[role].set = false;
-if (role === "slave") {
-const pa = passAction();
-if (pa) pa.status = "pending";
-}
-pushSystem("🔓 Il Master ha eliminato la password di " + nameOf(role) + ".");
-saveData();
-toast("Password eliminata", "info");
-}
-function hashPass(s) {
-let h = 0x811c9dc5, g = 0x01000193;
-const str = "ms-game::" + String(s);
-for (let i = 0; i < str.length; i++) {
-h ^= str.charCodeAt(i);
-h = Math.imul(h, 0x01000193) >>> 0;
-g = (Math.imul(g ^ str.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
-}
-return ("00000000" + h.toString(16)).slice(-8) + ("00000000" + g.toString(16)).slice(-8);
-}
 window.openAccountModal = () => {
 if (!currentUserRole) return;
 const col = accountColor(currentUserRole);
@@ -1775,50 +1751,49 @@ $("account-avatar").textContent = initialOf(currentUserRole);
 $("account-name").textContent = nameOf(currentUserRole);
 $("account-name").style.color = col;
 $("account-role").textContent = currentUserRole === "master" ? "Amministratore" : "Schiava";
-$("account-pass-status").innerHTML = data.accounts[currentUserRole].set ? '<span class="t-ok">Password impostata.</span>' : '<span class="t-brass">Nessuna password.</span>';
-$("account-pass-btn").textContent = data.accounts[currentUserRole].set ? "Cambia la mia password" : "Imposta la mia password";
+if (currentUserRole === "master") {
+const em = fbAuth.currentUser && fbAuth.currentUser.email ? fbAuth.currentUser.email : "account email";
+$("account-pass-status").innerHTML = '<span class="t-ok">Accesso con email e password.</span><br><span class="t-faint">' + esc(em) + '</span>';
+} else {
+$("account-code-note").innerHTML = '<span class="t-brass">Entri con il codice stanza <b class="num">' + esc(currentGameId || "") + '</b>.</span><br><span class="t-faint">Nessuna password richiesta.</span>';
+}
 $("account-modal").classList.remove("hidden");
 updateRoleUI();
 };
 window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
-let passTargetRole = null;
-function openPasswordModal(role) {
-passTargetRole = role || currentUserRole;
-if (!passTargetRole) return;
+function openPasswordModal() {
+if (currentUserRole !== "master") { toast("La Schiava entra con il codice stanza: nessuna password", "info"); return; }
+if (!fbAuth.currentUser) { toast("Accedi come Master", "err"); return; }
 closeAccountModal();
-const acc = data.accounts[passTargetRole];
-$("password-title").textContent = "Password di " + nameOf(passTargetRole);
-$("password-hint").textContent = !acc.set ? "Prima impostazione." : "Scegli una nuova password (almeno 4 caratteri).";
+$("password-title").textContent = "Password Master";
+$("password-hint").textContent = "Cambia la password del tuo account email (" + (fbAuth.currentUser.email || "") + "). Almeno 6 caratteri.";
 $("new-pass").value = "";
 $("confirm-pass").value = "";
 $("password-modal").classList.remove("hidden");
 setTimeout(() => { $("new-pass").focus(); }, 30);
 }
-function closePasswordModal() {
-$("password-modal").classList.add("hidden");
-passTargetRole = null;
-}
-function savePassword() {
-if (!passTargetRole) return;
+function closePasswordModal() { $("password-modal").classList.add("hidden"); }
+async function savePassword() {
+if (currentUserRole !== "master" || !fbAuth.currentUser) { closePasswordModal(); return; }
 const a = $("new-pass").value, b = $("confirm-pass").value;
-if (a.length < 4) { toast("Almeno 4 caratteri", "err"); shake("password-card"); return; }
+if (a.length < 6) { toast("Almeno 6 caratteri", "err"); shake("password-card"); return; }
 if (a !== b) { toast("Le password non coincidono", "err"); shake("password-card"); return; }
-const role = passTargetRole, first = !data.accounts[role].set;
-data.accounts[role].pass = hashPass(a);
-data.accounts[role].set = true;
+const btn = $("password-save-btn");
+btn.disabled = true;
+try {
+await updatePassword(fbAuth.currentUser, a);
 closePasswordModal();
-if (role === "slave" && first) {
-const pa = passAction();
-if (pa && pa.status === "pending") completeOnboarding(pa.id);
-else {
-pushSystem("🔒 " + data.slaveName + " ha impostato la password.");
-saveData();
-}
-toast("Password impostata", "ok");
-} else {
-pushSystem("🔒 Password di " + nameOf(role) + " aggiornata.");
-saveData();
+pushSystem("🔒 Il Master ha aggiornato la password del proprio account.");
+await saveData();
 toast("Password aggiornata", "ok");
+} catch (e) {
+const c = (e && e.code) || "";
+if (c.includes("requires-recent-login")) toast("Per sicurezza: esci, riaccedo e poi cambia la password", "err");
+else if (c.includes("weak-password")) toast("Password troppo debole (minimo 6 caratteri)", "err");
+else toast("Errore: " + ((e && e.message) || "riprova"), "err");
+shake("password-card");
+} finally {
+btn.disabled = false;
 }
 }
 window.switchToSlave = () => {
@@ -1897,10 +1872,7 @@ if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
 const t = data.toys.find(x => x.id == choice);
 if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
 }
-const friends = data.friends;
-if (desc.includes("{amica}") && friends.length) {
-desc = desc.replace("{amica}", friends[Math.floor(Math.random() * friends.length)]);
-}
+if (desc.includes("{amica}") && data.friends.length) desc = desc.replace("{amica}", pick(data.friends));
 drawnActions[prefix] = { cat, desc, toys };
 $(prefix + "draw-result").classList.add("hidden");
 $(prefix + "draw-btn").disabled = true;
@@ -1961,9 +1933,7 @@ window.resumeGame = async () => {
 if (!data.paused) return;
 if (!confirm("Riprendere?")) return;
 const delta = Date.now() - (data.pausedAt || Date.now());
-data.pending.forEach(a => {
-if (a.expiresAt) a.expiresAt += delta;
-});
+data.pending.forEach(a => { if (a.expiresAt) a.expiresAt += delta; });
 data.paused = false;
 data.pausedAt = null;
 pushSystem("▶ Gioco ripreso.");
@@ -2018,9 +1988,7 @@ if (!name) return toast("Inserisci un nome", "err");
 if (id) {
 const c = data.categories.find(x => x.id == id);
 if (c) { c.name = name; c.basePoints = pts; c.template = template; }
-} else {
-data.categories.push({ id: Date.now(), name, basePoints: pts, template });
-}
+} else data.categories.push({ id: Date.now(), name, basePoints: pts, template });
 resetCategoryForm();
 saveData();
 toast("Categoria salvata", "ok");
@@ -2056,9 +2024,7 @@ if (!name) return toast("Inserisci un nome", "err");
 if (id) {
 const t = data.toys.find(x => x.id == id);
 if (t) { t.name = name; t.points = pts; }
-} else {
-data.toys.push({ id: Date.now(), name, points: pts });
-}
+} else data.toys.push({ id: Date.now(), name, points: pts });
 resetToyForm();
 saveData();
 toast("Toy salvato", "ok");
@@ -2165,7 +2131,6 @@ const sample = data.pending[0] || { description: "Azione di esempio", category: 
 openShareSheet(buildActionShare(sample, { stato: "Anteprima" }), "Anteprima", "Template attuale");
 };
 window.insertTag = (prefix, tag) => { insertAtCursor($(prefix + "action-desc"), tag); };
-window.insertAtCursor = insertAtCursor;
 window.insertShareToken = (t) => { insertAtCursor($("set-share-template"), "{" + t + "}"); };
 // SHARE
 function fillShareTemplate(ctx) {
@@ -2212,13 +2177,10 @@ if (data.shareTelegram) {
 openExternal(data.shareTelegram);
 const ok = await copyText(text);
 toast(ok ? "Testo copiato" : "Copia manualmente", ok ? "ok" : "info");
-} else {
-openExternal("https://t.me/share/url?url=&text=" + encodeURIComponent(text));
-}
+} else openExternal("https://t.me/share/url?url=&text=" + encodeURIComponent(text));
 };
 window.shareWhatsApp = async () => {
-const text = $("share-text").value;
-openExternal("https://wa.me/?text=" + encodeURIComponent(text));
+openExternal("https://wa.me/?text=" + encodeURIComponent($("share-text").value));
 };
 window.copyShareText = async () => {
 const ok = await copyText($("share-text").value);
@@ -2285,6 +2247,7 @@ const reader = new FileReader();
 reader.onload = ev => {
 try {
 data = JSON.parse(ev.target.result);
+migrateData();
 selectedToys[""].clear();
 selectedToys["m-"].clear();
 replyTarget = null;
@@ -2313,6 +2276,7 @@ toast("Resettato", "info");
 $("auth-pass").addEventListener("keydown", e => { if (e.key === "Enter") handleAuth(); });
 $("auth-email").addEventListener("keydown", e => { if (e.key === "Enter") $("auth-pass").focus(); });
 $("join-code").addEventListener("keydown", e => { if (e.key === "Enter") joinRoom(); });
+$("confirm-pass").addEventListener("keydown", e => { if (e.key === "Enter") savePassword(); });
 $("chat-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); sendChatMessage(); } });
 document.addEventListener("keydown", e => {
 if (e.key === "Escape") {
@@ -2326,7 +2290,6 @@ if (currentUserRole === "slave" && replyTarget) { cancelReply(); $("chat-input")
 }
 });
 // Expose functions to global scope
-window.$ = $;
 window.autoGrow = autoGrow;
 window.renderChat = renderChat;
 window.renderHistory = renderHistory;
@@ -2435,7 +2398,6 @@ window.previewAccountColor = previewAccountColor;
 window.previewAccountName = previewAccountName;
 window.pickAccountColor = pickAccountColor;
 window.saveAccountProfile = saveAccountProfile;
-window.deleteAccountPassword = deleteAccountPassword;
 window.exportData = exportData;
 window.importData = importData;
 window.resetAllData = resetAllData;
