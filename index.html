@@ -1544,64 +1544,35 @@ ${toys.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${toys.map(t => `<span
 }).join("") || "<p class='t-faint text-sm italic'>Nessuna azione</p>";
 }
 
-function renderOnboardingAdmin() {
-const stats = { total: data.onboarding.length, completed: data.onboarding.filter(a => a.status === "completed").length, refused: data.onboarding.filter(a => a.status === "refused").length, pending: data.onboarding.filter(a => a.status === "pending").length };
-$("ob-admin-status").innerHTML = data.unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
-$("ob-count").textContent = data.onboarding.length + "/5";
-$("onboarding-list").innerHTML = data.onboarding.map(a => {
+function renderOnboardingAdmin(){
+const onboardingData = data.config?.onboarding || data.onboarding || [];
+const onboardingArray = Array.isArray(onboardingData) ? onboardingData : Object.values(onboardingData);
+const stats = { total: onboardingArray.length, completed: onboardingArray.filter(a => a.status === "completed").length, refused: onboardingArray.filter(a => a.status === "refused").length, pending: onboardingArray.filter(a => a.status === "pending").length };
+const unlocked = data.state?.unlocked ?? data.unlocked;
+$("ob-admin-status").innerHTML = unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
+$("ob-count").textContent = onboardingArray.length + "/5";
+$("onboarding-list").innerHTML = onboardingArray.map(a => {
 const sys = a.kind !== "task";
 const chip = a.status === "completed" ? '<span class="chip chip-ok">Completata</span>' : a.status === "refused" ? '<span class="chip chip-blood">Rifiutata</span>' : '<span class="chip">In attesa</span>';
-return `
-<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
-<div class="min-w-0">
-<p class="truncate">${esc(a.description)} <span class="t-brass text-sm num font-medium">+${a.points}</span></p>
-<div class="flex items-center gap-2 mt-1 flex-wrap">
-${chip}
-<button onclick="toggleRequired('${a.id}')" class="chip ${a.required ? "chip-brass" : ""}" title="Cambia">${a.required ? "Obbligatoria" : "Facoltativa"}</button>
-${sys ? '<span class="chip">Sistema</span>' : ""}
-</div>
-</div>
-<div class="flex gap-3 shrink-0 items-center">
-${a.status !== "pending" ? `<button onclick="reopenOnboarding('${a.id}')" class="link-btn">Riapri</button>` : ""}
-<button onclick="editOnboarding('${a.id}')" class="link-btn">Modifica</button>
-${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">Elimina</button>`}
-</div>
-</div>`;
+return `<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3"><div class="min-w-0"><p class="truncate">${esc(a.description)} <span class="t-brass text-sm num font-medium">+${a.points}</span></p><div class="flex items-center gap-2 mt-1 flex-wrap">${chip}<button onclick="toggleRequired('${a.id}')" class="chip ${a.required ? "chip-brass" : ""}" title="Cambia">${a.required ? "Obbligatoria" : "Facoltativa"}</button>${sys ? '<span class="chip">Sistema</span>' : ""}</div></div><div class="flex gap-3 shrink-0 items-center">${a.status !== "pending" ? `<button onclick="reopenOnboarding('${a.id}')" class="link-btn">Riapri</button>` : ""}<button onclick="editOnboarding('${a.id}')" class="link-btn">Modifica</button>${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">Elimina</button>`}</div></div>`;
 }).join("");
 }
 
-function renderAccountsAdmin() {
+function renderAccountsAdmin(){
+const accountsData = data.accounts || { master: { pass: "", set: false, color: "#c1121f" }, slave: { pass: "", set: false, color: "#c9a962" } };
+const masterName = data.config?.masterName || data.masterName || "Master";
+const slaveName = data.config?.slaveName || data.slaveName || "Schiava";
 const rows = [
-{ role: "master", desc: "Vede le Impostazioni, assegna azioni, governa il gioco.", tone: "t-blood" },
-{ role: "slave", desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni.", tone: "t-brass" }
+{ role: "master", name: masterName, desc: "Vede le Impostazioni, assegna azioni, governa il gioco." },
+{ role: "slave", name: slaveName, desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni." }
 ];
 $("accounts-list").innerHTML = rows.map(r => {
-const acc = data.accounts[r.role], col = accountColor(r.role);
-return `
-<div class="card p-5">
-<div class="flex items-center gap-4 flex-wrap mb-4">
-<span id="account-ring-${r.role}" class="avatar-ring" style="border-color:${tint(col, 55, "transparent")}"><span id="account-initial-${r.role}" class="font-display text-lg" style="color:${col}">${esc(initialOf(r.role))}</span></span>
-<div class="min-w-0 flex-1">
-<p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p>
-<p class="text-xs t-faint mb-1">${r.desc}</p>
-${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}
-</div>
-</div>
-<label class="label block mb-2">Nome</label>
-<input id="account-name-${r.role}" class="input mb-3" value="${esc(nameOf(r.role))}" maxlength="40" oninput="previewAccountName('${r.role}',this.value)" />
-<label class="label block mb-2">Colore account</label>
-<div class="flex items-center gap-3 flex-wrap mb-4">
-<input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" />
-<span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span>
-<div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatchHtml(c => `pickAccountColor('${r.role}','${c}')`, col)}</div>
-</div>
-<div class="flex gap-3 flex-wrap">
-<button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>
-<button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button>
-</div>
-</div>`;
+const acc = accountsData[r.role] || { pass: "", set: false, color: "#c9a962" };
+const col = acc.color || "#c9a962";
+const initial = r.name.charAt(0).toUpperCase();
+return `<div class="card p-5"><div class="flex items-center gap-4 flex-wrap mb-4"><span class="avatar-ring" style="border-color:${tint(col, 55, "transparent")}"><span class="font-display text-lg" style="color:${col}">${esc(initial)}</span></span><div class="min-w-0 flex-1"><p class="font-display text-lg truncate" style="color:${col}">${esc(r.name)}</p><p class="text-xs t-faint mb-1">${r.desc}</p>${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}</div></div><label class="label block mb-2">Nome</label><input id="account-name-${r.role}" class="input mb-3" value="${esc(r.name)}" maxlength="40" /><label class="label block mb-2">Colore account</label><div class="flex items-center gap-3 flex-wrap mb-4"><input type="color" id="account-color-${r.role}" class="color-input" value="${col}" /><span class="chip num">${col.toUpperCase()}</span></div><div class="flex gap-3 flex-wrap"><button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button><button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button></div></div>`;
 }).join("");
-$("session-info").textContent = "Stai usando l'app come " + nameOf(currentUserRole) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
+$("session-info").textContent = "Stai usando l'app come " + (currentUserRole === "master" ? masterName : slaveName) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
 }
 
 function previewAccountColor(role, color) {
