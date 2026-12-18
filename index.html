@@ -853,6 +853,7 @@
     }
 
     window.showMasterAuth = () => {
+      $("loading-screen").classList.add("hidden");
       $("master-auth-screen").classList.remove("hidden");
       $("slave-join-screen").classList.add("hidden");
       $("main-view").classList.add("hidden");
@@ -862,6 +863,7 @@
     };
 
     window.showSlaveJoin = () => {
+      $("loading-screen").classList.add("hidden");
       $("master-auth-screen").classList.add("hidden");
       $("slave-join-screen").classList.remove("hidden");
       $("main-view").classList.add("hidden");
