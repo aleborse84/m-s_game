@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ SISTEMA COLORE — velluto, oro, cremisi ============ */
 :root{
   --bg:#120D16; --bg2:#191122; --surface:#1D1526; --surface2:#251B31; --overlay:#2A1F38; --input:#150E1D;
   --line:rgba(201,169,98,.16); --line2:rgba(201,169,98,.34);
@@ -36,12 +35,10 @@
   --scrim:rgba(42,31,51,.5);
   --shadow:0 12px 32px rgba(90,70,30,.16);
 }
-/* ============ BASE ============ */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100dvh;overflow-x:clip}
 button,a,input,select,textarea{touch-action:manipulation;font-family:inherit}
-/* FIX ZOOM MOBILE: tutti i campi a 16px minimum */
 input,select,textarea{font-size:16px !important;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,98,.2)}
 input::placeholder,textarea::placeholder{color:var(--faint)}
@@ -58,7 +55,6 @@ input[type=checkbox]:checked{background:var(--gold-deep);border-color:var(--gold
 input[type=checkbox]:checked::before{transform:translateX(20px);background:#FFF6DE}
 input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
 ::selection{background:rgba(201,169,98,.35)}
-/* scrollbar disegnata sul tema */
 *{scrollbar-width:thin;scrollbar-color:var(--gold-deep) transparent}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -67,7 +63,6 @@ input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
 h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12}
 svg.ic{width:19px;height:19px;flex:none;display:block}
-/* ============ SFONDO VIVO ============ */
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 90% at 80% -10%,var(--bg2),var(--bg) 60%)}
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.32;pointer-events:none;will-change:transform}
 .b1{width:52vw;height:52vw;min-width:340px;min-height:340px;background:radial-gradient(circle,#C9A962,transparent 70%);top:-16%;left:-12%;animation:drift1 46s ease-in-out infinite alternate}
@@ -78,7 +73,6 @@ svg.ic{width:19px;height:19px;flex:none;display:block}
 @keyframes drift2{to{transform:translate(-8vw,-6vh) scale(1.15)}}
 @keyframes drift3{to{transform:translate(-10vw,5vh) scale(.9)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
-/* ============ LAYOUT ============ */
 #app{min-height:100dvh;display:flex;flex-direction:column}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
 header.top{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
@@ -90,8 +84,15 @@ header.top{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);-webkit-
 .codechip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--gold2);background:rgba(201,169,98,.1);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;cursor:pointer;transition:background .2s;white-space:nowrap}
 .codechip:hover{background:rgba(201,169,98,.2)}
 .codechip svg.ic{width:14px;height:14px}
+.syncchip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.6px;border-radius:10px;padding:8px 11px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--muted);white-space:nowrap;transition:all .2s}
+.syncchip .nd{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.syncchip.online{color:var(--ok);border-color:rgba(62,207,142,.4);background:rgba(62,207,142,.08)}
+.syncchip.online .nd{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.syncchip.connecting{color:var(--warn);border-color:rgba(245,165,36,.4);background:rgba(245,165,36,.08)}
+.syncchip.connecting .nd{background:var(--warn);animation:blink 1.1s infinite}
+.syncchip.local{color:var(--muted)}
+.syncchip:hover{border-color:var(--line2)}
 main{flex:1;padding:22px 0 90px}
-/* ============ BOTTONI ============ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:700;border-radius:13px;padding:12px 18px;min-height:46px;border:1px solid transparent;cursor:pointer;color:var(--text);background:var(--surface2);transition:transform .12s,box-shadow .2s,background .2s,border-color .2s,opacity .2s;text-decoration:none;user-select:none;-webkit-user-select:none;white-space:nowrap}
 .btn:active{transform:translateY(1px) scale(.98)}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
@@ -114,12 +115,10 @@ main{flex:1;padding:22px 0 90px}
 .icbtn.danger:hover{color:#FF7A93;border-color:rgba(226,58,87,.5);background:rgba(226,58,87,.1)}
 .linkbtn{background:none;border:none;color:var(--gold2);font-size:14px;font-weight:700;cursor:pointer;padding:6px 4px;text-decoration:underline;text-decoration-color:rgba(201,169,98,.4);text-underline-offset:3px}
 .linkbtn:hover{color:var(--gold)}
-/* safeword pill */
 .safebtn{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#FFE9EE;background:linear-gradient(135deg,#E23A57,#8E1638);border:1px solid rgba(255,140,160,.45);border-radius:12px;padding:10px 14px;min-height:42px;cursor:pointer;animation:safepulse 3.2s ease-in-out infinite;transition:transform .12s}
 .safebtn:active{transform:scale(.95)}
 .safebtn svg.ic{width:15px;height:15px}
 @keyframes safepulse{0%,100%{box-shadow:0 0 0 0 rgba(226,58,87,.45)}50%{box-shadow:0 0 0 7px rgba(226,58,87,0)}}
-/* avatar + menu */
 .menu-wrap{position:relative}
 .avatar{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:rgba(201,169,98,.16);color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .2s}
 .avatar:hover{box-shadow:0 0 0 4px rgba(201,169,98,.15)}
@@ -135,7 +134,6 @@ main{flex:1;padding:22px 0 90px}
 .menu button.red{color:#FF8FA5}.menu button.red svg.ic{color:#FF8FA5}
 [data-theme="light"] .menu button.red{color:var(--crimson)}[data-theme="light"] .menu button.red svg.ic{color:var(--crimson)}
 .menu hr{border:none;border-top:1px solid var(--line);margin:6px 4px}
-/* ============ CARD / PANNELLI ============ */
 .card{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .panel{padding:20px}
 .sect-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
@@ -152,15 +150,18 @@ main{flex:1;padding:22px 0 90px}
 .chip.warn{color:var(--warn);border-color:rgba(245,165,36,.4);background:rgba(245,165,36,.09)}
 .chip.info{color:var(--info);border-color:rgba(91,141,239,.4);background:rgba(91,141,239,.09)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.pres-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.preschip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.preschip .pd{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.preschip.on{color:var(--ok);border-color:rgba(62,207,142,.4)}
+.preschip.on .pd{background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 2.4s infinite}
 .pts{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:19px;color:var(--gold2);white-space:nowrap}
 .pts.plus{color:var(--ok)}.pts.minus{color:#FF8FA5}
 [data-theme="light"] .pts.minus{color:var(--crimson)}
-/* entrance */
 .in{animation:fadeUp .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*65ms)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .shake{animation:shake .4s}
-/* ============ AUTH ============ */
 .auth-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;min-height:calc(100dvh - 130px)}
 .auth-brand{text-align:center;padding:20px 8px}
 .sigil{width:150px;height:150px;margin:0 auto 18px;position:relative}
@@ -194,10 +195,12 @@ main{flex:1;padding:22px 0 90px}
 .demo-card p{font-size:12.5px;color:var(--muted);margin-bottom:10px}
 .demo-card code{font-family:ui-monospace,monospace;font-size:12px;background:rgba(201,169,98,.14);padding:1px 6px;border-radius:6px;color:var(--gold2)}
 .code-input{text-align:center;font-size:26px !important;letter-spacing:10px;font-weight:800;text-transform:uppercase;font-family:'Cormorant Garamond',serif;padding:16px 8px}
+.slave-status{display:none;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--info);background:rgba(91,141,239,.08);border:1px solid rgba(91,141,239,.3);border-radius:11px;padding:11px 13px;margin-top:12px}
+.slave-status.show{display:flex}
+.slave-status .spin{border-color:rgba(91,141,239,.3);border-top-color:var(--info)}
 .foot-note{text-align:center;font-size:11.5px;color:var(--faint);padding:14px 0 20px}
-.spin{width:17px;height:17px;border:2.5px solid rgba(36,26,44,.3);border-top-color:#241A2C;border-radius:50%;animation:rot .7s linear infinite}
+.spin{width:17px;height:17px;border:2.5px solid rgba(36,26,44,.3);border-top-color:#241A2C;border-radius:50%;animation:rot .7s linear infinite;flex:none}
 @keyframes rot{to{transform:rotate(360deg)}}
-/* ============ STANZE ============ */
 .rooms-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .rooms-head h1{font-size:clamp(30px,4vw,42px)}
 .rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
@@ -214,7 +217,6 @@ main{flex:1;padding:22px 0 90px}
 .searchbar{position:relative;flex:1;min-width:200px;max-width:340px}
 .searchbar svg.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);width:16px;height:16px}
 .searchbar input{padding-left:38px}
-/* ============ PROFILO STANZA ============ */
 .profile{padding:24px;position:relative;overflow:hidden}
 .profile::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,98,.14),transparent 70%);pointer-events:none}
 .prof-top{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -235,7 +237,6 @@ main{flex:1;padding:22px 0 90px}
 .prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:7px;font-weight:600;gap:8px;flex-wrap:wrap}
 .nextgrade{text-align:right}
 .nextgrade b{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text)}
-/* banner sigillo / pausa */
 .banner{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:var(--r);margin-top:16px;border:1px solid}
 .banner.seal{background:linear-gradient(140deg,rgba(157,107,255,.1),rgba(201,169,98,.07));border-color:rgba(157,107,255,.35)}
 .banner.seal svg.big{width:30px;height:30px;color:var(--violet);flex:none;margin-top:2px}
@@ -244,9 +245,7 @@ main{flex:1;padding:22px 0 90px}
 .banner .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 .banner.paused{background:rgba(226,58,87,.09);border-color:rgba(226,58,87,.4)}
 .banner.paused svg.big{width:28px;height:28px;color:var(--crimson);flex:none}
-/* quickbar */
 .quickbar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-/* tabs */
 .tabs{position:sticky;top:62px;z-index:50;display:flex;gap:4px;margin:20px 0 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 4px;border-bottom:1px solid var(--line)}
 .tabbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;color:var(--muted);font-size:14px;font-weight:700;padding:11px 8px;border-radius:12px;cursor:pointer;position:relative;transition:color .2s,background .2s;min-height:44px}
 .tabbtn svg.ic{width:17px;height:17px}
@@ -255,7 +254,6 @@ main{flex:1;padding:22px 0 90px}
 .tabbtn.on::after{content:"";position:absolute;bottom:-9px;left:22%;right:22%;height:2.5px;background:var(--grad-gold);border-radius:3px}
 .tabbtn .cnt{font-size:11px;font-weight:800;background:var(--surface2);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:1px 7px;min-width:22px}
 .tabbtn.on .cnt{color:var(--gold2);border-color:var(--line2)}
-/* ============ AZIONI ============ */
 .action-card{padding:16px 18px;margin-bottom:12px;border-left:3px solid var(--gold);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
 .action-card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .ac-top{display:flex;gap:12px;align-items:flex-start}
@@ -281,7 +279,6 @@ main{flex:1;padding:22px 0 90px}
 .empty svg.big{width:54px;height:54px;color:var(--gold-deep);margin:0 auto 14px;opacity:.8}
 .empty h3{font-size:24px;color:var(--text);margin-bottom:5px}
 .empty p{font-size:13.5px;max-width:340px;margin:0 auto 16px}
-/* ============ STORICO ============ */
 .hist-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{background:none;border:none;color:var(--muted);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;transition:all .15s;min-height:36px}
@@ -306,7 +303,6 @@ main{flex:1;padding:22px 0 90px}
 .viewchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--info);background:rgba(91,141,239,.09);border:1px solid rgba(91,141,239,.35);padding:5px 6px 5px 11px;border-radius:20px;cursor:pointer}
 .viewchip:hover{background:rgba(91,141,239,.16)}
 .viewchip .vx{width:20px;height:20px;border-radius:50%;border:none;background:rgba(91,141,239,.2);color:var(--info);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
-/* ============ CHAT ============ */
 .chat-shell{display:flex;flex-direction:column;height:clamp(400px,62dvh,660px);overflow:hidden}
 .chat-tools{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
 .chat-tools select{width:auto;padding:8px 34px 8px 11px;font-size:13px !important;border-radius:10px}
@@ -338,7 +334,7 @@ main{flex:1;padding:22px 0 90px}
 .writeas{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint);margin-bottom:9px;flex-wrap:wrap}
 .writeas button{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:16px;padding:4px 11px;border:1px solid var(--line2);background:rgba(201,169,98,.1);color:var(--gold2);cursor:pointer}
 .writeas button:hover{background:rgba(201,169,98,.2)}
-.writeas .fixed{font-weight:800;color:var(--gold2)}
+.writeas .fixed{font-weight:800;color:var(--gold2);display:inline-flex;align-items:center;gap:5px}
 .replybox{display:none;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);background:rgba(91,141,239,.08);border:1px solid rgba(91,141,239,.3);border-left:3px solid var(--info);border-radius:9px;padding:7px 10px;margin-bottom:9px}
 .replybox.show{display:flex}
 .replybox span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -350,7 +346,6 @@ main{flex:1;padding:22px 0 90px}
 .sendbtn:hover{box-shadow:0 7px 22px rgba(201,169,98,.5)}
 .sendbtn:active{transform:scale(.92)}
 .hint{font-size:11px;color:var(--faint);margin-top:7px}
-/* ============ IMPOSTAZIONI ============ */
 .set-layout{display:grid;grid-template-columns:225px 1fr;gap:22px;align-items:start}
 .set-nav{position:sticky;top:80px;display:flex;flex-direction:column;gap:3px;padding:10px}
 .set-nav button{display:flex;align-items:center;gap:11px;background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:700;padding:10px 13px;border-radius:11px;cursor:pointer;text-align:left;transition:all .15s;border-left:2.5px solid transparent}
@@ -403,7 +398,13 @@ main{flex:1;padding:22px 0 90px}
 .pref-line:last-child{border-bottom:none}
 .pref-line .pl-t b{font-size:14.5px;display:block}
 .pref-line .pl-t span{font-size:12.5px;color:var(--muted)}
-/* ============ MODALI / DRAWER / TOAST ============ */
+.netrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.netrow:last-child{border-bottom:none}
+.netrow svg.ic{color:var(--gold);width:17px;height:17px}
+.netrow b{margin-left:auto;font-size:13px}
+.steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.steps div{display:flex;gap:11px;font-size:13.5px;color:var(--muted);align-items:flex-start}
+.steps .n{width:24px;height:24px;flex:none;border-radius:50%;background:rgba(201,169,98,.14);border:1px solid var(--line2);color:var(--gold2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .backdrop{position:fixed;inset:0;z-index:7000;background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fadeIn .2s;overflow-y:auto}
 @keyframes fadeIn{from{opacity:0}}
 .sheet{width:min(560px,100%);max-height:min(88dvh,860px);overflow-y:auto;background:linear-gradient(165deg,var(--overlay),var(--surface));border:1px solid var(--line2);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:24px;animation:popIn .28s cubic-bezier(.2,.9,.3,1.2)}
@@ -432,7 +433,6 @@ main{flex:1;padding:22px 0 90px}
 .toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .toast .undo{border:none;background:none;color:var(--gold2);font-weight:800;font-size:13.5px;cursor:pointer;padding:6px 8px;text-decoration:underline;text-underline-offset:3px;flex:none}
 .toast .tx{border:none;background:none;color:var(--faint);cursor:pointer;width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px}
-/* ============ SAFEWORD ============ */
 #safeRoot .safe-overlay{position:fixed;inset:0;z-index:8000;background:radial-gradient(110% 90% at 50% 20%,#3A0E1E,#14060D 75%);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .4s;overflow-y:auto}
 .safe-inner{text-align:center;max-width:460px;animation:fadeUp .6s .1s both}
 .safe-shield{width:110px;height:110px;margin:0 auto 22px;color:#FF6B87;animation:breathe 4.5s ease-in-out infinite}
@@ -443,13 +443,10 @@ main{flex:1;padding:22px 0 90px}
 .safe-inner p{color:#D9AEBB;font-size:16px;margin-bottom:6px}
 .safe-timer{font-variant-numeric:tabular-nums;font-size:13px;color:#B07E8D;margin:16px 0 26px}
 .safe-note{font-size:12.5px;color:#9A6B7A;margin-top:18px;font-style:italic}
-/* sigillo rotto */
 .unseal-anim{width:130px;height:130px;margin:6px auto 16px;position:relative}
 .unseal-anim svg{width:100%;height:100%;animation:breakSeal 1.1s cubic-bezier(.2,.8,.3,1) both}
 @keyframes breakSeal{0%{transform:scale(.6) rotate(-14deg);opacity:0}45%{transform:scale(1.12) rotate(4deg);opacity:1}70%{transform:scale(.98) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
-/* fx canvas */
 #fx{position:fixed;inset:0;z-index:9500;pointer-events:none}
-/* ============ RESPONSIVE ============ */
 @media(max-width:900px){
   .auth-grid{grid-template-columns:1fr;gap:20px;padding-top:10px;min-height:0}
   .auth-brand{padding:6px}
@@ -465,14 +462,16 @@ main{flex:1;padding:22px 0 90px}
 }
 @media(max-width:640px){
   .wrap{padding:0 13px}
-  .topin{height:58px;gap:7px}
+  .topin{height:58px;gap:6px}
   .brand{font-size:22px}
   .brand small{display:none}
   .tabs{top:58px}
   .set-nav{top:58px}
   .safebtn{padding:9px 11px;font-size:11px}
   .safebtn .sw-t{display:none}
-  .codechip{letter-spacing:1.5px;padding:7px 9px;font-size:11.5px}
+  .codechip{letter-spacing:1.5px;padding:7px 8px;font-size:11.5px}
+  .syncchip{padding:8px 9px;font-size:10.5px}
+  .syncchip .sl{display:none}
   .prof-nums{grid-template-columns:1fr 1fr;gap:12px}
   .prof-nums .prog-col{grid-column:1/-1;order:3}
   .nextgrade{text-align:right}
@@ -510,9 +509,11 @@ main{flex:1;padding:22px 0 90px}
 <script>
 'use strict';
 /* ================================================================
-   M&S GAME — versione riparata e completa
-   Fix: login funzionante · niente zoom mobile (viewport + input 16px)
-   Tutti i dati restano su questo dispositivo (localStorage).
+   M&S GAME — versione con SYNC ONLINE CROSS-DISPOSITIVO
+   Il codice stanza ora funziona da qualsiasi browser/dispositivo:
+   le stanze viaggiano cifrate AES-256-GCM (chiave derivata dal
+   codice) su broker MQTT pubblici via WebSocket. Failover su 3
+   broker, presenza live, merge senza perdite, fallback locale.
 ================================================================ */
 
 /* ---------- UTILS ---------- */
@@ -521,20 +522,24 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[Math.floor(Math.random()*a)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
 const hexOk=c=>/^#[0-9A-Fa-f]{6}$/.test(c||'')?c:'#C9A962';
 const hexA=(h,a)=>{h=hexOk(h);const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
 const H=3600e3, DAY=24*H;
 const now=()=>Date.now();
+const TE=new TextEncoder(), TD=new TextDecoder();
 function fmtDT(ts){const d=new Date(ts);return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}
-function fmtT(ts){return new Date(ts).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}
 function fmtRel(ts){const d=now()-ts;if(d<60e3)return'adesso';if(d<H)return Math.floor(d/60e3)+'m fa';if(d<DAY)return Math.floor(d/H)+'h fa';if(d<7*DAY)return Math.floor(d/DAY)+'g fa';return new Date(ts).toLocaleDateString('it-IT',{day:'numeric',month:'short'});}
 function timeLeft(ms){if(ms<=0)return'scaduta';const s=Math.floor(ms/1000);if(s<60)return s+'s';const m=Math.floor(s/60);if(m<60)return m+'m '+(s%60)+'s';const h=Math.floor(m/60);if(h<24)return h+'h '+(m%60)+'m';return Math.floor(h/24)+'g '+(h%24)+'h';}
-async function hashPass(s){try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ms::'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}}catch(e){}let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return'f'+h.toString(16);}
+async function sha256hex(str){const b=await crypto.subtle.digest('SHA-256',TE.encode(str));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function hashPass(s){try{if(window.crypto&&crypto.subtle)return await sha256hex('ms::'+s);}catch(e){}let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return'f'+h.toString(16);}
+function b64enc(bytes){let s='';const CH=8192;for(let i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(s);}
+function b64dec(str){const bin=atob(str);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
 function download(name,content,mime){const b=new Blob([content],{type:mime||'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),800);}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();return true;}catch(e2){return false;}}}
 const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const isCoarse=()=>matchMedia('(pointer:coarse)').matches;
+function loadScript(src,timeout){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;const t=setTimeout(()=>{s.remove();rej(new Error('timeout'));},timeout||9000);s.onload=()=>{clearTimeout(t);res();};s.onerror=()=>{clearTimeout(t);s.remove();rej(new Error('load'));};document.head.appendChild(s);});}
 
 /* ---------- ICONE ---------- */
 const IC={
@@ -591,6 +596,7 @@ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><pat
 award:'<circle cx="12" cy="8" r="6"/><path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1"/>',
 refresh:'<path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/>',
 filter:'<path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3Z"/>',
+cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-9A7 7 0 0 0 4.3 12.5 4 4 0 0 0 6 19h11.5Z"/>',
 wa:'<circle cx="12" cy="12" r="9.5"/><path d="M8.5 9.2c0 4 2.4 6.3 6.3 6.3l1.2-1.6-2-1.2-1 .7c-1-.5-1.9-1.4-2.4-2.4l.7-1-1.2-2-1.6 1.2Z" fill="currentColor" stroke="none"/>'
 };
 const icon=(n,cls)=>`<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||IC.spark}</svg>`;
@@ -604,7 +610,7 @@ function sigilSVG(){return `<svg viewBox="0 0 120 120" fill="none" aria-hidden="
 <circle cx="60" cy="14" r="2" fill="var(--rose)"/><circle cx="60" cy="106" r="2" fill="var(--rose)"/>
 </svg>`;}
 
-/* ---------- SUONO (WebAudio, mute globale) ---------- */
+/* ---------- SUONO ---------- */
 const SFX={ctx:null,g:null,
 ensure(){if(!this.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ctx=new AC();this.g=this.ctx.createGain();this.g.gain.value=.16;this.g.connect(this.ctx.destination);}catch(e){return;}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});},
 tone(f,t,d,type,v){if(!this.ctx)return;try{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.6,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+d+.05);}catch(e){}},
@@ -616,7 +622,7 @@ case'chime':this.tone(659,t,.35,'sine',.6);this.tone(880,t+.1,.5,'sine',.5);this
 case'chord':this.tone(523,t,.9,'sine',.5);this.tone(659,t+.08,.9,'sine',.42);this.tone(784,t+.16,1.1,'sine',.4);this.tone(1047,t+.26,1.3,'triangle',.22);break;
 case'gong':this.tone(196,t,1.5,'sine',.7);this.tone(98,t,1.9,'sine',.45);this.tone(392,t+.02,.8,'sine',.15);break;
 case'err':this.tone(170,t,.18,'square',.14);this.tone(120,t+.09,.2,'square',.12);break;
-case'whoosh':{if(!this.ctx)break;try{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(140,t+.28);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+.35);}catch(e){}break;}
+case'whoosh':{try{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(140,t+.28);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(this.g);o.start(t);o.stop(t+.35);}catch(e){}break;}
 }}};
 document.addEventListener('pointerdown',()=>SFX.ensure(),{once:true});
 
@@ -632,9 +638,10 @@ loop(){this.raf=requestAnimationFrame(()=>this.loop());const c=this.cx;c.clearRe
 const KEY='ms_game_db_v2';
 const DEFAULT_SHARE='🖤 {schiava} ha completato «{azione}» (+{punti} pt) · Grado {grado} · Stanza {codice} — M&S Game';
 let DB=null, storageOK=true;
-function freshDB(){return{v:2,global:{theme:'dark',muted:false},users:[],rooms:[],session:null};}
-function loadDB(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===2&&Array.isArray(d.users)&&Array.isArray(d.rooms))return d;}}catch(e){storageOK=false;}return freshDB();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){storageOK=false;}}
+function freshDB(){return{v:2,global:{theme:'dark',muted:false,deviceId:uid()},users:[],rooms:[],session:null};}
+function loadDB(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===2&&Array.isArray(d.users)&&Array.isArray(d.rooms)){d.global=d.global||{};if(!d.global.deviceId)d.global.deviceId=uid();return d;}}}catch(e){storageOK=false;}return freshDB();}
+function save(fromSync){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){storageOK=false;}
+if(!fromSync){const r=room();if(r&&Net.code===r.code)Net.schedule(r);}}
 function genCode(){const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c;do{c=Array.from({length:6},()=>chars[randInt(0,chars.length-1)]).join('');}while(DB.rooms.some(r=>r.code===c));return c;}
 const defaultGrades=()=>[{id:uid(),name:'Novizia',th:0},{id:uid(),name:'Liv. I',th:500},{id:uid(),name:'Liv. II',th:1500},{id:uid(),name:'Liv. III',th:3500},{id:uid(),name:'Liv. IV',th:7000},{id:uid(),name:'Liv. V',th:12000}];
 const defaultCats=()=>[
@@ -646,19 +653,20 @@ const defaultCats=()=>[
 const defaultToys=()=>[{id:'t-piuma',name:'Piuma'},{id:'t-benda',name:'Benda di seta'},{id:'t-fiocco',name:'Fiocco di raso'},{id:'t-collar',name:'Collare'}];
 const defaultInitials=()=>[
 {id:uid(),text:'Scegli il tuo nome da Schiava e il tuo colore',pts:10,mandatory:true,special:'profile',status:'pending',completedAt:null,note:null},
+{id:uid(),text:'Imposta la tua password personale',pts:10,mandatory:true,special:'password',status:'pending',completedAt:null,note:null},
 {id:uid(),text:'Scrivi al Master una breve lettera di intenti',pts:30,mandatory:false,special:null,status:'pending',completedAt:null,note:null},
 {id:uid(),text:'Prepara con cura un tè e servilo in silenzio',pts:25,mandatory:false,special:null,status:'pending',completedAt:null,note:null},
 {id:uid(),text:'Dieci minuti di respirazione lenta e postura',pts:20,mandatory:false,special:null,status:'pending',completedAt:null,note:null}];
-function makeRoom(o){o=o||{};return{id:o.id||uid(),code:o.code||genCode(),ownerId:o.ownerId,createdAt:now(),updatedAt:now(),
+function makeRoom(o){o=o||{};return{id:o.id||uid(),code:o.code||genCode(),ownerId:o.ownerId,guest:!!o.guest,createdAt:now(),updatedAt:now(),
 master:{name:o.masterName||'Master',color:'#C9A962'},slave:{name:o.slaveName||'Schiava',color:hexOk(o.slaveColor||'#C9A962')},
-slavePass:null,profileSet:false,sealed:true,paused:false,pausedAt:null,points:0,earned:0,lost:0,
+slavePass:null,profileSet:false,sealed:true,paused:false,pausedAt:null,points:0,earned:0,lost:0,basePoints:0,
 grades:defaultGrades(),cats:defaultCats(),toys:defaultToys(),friends:['Sofia','Giulia','Marta'],
-initials:defaultInitials(),actions:[],chat:[],prefs:{sysChat:true,share:DEFAULT_SHARE},views:[]};}
+initials:defaultInitials(),actions:[],chat:[],prefs:{sysChat:true,share:DEFAULT_SHARE},views:[],sync:null};}
 async function ensureDemo(){
 let u=DB.users.find(x=>x.email==='master@demo.it');
 if(!u){u={id:'u-demo',name:'Alex',email:'master@demo.it',pass:await hashPass('demo1234'),createdAt:now()-3*DAY};DB.users.push(u);}
 if(!DB.rooms.some(r=>r.id==='r-demo')){DB.rooms.push(await buildDemoRoom(u.id));}
-save();
+save(true);
 }
 async function buildDemoRoom(ownerId){
 const t=now();const r=makeRoom({id:'r-demo',code:'LUNA01',ownerId,masterName:'Alex',slaveName:'Luna',slaveColor:'#E0679A'});
@@ -675,8 +683,6 @@ r.actions.push({id:uid(),kind:'edit',text:'Ha cambiato il suo colore',pts:-3,cre
 r.actions.push({id:uid(),kind:'task',text:'Massaggio alle spalle di 10 minuti',catId:'c-cura',pts:25,toyId:'t-piuma',deadline:null,createdAt:t-26*H,status:'pending',completedAt:null,note:null});
 r.actions.push({id:uid(),kind:'task',text:'Organizza con Sofia una passeggiata al tramonto',catId:'c-sfide',pts:60,toyId:null,deadline:t+46*H,createdAt:t-2*H,status:'pending',completedAt:null,note:null});
 r.actions.push({id:uid(),kind:'task',text:'Leggi ad alta voce una poesia scelta dal Master',catId:'c-crea',pts:35,toyId:null,deadline:t+6*H,createdAt:t-3*H,status:'pending',completedAt:null,note:null});
-r.earned=r.initials.reduce((s,i)=>s+(i.status==='done'?i.pts:0),0)+r.actions.filter(a=>a.kind==='task'&&a.status==='done').reduce((s,a)=>s+a.pts,0);
-r.lost=15+3;r.points=r.earned-r.lost;
 const msg=(role,text,hAgo,extra)=>Object.assign({id:uid(),role,text,ts:t-hAgo*H},extra||{});
 r.chat=[
 msg('system','La stanza LUNA01 è stata creata. Benvenute.',48),
@@ -690,7 +696,335 @@ msg('system','Luna ha completato «Scrivi una lettera di 10 righe al tuo Master�
 msg('slave','Master, posso chiedere un chiarimento sulla scadenza?',6),
 msg('master','Certo. Hai 24 ore dalla pubblicazione. Nessuna fretta.',5,{replyTo:{role:'slave',excerpt:'Master, posso chiedere un chiarimento sulla scadenza?'}}),
 msg('system','Nuova azione assegnata: «Organizza con Sofia una passeggiata al tramonto» · 60 pt',2)];
+recompute(r);
 return r;
+}
+
+/* ---------- SYNC: STATO, MERGE, RICALCOLO ---------- */
+function ensureSync(r){
+if(!r.sync)r.sync={rev:0,metaTs:0,metaBy:'',stamps:{},tomb:{},initialsOrder:r.initials.map(i=>i.id)};
+if(!r.sync.stamps)r.sync.stamps={};if(!r.sync.tomb)r.sync.tomb={};
+if(!r.sync.initialsOrder)r.sync.initialsOrder=r.initials.map(i=>i.id);
+[...r.actions,...r.initials,...(r.views||[])].forEach(it=>{if(!r.sync.stamps[it.id])r.sync.stamps[it.id]=it.completedAt||it.createdAt||r.createdAt||0;});
+if(typeof r.basePoints!=='number')r.basePoints=0;
+}
+function recompute(r){
+let earned=0,lost=0;
+r.initials.forEach(i=>{if(i.status==='done')earned+=i.pts;else if(i.status==='refused')lost+=(i.pen||0);});
+r.actions.forEach(a=>{if(a.kind==='edit'){if(a.pts<0)lost+=-a.pts;else earned+=a.pts;}
+else if(a.status==='done')earned+=a.pts;
+else if(a.status==='refused'||a.status==='expired')lost+=(a.pen||Math.ceil(a.pts/2));});
+r.earned=earned;r.lost=lost;r.points=(r.basePoints||0)+earned-lost;
+}
+const META_KEYS=['master','slave','slavePass','profileSet','sealed','paused','pausedAt','prefs','cats','toys','grades','friends','basePoints','createdAt','code'];
+function metaOf(r){const o={};META_KEYS.forEach(k=>o[k]=r[k]);o.initialsOrder=r.sync?r.sync.initialsOrder:r.initials.map(i=>i.id);return o;}
+function snapshotOf(r){const c=JSON.parse(JSON.stringify(r));delete c.id;delete c.ownerId;delete c.guest;delete c.updatedAt;return c;}
+function contentKey(s){const c=JSON.parse(JSON.stringify(s));delete c.sync;return JSON.stringify(c);}
+function mergeRoom(local,remote){
+ensureSync(local);ensureSync(remote);
+const L=local,R=remote;
+const out=JSON.parse(JSON.stringify(L));
+const metaL=JSON.stringify(metaOf(L)),metaR=JSON.stringify(metaOf(R));
+let takeR;
+if(R.sync.metaTs!==L.sync.metaTs)takeR=R.sync.metaTs>L.sync.metaTs;
+else takeR=metaL!==metaR&&(R.sync.metaBy||'')>(L.sync.metaBy||'');
+const metaSrc=takeR?R:L;
+META_KEYS.forEach(k=>out[k]=JSON.parse(JSON.stringify(metaSrc[k])));
+const stamps={},tomb={};
+[L.sync.stamps,R.sync.stamps].forEach(m=>{for(const id in m)stamps[id]=Math.max(stamps[id]||0,m[id]);});
+[L.sync.tomb,R.sync.tomb].forEach(m=>{for(const id in m)tomb[id]=Math.max(tomb[id]||0,m[id]);});
+function mergeColl(key){
+const lm=new Map((L[key]||[]).map(x=>[x.id,x])),rm=new Map((R[key]||[]).map(x=>[x.id,x]));
+const ids=[...new Set([...lm.keys(),...rm.keys()])].sort();
+const arr=[];
+ids.forEach(id=>{
+const li=lm.get(id),ri=rm.get(id);
+const tsL=li?(L.sync.stamps[id]||li.completedAt||li.createdAt||0):0;
+const tsR=ri?(R.sync.stamps[id]||ri.completedAt||ri.createdAt||0):0;
+let winner=null,wts=0;
+if(li&&ri){if(tsL>tsR){winner=li;wts=tsL;}else if(tsR>tsL){winner=ri;wts=tsR;}
+else{const a=JSON.stringify(li),b=JSON.stringify(ri);winner=a>=b?li:ri;wts=tsL;}}
+else{winner=li||ri;wts=li?tsL:tsR;}
+const tt=tomb[id]||0;
+if(winner&&tt<wts)arr.push(JSON.parse(JSON.stringify(winner)));
+});
+arr.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)||(a.id<b.id?-1:1));
+return arr;
+}
+out.actions=mergeColl('actions');
+out.initials=mergeColl('initials');
+out.views=mergeColl('views');
+const order=(takeR?R:L).sync.initialsOrder||[];
+const oi=new Map(order.map((id,i)=>[id,i]));
+out.initials.sort((a,b)=>(oi.has(a.id)?oi.get(a.id):999)-(oi.has(b.id)?oi.get(b.id):999)||(a.createdAt||0)-(b.createdAt||0));
+const cm=new Map();
+[...(L.chat||[]),...(R.chat||[])].forEach(m=>{if(!cm.has(m.id))cm.set(m.id,m);});
+out.chat=[...cm.values()].sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+out.sync={rev:Math.max(L.sync.rev||0,R.sync.rev||0),metaTs:Math.max(L.sync.metaTs||0,R.sync.metaTs||0),metaBy:takeR?(R.sync.metaBy||''):(L.sync.metaBy||''),stamps,tomb,initialsOrder:order.slice()};
+recompute(out);
+return out;
+}
+
+/* ---------- RETE: MQTT su broker pubblici, cifrato AES ---------- */
+const Net={
+client:null,status:'off',statusMsg:'',brokerIdx:0,tries:0,topic:null,code:null,
+libP:null,keyCache:{},topicCache:{},lastSnap:null,pubTimer:null,presTimer:null,retryTimer:null,
+presence:{master:null,slave:null},seenToast:{},lookup:null,intentional:false,warnedSize:false,
+BROKERS:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],
+CDNS:['https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js','https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js'],
+ensureLib(){
+if(window.mqtt)return Promise.resolve();
+if(!(window.crypto&&crypto.subtle))return Promise.reject(new Error('La sync richiede un contesto sicuro (file locale o HTTPS).'));
+if(!this.libP){this.libP=(async()=>{for(const u of this.CDNS){try{await loadScript(u,9000);if(window.mqtt)return;}catch(e){}}throw new Error('Libreria di rete non caricata: controlla internet.');})();
+this.libP.catch(()=>{this.libP=null;});}
+return this.libP;},
+async keyFor(code){
+if(this.keyCache[code])return this.keyCache[code];
+const km=await crypto.subtle.importKey('raw',TE.encode('ms-key::'+code),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:TE.encode('ms-game-v3-salt'),iterations:120000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+this.keyCache[code]=k;return k;},
+async topicFor(code){
+if(this.topicCache[code])return this.topicCache[code];
+const h=await sha256hex('ms-game-topic::'+code);
+const t='msgame/v3/'+h.slice(0,32);
+this.topicCache[code]=t;return t;},
+async pack(code,obj){
+const key=await this.keyFor(code);
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,TE.encode(JSON.stringify(obj))));
+const buf=new Uint8Array(12+ct.length);buf.set(iv);buf.set(ct,12);
+return b64enc(buf);},
+async unpack(code,b64){
+const key=await this.keyFor(code);
+const buf=b64dec(b64);
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
+return JSON.parse(TD.decode(pt));},
+setStatus(s,msg){this.status=s;this.statusMsg=msg||'';updateSyncUI();},
+async enter(r){
+if(!r||r.id==='r-demo'){this.leave();this.setStatus('demo','La stanza demo è solo locale.');return;}
+if(this.code===r.code&&this.client&&this.client.connected){this.publishPresence();this.publishRoom(r,true);return;}
+this.code=r.code;this.lastSnap=null;this.presence={master:null,slave:null};this.seenToast={};
+try{
+await this.ensureLib();
+this.topic=await this.topicFor(r.code);
+this.setStatus('connecting','Connessione al broker…');
+this.connect();
+}catch(e){this.setStatus('local',e.message);}
+},
+leave(){
+this.code=null;this.topic=null;this.lastSnap=null;this.presence={master:null,slave:null};
+clearTimeout(this.pubTimer);clearInterval(this.presTimer);clearTimeout(this.retryTimer);
+if(this.client&&!this.lookup){this.intentional=true;try{this.client.end(true);}catch(e){}this.client=null;}
+this.setStatus('off');
+},
+stop(){this.lookup=null;this.leave();},
+connect(){
+if(!window.mqtt||!this.code)return;
+clearTimeout(this.retryTimer);
+if(this.client){this.intentional=true;try{this.client.end(true);}catch(e){}this.client=null;}
+const url=this.BROKERS[this.brokerIdx];
+this.setStatus('connecting','Broker '+(this.brokerIdx+1)+'/'+this.BROKERS.length+'…');
+let c;
+try{c=window.mqtt.connect(url,{clientId:'msg_'+uid(),clean:true,connectTimeout:7000,reconnectPeriod:0,keepalive:30});}catch(e){this.failover();return;}
+this.client=c;this.intentional=false;
+const failTimer=setTimeout(()=>{if(!c.connected){try{c.end(true);}catch(e){}this.failover();}},8500);
+c.on('connect',()=>{
+clearTimeout(failTimer);this.tries=0;
+this.setStatus('online',url.replace('wss://','').split(':')[0]);
+const topics=[this.topic];if(this.lookup)topics.push(this.lookup.topic);
+c.subscribe(topics.filter(Boolean),{qos:1},()=>{
+const r=room();
+if(r&&Net.code===r.code){Net.publishRoom(r,true);Net.publishPresence();}
+});
+clearInterval(this.presTimer);
+this.presTimer=setInterval(()=>this.publishPresence(),25000);
+});
+c.on('message',(topic,payload)=>this.onMessage(topic,payload));
+c.on('error',()=>{});
+c.on('close',()=>{clearTimeout(failTimer);if(this.intentional)return;if(this.code||this.lookup)this.failover();});
+},
+failover(){
+if(this.intentional||(!this.code&&!this.lookup))return;
+this.tries++;
+if(this.tries>this.BROKERS.length*2){
+this.setStatus('local','Nessun broker raggiungibile. Riprovo tra 30s.');
+clearTimeout(this.retryTimer);
+this.retryTimer=setTimeout(()=>{this.tries=0;this.brokerIdx=0;if(this.code)this.connect();},30000);
+return;
+}
+this.brokerIdx=(this.brokerIdx+1)%this.BROKERS.length;
+setTimeout(()=>{if(this.code||this.lookup)this.connect();},600);
+},
+async publishRoom(r,force){
+if(!this.client||!this.client.connected||!this.topic||r.id==='r-demo')return;
+try{
+ensureSync(r);
+if(!force&&this.lastSnap){
+const diff=this.computeDiff(r);
+if(!diff)return;
+}
+const snap=snapshotOf(r);
+const payload=await this.pack(r.code,{t:'s',room:snap});
+if(payload.length>520000&&!this.warnedSize){this.warnedSize=true;toast('Stanza molto grande: la sync potrebbe rallentare.','warn');}
+this.client.publish(this.topic,payload,{qos:1,retain:true});
+this.lastSnap=snap;
+}catch(e){}
+},
+computeDiff(r){
+const prev=this.lastSnap;if(!prev)return true;
+ensureSync(r);
+const t=now();let changed=false;
+['actions','initials','views'].forEach(key=>{
+const pm=new Map((prev[key]||[]).map(x=>[x.id,x]));
+const cm=new Map((r[key]||[]).map(x=>[x.id,x]));
+cm.forEach((it,id)=>{
+const p=pm.get(id);
+if(!p||JSON.stringify(p)!==JSON.stringify(it)){r.sync.stamps[id]=t;delete r.sync.tomb[id];changed=true;}
+});
+pm.forEach((p,id)=>{if(!cm.has(id)&&!(r.sync.tomb[id]&&r.sync.tomb[id]>=(prev.sync&&prev.sync.stamps[id]||0))){if(!r.sync.tomb[id]){r.sync.tomb[id]=t;changed=true;}}});
+});
+const curOrder=r.initials.map(i=>i.id);
+if(JSON.stringify(curOrder)!==JSON.stringify(r.sync.initialsOrder)){r.sync.initialsOrder=curOrder;changed=true;}
+const prevMeta=JSON.stringify(metaOf(prev));
+const curMeta=JSON.stringify(metaOf(r));
+if(prevMeta!==curMeta){r.sync.metaTs=t;r.sync.metaBy=DB.global.deviceId;changed=true;}
+const pc=(prev.chat||[]).length,cc=r.chat.length;
+if(pc!==cc)changed=true;
+if(changed)r.sync.rev=(r.sync.rev||0)+1;
+return changed;
+},
+schedule(r){
+if(r.id==='r-demo')return;
+clearTimeout(this.pubTimer);
+this.pubTimer=setTimeout(()=>{const rr=room();if(rr&&this.code===rr.code)this.publishRoom(rr,false);},500);
+},
+publishPresence(){
+if(!this.client||!this.client.connected||!this.topic||!this.code||!DB.session)return;
+const r=room();if(!r||r.id==='r-demo')return;
+const role=DB.session.role==='master'?'master':'slave';
+const name=role==='master'?r.master.name:r.slave.name;
+this.pack(r.code,{t:'p',role,name,dev:DB.global.deviceId,ts:now()}).then(p=>{
+try{this.client.publish(this.topic,p,{qos:0,retain:false});}catch(e){}
+}).catch(()=>{});
+},
+async onMessage(topic,payload){
+try{
+const b64=new TextDecoder().decode(payload);
+let code=null;
+if(topic===this.topic)code=this.code;
+else if(this.lookup&&topic===this.lookup.topic)code=this.lookup.code;
+if(!code)return;
+const obj=await this.unpack(code,b64);
+if(obj.t==='p'){
+if(obj.dev===DB.global.deviceId)return;
+const first=!this.presence[obj.role];
+this.presence[obj.role]={name:obj.name,ts:now()};
+if(first&&!this.seenToast[obj.role]&&room()){this.seenToast[obj.role]=true;toast(`${obj.name} è online (${obj.role==='master'?'Master':'Schiava'})`,'ok');SFX.play('chime');}
+updateSyncUI();
+return;
+}
+if(obj.t==='s'&&obj.room){
+if(this.lookup&&topic===this.lookup.topic){
+const lk=this.lookup;this.lookup=null;clearTimeout(lk.timer);
+lk.resolve(obj.room);return;
+}
+if(topic!==this.topic)return;
+const local=DB.rooms.find(x=>x.code===code);
+if(!local)return;
+const before={pending:new Set(local.actions.filter(a=>a.kind==='task'&&a.status==='pending').map(a=>a.id)),chat:local.chat.length,sealed:local.sealed,paused:local.paused,points:local.points};
+const remote=obj.room;remote.id=local.id;remote.ownerId=local.ownerId;remote.guest=local.guest;
+const merged=mergeRoom(local,remote);
+const idx=DB.rooms.indexOf(local);DB.rooms[idx]=merged;
+save(true);
+this.lastSnap=snapshotOf(merged);
+this.remoteEffects(before,merged);
+if(contentKey(this.lastSnap)!==contentKey(remote))this.publishRoom(merged,true);
+}
+}catch(e){}
+},
+remoteEffects(before,r){
+if(UI.view==='room'&&DB.session&&DB.session.roomCode===r.code){
+refreshRoom();
+if(before.sealed&&!r.sealed){SFX.play('chord');FX.burst(innerWidth/2,innerHeight*.35,110);toast('Il sigillo si è spezzato. Il gioco ha inizio.','ok');}
+if(!before.paused&&r.paused){SFX.play('gong');}
+if(before.paused&&!r.paused){SFX.play('chime');toast('Il gioco riprende','ok');}
+const newPend=r.actions.filter(a=>a.kind==='task'&&a.status==='pending'&&!before.pending.has(a.id));
+if(newPend.length&&effRole()==='slave'){SFX.play('chime');toast(newPend.length===1?'Nuova azione dal Master':'Nuove azioni dal Master','ok');}
+if(r.chat.length>before.chat){
+if(UI.tab==='chat'){renderChatList();const box=$('#chatList');if(box&&UI.chatOrder==='asc')box.scrollTop=box.scrollHeight;}
+SFX.play('pop');
+const g0=gradeOf({...r,points:before.points}).cur,g1=gradeOf(r).cur;
+if(g1.th>g0.th){toast(`Nuovo grado: ${g1.name} 🏅`,'ok');FX.burst(innerWidth/2,innerHeight*.3,80);}
+}
+}else if(UI.view==='rooms')renderRoomsList();
+else if(UI.view==='settings')renderSettingsBody();
+},
+async lookupRoom(code,onProgress){
+await this.ensureLib();
+const topic=await this.topicFor(code);
+return new Promise((resolve,reject)=>{
+const timer=setTimeout(()=>{
+if(this.lookup){this.lookup=null;
+if(this.client){try{this.client.unsubscribe(topic);}catch(e){}}
+if(!this.code)this.stop();}
+resolve(null);
+},24000);
+this.lookup={code,topic,timer,resolve:(rm)=>{
+if(this.client&&!this.code){try{this.client.unsubscribe(topic);}catch(e){}}
+resolve(rm);
+}};
+const iv=setInterval(()=>{if(!this.lookup){clearInterval(iv);return;}
+if(onProgress)onProgress(this.status==='online'?'Ricerca della stanza online…':'Connessione: '+(this.statusMsg||'…'));},400);
+if(this.client&&this.client.connected){
+this.client.subscribe(topic,{qos:1});
+}else{
+this.brokerIdx=0;this.tries=0;this.connect();
+}
+});
+},
+clearRetained(code){
+if(!this.client||!this.client.connected)return;
+this.topicFor(code).then(t=>{try{this.client.publish(t,'',{qos:1,retain:true});}catch(e){}}).catch(()=>{});
+}
+};
+function updateSyncUI(){
+const chip=$('#syncChip');
+if(chip){
+const r=room();
+let cls='local',label='Locale';
+if(r&&r.id==='r-demo'){cls='local';label='Demo';}
+else if(Net.status==='online'){cls='online';label='Online';}
+else if(Net.status==='connecting'){cls='connecting';label='Sync…';}
+chip.className='syncchip '+cls;
+chip.innerHTML=`<span class="nd"></span><span class="sl">${label}</span>`;
+chip.title='Sincronizzazione: '+label;
+}
+const pr=$('#presRow');
+if(pr){const r=room();if(r&&r.id!=='r-demo'){
+const me=DB.session?(DB.session.role==='master'?'master':'slave'):null;
+const st=role=>{if(role===me)return true;const p=Net.presence[role];return !!(p&&now()-p.ts<60000);};
+pr.innerHTML=`<span class="preschip ${st('master')?'on':''}"><span class="pd"></span>${esc(r.master.name)} · Master ${st('master')?'online':'assente'}</span>
+<span class="preschip ${st('slave')?'on':''}"><span class="pd"></span>${esc(r.slave.name)} · Schiava ${st('slave')?'online':'assente'}</span>`;
+}else pr.innerHTML='';}
+const ni=$('#netInfoBody');if(ni)ni.innerHTML=netInfoHTML();
+}
+function netInfoHTML(){
+const r=room();
+if(!r)return '<p class="sub">Nessuna stanza attiva.</p>';
+if(r.id==='r-demo')return `<p class="sub">La stanza demo <b style="color:var(--gold2)">LUNA01</b> è solo locale: serve per provare. Crea una stanza tua per giocare su due dispositivi.</p>`;
+const st=Net.status==='online'?'Connesso':Net.status==='connecting'?'Connessione…':'Locale (offline)';
+const me=DB.session?(DB.session.role==='master'?'master':'slave'):null;
+const pst=role=>{if(role===me)return'online (tu)';const p=Net.presence[role];return p&&now()-p.ts<60000?'online':'assente';};
+return `
+<div class="netrow">${icon('cloud')}Stanza <b>${r.code} · ${st}</b></div>
+<div class="netrow">${icon('crown')}Master (${esc(r.master.name)}) <b>${pst('master')}</b></div>
+<div class="netrow">${icon('heart')}Schiava (${esc(r.slave.name)}) <b>${pst('slave')}</b></div>
+<div class="steps">
+<div><span class="n">1</span>Il Master apre la stanza con internet attivo: la stanza viene pubblicata online, cifrata.</div>
+<div><span class="n">2</span>La Schiava inserisce il codice su <b style="color:var(--text)">qualsiasi browser o dispositivo</b>: la stanza viene trovata e sincronizzata.</div>
+<div><span class="n">3</span>Azioni, chat, punti e pausa si aggiornano in tempo reale su entrambi i lati.</div>
+</div>
+<p class="sub" style="margin-top:10px">${icon('lock')} I messaggi viaggiano su un broker pubblico ma sono cifrati <b style="color:var(--text)">AES-256-GCM</b> con una chiave derivata dal codice stanza: senza il codice nessuno può leggerli. Il codice è la chiave: condividilo solo con la tua Schiava.</p>`;
 }
 
 /* ---------- STATO UI ---------- */
@@ -710,13 +1044,14 @@ function touch(r){r.updatedAt=now();}
 function sysMsg(r,text,force){if(!r.prefs.sysChat&&!force)return;r.chat.push({id:uid(),role:'system',text,ts:now()});}
 function findAny(r,id){let a=r.actions.find(x=>x.id===id);if(a)return{item:a,list:'actions'};a=r.initials.find(x=>x.id===id);if(a)return{item:a,list:'initials'};return null;}
 function histItems(r){const out=[];
-r.initials.forEach(i=>{if(i.status!=='pending')out.push({id:i.id,kind:'initial',text:i.text,pts:i.status==='done'?i.pts:0,eff:i.status==='done'?i.pts:0,status:i.status,ts:i.completedAt||r.createdAt,note:i.note,special:i.special});});
+r.initials.forEach(i=>{if(i.status!=='pending')out.push({id:i.id,kind:'initial',text:i.text,pts:i.status==='done'?i.pts:0,eff:i.status==='done'?i.pts:-(i.pen||0),status:i.status,ts:i.completedAt||r.createdAt,note:i.note,special:i.special});});
 r.actions.forEach(a=>{if(a.kind==='edit')out.push({id:a.id,kind:'edit',text:a.text,pts:a.pts,eff:a.pts,status:'done',ts:a.createdAt,note:null});
 else if(a.status!=='pending')out.push({id:a.id,kind:'task',text:a.text,pts:a.pts,eff:a.status==='done'?a.pts:-(a.pen||Math.ceil(a.pts/2)),status:a.status,ts:a.completedAt||a.createdAt,note:a.note,catId:a.catId,toyId:a.toyId});});
 return out;}
 function penOf(a){return Math.ceil(a.pts/2);}
+function effOfItem(a){if(a.kind==='edit')return a.pts;if(a.status==='done')return a.pts;if(a.status==='refused'||a.status==='expired')return -(a.pen||penOf(a));return 0;}
 
-/* ---------- TOAST / MODAL / DRAWER / CONFIRM ---------- */
+/* ---------- TOAST / MODAL / DRAWER ---------- */
 function toast(msg,type,undoFn){const id=uid();const root=$('#toastRoot');
 while(root.children.length>=3)root.firstChild.remove();
 const el=document.createElement('div');el.className='toast '+(type||'');el.dataset.tid=id;
@@ -724,7 +1059,7 @@ el.innerHTML=`${icon(type==='bad'?'alert':type==='warn'?'clock':type==='ok'?'che
 if(undoFn)undoMap.set(id,undoFn);
 root.appendChild(el);
 setTimeout(()=>{if(el.isConnected){el.classList.add('out');setTimeout(()=>el.remove(),260);}undoMap.delete(id);},undoFn?7000:4200);}
-function openModal(html,opts){opts=opts||{};$('#modalRoot').innerHTML=`<div class="backdrop" data-backdrop="1"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+function openModal(html){$('#modalRoot').innerHTML=`<div class="backdrop" data-backdrop="1"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
 const f=$('#modalRoot [autofocus]')||$('#modalRoot input,#modalRoot textarea,#modalRoot select');if(f&&!isCoarse())setTimeout(()=>f.focus(),80);}
 function closeModal(){$('#modalRoot').innerHTML='';confirmCb=null;}
 function sheetHead(title,sub){return `<div class="sheet-head"><h2 class="serif">${title}</h2><button class="x" data-act="modal-close" aria-label="Chiudi">${icon('x')}</button></div>${sub?`<p class="sub">${sub}</p>`:''}`;}
@@ -764,7 +1099,7 @@ right=`${muteBtnHTML()}<button class="safebtn" data-act="safeword" aria-label="S
 ${ctx==='room'&&isMaster()?`<button class="icbtn" data-act="open-settings" aria-label="Impostazioni" title="Impostazioni">${icon('gear')}</button>`:''}
 ${ctx==='settings'?`<button class="icbtn" data-act="back-room" aria-label="Torna alla stanza" title="Torna alla stanza">${icon('chevl')}</button>`:''}
 <div class="menu-wrap">${av}<div class="menu">${menu}</div></div>`;}
-const center=ctx==='room'||ctx==='settings'?`<button class="codechip" data-act="copy-code" data-code="${r.code}" title="Copia codice">${icon('copy')}${r.code}</button>`:'';
+const center=(ctx==='room'||ctx==='settings')?`<button class="codechip" data-act="copy-code" data-code="${r.code}" title="Copia codice">${icon('copy')}${r.code}</button><button class="syncchip local" id="syncChip" data-act="sync-info" title="Sincronizzazione"><span class="nd"></span><span class="sl">…</span></button>`:'';
 const brandClick=ctx==='rooms'?`data-act="rooms"`:ctx==='settings'?`data-act="back-room"`:'';
 return `<header class="top"><div class="wrap topin">
 <div class="brand" ${brandClick?`style="cursor:pointer" ${brandClick}`:''}>M<em>&amp;</em>S<small>Game</small></div>
@@ -773,9 +1108,9 @@ ${center}<div class="spacer"></div>${right}</div></header>`;}
 /* ---------- VISTA: AUTH ---------- */
 function viewAuth(){
 const feats=`<div class="auth-feats">
-<div>${icon('lock')}<div><b>Sigillo d'iniziazione</b>Il gioco inizia solo quando la Schiava completa nome, colore e password.</div></div>
+<div>${icon('cloud')}<div><b>Due dispositivi, una stanza</b>Il codice funziona ovunque: Master e Schiava si sincronizzano online, cifrato.</div></div>
 <div>${icon('award')}<div><b>Punti e gradi</b>Ogni azione completata fa crescere il percorso, da Novizia in su.</div></div>
-<div>${icon('shield')}<div><b>Safeword sempre con te</b>Un tocco sospende tutto. Il gioco riprende solo quando volete.</div></div></div>`;
+<div>${icon('shield')}<div><b>Safeword sempre con te</b>Un tocco sospende tutto, su entrambi i dispositivi.</div></div></div>`;
 let form='';
 if(UI.authMode==='login'){form=`
 <h2 class="serif">Accesso Master</h2><p class="sub">Accedi per gestire le stanze.</p>
@@ -806,7 +1141,7 @@ else{
 const passStep=UI.slaveStep==='pass';
 form=`
 <h2 class="serif">${passStep?'Password della Schiava':'Entra nella stanza'}</h2>
-<p class="sub">${passStep?`La stanza <b style="color:var(--gold2)">${esc(UI.pendingCode||'')}</b> è protetta. Inserisci la password della Schiava.`:'Inserisci il codice di 6 caratteri.'}</p>
+<p class="sub">${passStep?`La stanza <b style="color:var(--gold2)">${esc(UI.pendingCode||'')}</b> è protetta. Inserisci la password della Schiava.`:'Inserisci il codice di 6 caratteri: la stanza viene cercata anche <b style="color:var(--text)">online</b>, su qualsiasi dispositivo.'}</p>
 ${passStep?`
 <form data-form="slave-pass" novalidate><div class="form-err"></div>
 <div class="field"><label>Password</label><div class="passwrap"><input name="password" type="password" autocomplete="current-password" placeholder="••••••••" autofocus required><button type="button" class="eye" data-act="toggle-pass" aria-label="Mostra password">${icon('eye')}</button></div></div>
@@ -814,13 +1149,15 @@ ${passStep?`
 <div class="auth-alt"><button class="linkbtn" data-act="go-slave">← Cambia codice</button></div>`:`
 <form data-form="slave-code" novalidate><div class="form-err"></div>
 <div class="field"><label>Codice Stanza</label><input class="code-input" name="code" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="······" autofocus required></div>
-<button class="btn btn-gold block" type="submit">${icon('chevr')}Entra</button></form>
+<button class="btn btn-gold block" type="submit" id="slaveEnterBtn">${icon('chevr')}Entra</button>
+<div class="slave-status" id="slaveStatus"><span class="spin"></span><span id="slaveStatusTxt">Ricerca della stanza online…</span></div>
+</form>
 <div class="auth-alt"><button class="linkbtn" data-act="go-login">Sei il Master? Accedi</button></div>
 <div class="demo-card"><b>${icon('spark')}Demo Schiava</b><p>Codice <code>LUNA01</code> · password <code>luna</code></p></div>`}`;}
 return `${headerHTML('auth')}<main><div class="wrap"><div class="auth-grid">
 <div class="auth-brand in"><div class="sigil">${sigilSVG()}</div><h1 class="serif">M<em>&amp;</em>S Game</h1><div class="tag">Il gioco del patto</div>${feats}</div>
 <div class="card auth-card in" style="--i:2">${form}</div>
-</div><p class="foot-note">${icon('lock')} I dati restano su questo dispositivo · nessun server, nessun account esterno.</p></div></main>`;}
+</div><p class="foot-note">${icon('lock')} Dati salvati sul dispositivo · sync online cifrata AES con il codice stanza · nessun account esterno.</p></div></main>`;}
 
 /* ---------- VISTA: STANZE ---------- */
 function viewRooms(){
@@ -830,7 +1167,7 @@ return `${headerHTML('rooms')}<main><div class="wrap">
 <div class="searchbar">${icon('search')}<input type="search" placeholder="Cerca stanza o nome…" data-in="rooms-q" value="${esc(UI.roomsQ)}"></div>
 <button class="btn btn-gold" data-act="new-room">${icon('plus')}Crea stanza</button></div>
 <div id="roomsList"></div>
-<p class="foot-note">Condividi il codice di 6 caratteri con la Schiava: lei entra dalla schermata «Entra con il codice».</p>
+<p class="foot-note">Condividi il codice con la Schiava: lei entra da qualsiasi dispositivo. Apri la stanza una volta con internet attivo per pubblicarla online.</p>
 </div></main>`;}
 function renderRoomsList(){
 const box=$('#roomsList');if(!box)return;const u=currentUser();
@@ -879,7 +1216,8 @@ return `<div class="card profile in">
 <div class="prog-col"><div class="progress"><i style="width:${pct}%"></i></div>
 <div class="prog-meta"><span>${esc(g.cur.name)}${g.next?' → '+esc(g.next.name):''}</span><span>${g.next?missing+' punti mancanti':'Grado massimo raggiunto'}</span></div></div>
 <div class="nextgrade"><div class="numlabel">Prossimo grado</div><b>${g.next?g.next.th:'—'}</b></div>
-</div></div>`;}
+</div>
+<div class="pres-row" id="presRow"></div></div>`;}
 function bannerHTML(r){
 if(r.paused)return `<div class="banner paused in">${icon('pause','big')}<div><h3 class="serif">Gioco in pausa</h3><p>Safeword attivo. Tutto è sospeso: azioni, scadenze e punti. Prendetevi il tempo.</p><div class="btnrow"><button class="btn btn-gold sm" data-act="resume">${icon('play')}Riprendi</button></div></div></div>`;
 if(!r.sealed)return '';
@@ -903,7 +1241,7 @@ if(h)h.textContent=histItems(r).length;if(c)c.textContent=r.chat.length;}
 function refreshRoom(){const r=room();if(!r||UI.view!=='room')return;
 const p=$('#profileBox');if(p)p.innerHTML=profileHTML(r);
 const b=$('#bannerBox');if(b)b.innerHTML=bannerHTML(r);
-updateCounts(r);
+updateCounts(r);updateSyncUI();
 if(UI.tab==='chat'){renderChatList();}else renderTab();
 if(UI.drawerId){const f=findAny(r,UI.drawerId);if(f)openActionDrawer(UI.drawerId);else closeDrawer();}
 renderSafe();}
@@ -913,7 +1251,7 @@ else if(UI.tab==='history'){box.innerHTML=historyTabHTML(r);renderHistList();}
 else{box.innerHTML=chatTabHTML(r);renderChatList();}}
 
 /* ---------- TAB AZIONI ---------- */
-function deadlineHTML(a){if(!a.deadline)return '';const left=a.deadline-now();const total=a.deadline-a.createdAt;const pct=clamp(left/total*100,0,100);const urg=left<H;
+function deadlineHTML(a){if(!a.deadline)return '';const left=a.deadline-now();const urg=left<H;
 return `<span class="cd ${urg?'urgent':''}" data-cd="${a.id}">${icon('clock')}${timeLeft(left)}</span>`;}
 function cdbarHTML(a){if(!a.deadline)return '';const left=a.deadline-now();const pct=clamp(left/(a.deadline-a.createdAt)*100,0,100);const urg=left<H;
 return `<div class="cdbar ${urg?'urgent':''}"><i data-cdbar="${a.id}" style="width:${pct}%"></i></div>`;}
@@ -953,7 +1291,7 @@ return `<div class="hist-stats in">
 <div class="card stat l"><b>${r.lost}</b><span>Persi</span></div>
 <div class="card stat s"><b>${r.points}</b><span>Saldo</span></div>
 <div class="card stat c"><b>${histItems(r).filter(x=>x.status==='done'&&x.kind!=='edit').length}</b><span>Completate</span></div></div>
-${views.length||true?`<div class="viewchips in" style="--i:1">${views.map(v=>`<span class="viewchip" data-act="view-apply" data-id="${v.id}">${icon('filter')}${esc(v.name)}<button class="vx" data-act="view-del" data-id="${v.id}" aria-label="Elimina vista">×</button></span>`).join('')}<button class="btn xs btn-ghost" data-act="view-save-open">${icon('plus')}Salva vista</button></div>`:''}
+<div class="viewchips in" style="--i:1">${views.map(v=>`<span class="viewchip" data-act="view-apply" data-id="${v.id}">${icon('filter')}${esc(v.name)}<button class="vx" data-act="view-del" data-id="${v.id}" aria-label="Elimina vista">×</button></span>`).join('')}<button class="btn xs btn-ghost" data-act="view-save-open">${icon('plus')}Salva vista</button></div>
 <div class="hist-tools in" style="--i:2">
 <div class="seg">${filters.map(f=>`<button class="${UI.histFilter===f[0]?'on':''}" data-act="hist-filter" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
 <select data-ch="hist-sort" aria-label="Ordinamento" style="width:auto">
@@ -985,7 +1323,7 @@ ${UI.bulk?`<input type="checkbox" data-ch="bulk-check" data-id="${x.id}" ${UI.se
 <span class="hist-ic" style="background:${hexA(h.col,.12)};color:${h.col};border:1px solid ${hexA(h.col,.4)}">${icon(h.ic)}</span>
 <div class="hist-main"><div class="t">${esc(x.text)}</div><div class="m"><span>${x.kind==='initial'?'Iniziale':x.kind==='edit'?'Modifica':'Azione'}</span>·<span>${fmtDT(x.ts)}</span>${x.status==='expired'?'<span class="chip warn" style="padding:1px 7px;font-size:10.5px">Scaduta</span>':''}${x.note?`<span>${icon('file')}</span>`:''}</div></div>
 <span class="pts ${x.eff>0?'plus':x.eff<0?'minus':''}">${x.eff>0?'+':''}${x.eff}</span></div>`;}).join('');
-const cbs=$$('#histList [data-ch="bulk-check"]');cbs.forEach(c=>{c.addEventListener('click',e=>e.stopPropagation());});}
+$$('#histList [data-ch="bulk-check"]').forEach(c=>{c.addEventListener('click',e=>e.stopPropagation());});}
 
 /* ---------- TAB CHAT ---------- */
 function chatTabHTML(r){const role=effRole();const wa=role==='master'?(UI.writeAs||'master'):'slave';
@@ -1044,7 +1382,7 @@ if(a.id!==b.id&&b.th>a.th){sysMsg(r,`🏅 ${r.slave.name} ha raggiunto il grado 
 function completeAction(id,opts){opts=opts||{};const r=room();if(!r||!guardPlay(r))return null;
 const f=findAny(r,id);if(!f||f.item.status!=='pending')return null;
 const old=r.points;const a=f.item;a.status='done';a.completedAt=now();if(opts.note)a.note=opts.note;
-r.earned+=a.pts;r.points+=a.pts;touch(r);
+touch(r);recompute(r);
 sysMsg(r,`${r.slave.name} ha completato «${a.text}» · +${a.pts} pt`);
 SFX.play('chime');const x=opts.x||innerWidth/2,y=opts.y||innerHeight*.4;FX.burst(x,y,50);
 toast(`+${a.pts} punti · ${a.text.slice(0,42)}${a.text.length>42?'…':''}`,'ok');
@@ -1052,11 +1390,11 @@ checkUnseal(r);gradeCheck(r,old);save();refreshRoom();return a;}
 function refuseAction(id){const r=room();if(!r||!guardPlay(r))return;
 const f=findAny(r,id);if(!f||f.item.status!=='pending')return;
 const a=f.item;const pen=penOf(a);a.status='refused';a.completedAt=now();a.pen=pen;
-r.lost+=pen;r.points-=pen;touch(r);
+touch(r);recompute(r);
 sysMsg(r,`${r.slave.name} ha rifiutato «${a.text}» · −${pen} pt`);
 SFX.play('err');toast(`Azione rifiutata · −${pen} pt`,'bad');save();refreshRoom();}
 function expireAction(r,a){const pen=penOf(a);a.status='expired';a.completedAt=now();a.pen=pen;
-r.lost+=pen;r.points-=pen;touch(r);
+touch(r);recompute(r);
 sysMsg(r,`⏳ Azione scaduta: «${a.text}» · −${pen} pt`);
 toast(`Scaduta: ${a.text.slice(0,40)}… · −${pen} pt`,'warn');}
 function checkUnseal(r){if(!r.sealed)return;const mand=r.initials.filter(i=>i.mandatory);
@@ -1087,7 +1425,7 @@ const HOURS=[[0,'Nessuna'],[1,'1 ora'],[3,'3 ore'],[6,'6 ore'],[12,'12 ore'],[24
 const hoursOpts=sel=>HOURS.map(h=>`<option value="${h[0]}" ${String(sel)===String(h[0])?'selected':''}>${h[1]}</option>`).join('');
 function catOpts(r,sel,all){return `${all?`<option value="all" ${sel==='all'?'selected':''}>Tutte le categorie</option>`:''}${r.cats.map(c=>`<option value="${c.id}" ${sel===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}`;}
 function toyOpts(r,sel,auto){return `<option value="" ${!sel?'selected':''}>Nessuno</option>${auto?`<option value="auto" ${sel==='auto'?'selected':''}>Casuale</option>`:''}${r.toys.map(t=>`<option value="${t.id}" ${sel===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}`;}
-function manualFormHTML(r,prefix){return `
+function manualFormHTML(r){return `
 <form data-form="manual" novalidate>
 <div class="form-err"></div>
 <div class="field"><label>Descrizione</label><textarea name="text" placeholder="Descrivi il compito… usa {amica} e {toy} per inserire nomi casuali" required></textarea>
@@ -1124,7 +1462,7 @@ if(!c||!c.templates.length)c=pick(pool);
 const tpl=pick(c.templates);const pts=clamp(Math.round(randInt(c.min,c.max)/5)*5,1,999);
 const toySel=UI.draw?UI.draw.toy:'auto';
 const res=resolvePlaceholders(r,tpl.t,toySel==='auto'?'auto':toySel||null);
-UI.draw={cat:UI.draw&&UI.draw.cat!=='all'?c.id:'all',hours:UI.draw?UI.draw.hours:0,toy:toySel,catId:c.id,raw:tpl.t,text:res.text,pts,tplPts:tpl.p,toyId:res.toyId};
+UI.draw={cat:UI.draw&&UI.draw.cat!=='all'?c.id:'all',hours:UI.draw?UI.draw.hours:0,toy:toySel,catId:c.id,raw:tpl.t,text:res.text,pts,toyId:res.toyId};
 SFX.play('whoosh');}
 function refreshDrawBoxes(){const r=room();if(!r||!UI.draw)return;$$('[data-draw-wrap]').forEach(w=>w.innerHTML=drawBoxHTML(r));}
 function openNewAction(tab){const r=room();if(!r)return;
@@ -1192,7 +1530,7 @@ const p=target==='master'?r.master:r.slave;
 const cost=target==='slave'&&effRole()==='slave'&&r.profileSet&&!r.sealed;
 openModal(`${sheetHead('Nome e colore',target==='slave'?(cost?'Cambiare dopo la prima volta costa <b style="color:#FF8FA5">3 punti</b>.':'La prima impostazione è gratuita.'):'Il profilo del Master in questa stanza.')}
 <form data-form="profile" data-target="${target}" novalidate><div class="form-err"></div>
-<div class="field"><label>${target==='master'?'Il tuo nome':'Il tuo nome'}</label><input name="name" type="text" value="${esc(p.name)}" maxlength="24" autocomplete="off" autofocus required></div>
+<div class="field"><label>Il tuo nome</label><input name="name" type="text" value="${esc(p.name)}" maxlength="24" autocomplete="off" autofocus required></div>
 <div class="field"><label>Il tuo colore</label>
 <div class="colorline"><input type="color" name="color" value="${hexOk(p.color)}" data-in="color-prev">
 <div class="colorprev" data-prev style="background:${hexA(p.color,.14)};border-color:${hexA(p.color,.5)};color:${hexOk(p.color)}">${esc(p.name)}</div></div>
@@ -1204,13 +1542,13 @@ name=name.trim().slice(0,24);color=hexOk(color);
 if(target==='master'){r.master.name=name;r.master.color=color;}
 else{
 const cost=!byMaster&&effRole()==='slave'&&r.profileSet&&!r.sealed;
-if(cost){r.points-=3;r.lost+=3;r.actions.push({id:uid(),kind:'edit',text:'Ha cambiato nome/colore',pts:-3,createdAt:now(),status:'done'});sysMsg(r,`${r.slave.name} ha cambiato nome/colore · −3 pt`);toast('Profilo aggiornato · −3 pt','warn');}
+if(cost){r.actions.push({id:uid(),kind:'edit',text:'Ha cambiato nome/colore',pts:-3,createdAt:now(),status:'done'});sysMsg(r,`${r.slave.name} ha cambiato nome/colore · −3 pt`);toast('Profilo aggiornato · −3 pt','warn');}
 else toast('Profilo aggiornato','ok');
 r.slave.name=name;r.slave.color=color;r.profileSet=true;
 const init=r.initials.find(i=>i.special==='profile'&&i.status==='pending');
-if(init){init.status='done';init.completedAt=now();init.note=`Nome: ${name} · Colore: ${color}`;r.earned+=init.pts;r.points+=init.pts;sysMsg(r,`${name} ha completato «${init.text}» · +${init.pts} pt`);}
+if(init){init.status='done';init.completedAt=now();init.note=`Nome: ${name} · Colore: ${color}`;sysMsg(r,`${name} ha completato «${init.text}» · +${init.pts} pt`);}
 }
-touch(r);save();checkUnseal(r);refreshRoom();
+touch(r);recompute(r);save();checkUnseal(r);refreshRoom();
 if(UI.view==='settings')renderSettingsBody();}
 function openPass(target){const r=room();const u=currentUser();
 const who=target==='master'?(u?u.name:'Master'):r.slave.name;
@@ -1221,7 +1559,7 @@ openModal(`${sheetHead('Password',`Nuova password per <b style="color:var(--gold
 <div class="btnrow"><button class="btn btn-gold" type="submit">${icon('key')}Salva</button><button type="button" class="btn btn-soft" data-act="modal-close">Annulla</button></div>
 </form>`);}
 
-/* ---------- DRAWER DETTAGLIO ---------- */
+/* ---------- DRAWER ---------- */
 function openActionDrawer(id){const r=room();if(!r)return;const f=findAny(r,id);if(!f){closeDrawer();return;}
 const a=f.item;const role=effRole();const isInit=f.list==='initials';const isEdit=a.kind==='edit';
 const c=!isInit&&!isEdit?catOf(r,a.catId):null;const toy=!isInit&&!isEdit?toyOf(r,a.toyId):null;
@@ -1249,12 +1587,13 @@ ${a.note?`<div class="proof-card"><div class="ph">${icon('file')}Nota / Prova</d
 <div class="btnrow">${btns}</div>`,id);}
 function deleteWithUndo(id){const r=room();const f=findAny(r,id);if(!f)return;
 const arr=f.list==='actions'?r.actions:r.initials;const idx=arr.findIndex(x=>x.id===id);if(idx<0)return;
-const snap=arr[idx];arr.splice(idx,1);touch(r);save();closeDrawer();refreshRoom();
-toast('Eliminata','bad',()=>{const rr=room();if(!rr)return;const a2=f.list==='actions'?rr.actions:rr.initials;a2.splice(Math.min(idx,a2.length),0,snap);touch(rr);save();refreshRoom();toast('Ripristinata','ok');});}
+const snap=arr[idx];const eff=effOfItem(snap);
+arr.splice(idx,1);r.basePoints=(r.basePoints||0)+eff;touch(r);recompute(r);save();closeDrawer();refreshRoom();
+toast('Eliminata','bad',()=>{const rr=room();if(!rr)return;const a2=f.list==='actions'?rr.actions:rr.initials;a2.splice(Math.min(idx,a2.length),0,snap);rr.basePoints=(rr.basePoints||0)-eff;touch(rr);recompute(rr);save();refreshRoom();toast('Ripristinata','ok');});}
 
 /* ---------- SAFEWORD ---------- */
 function renderSafe(){const root=$('#safeRoot');const r=room();
-if(r&&r.paused&&UI.view==='room'){if(root.dataset.on==='1'){return;}
+if(r&&r.paused&&UI.view==='room'){if(root.dataset.on==='1')return;
 root.dataset.on='1';
 root.innerHTML=`<div class="safe-overlay" role="alertdialog" aria-modal="true"><div class="safe-inner">
 <div class="safe-shield">${icon('shield')}</div>
@@ -1301,7 +1640,7 @@ ${r.paused?`<div class="banner paused in">${icon('pause','big')}<div><h3 class="
 <button class="btn btn-soft" data-act="goto-tab" data-tab="chat">${icon('chat')}Chat</button>
 <button class="btn btn-soft" data-act="switch-slave">${icon('swap')}Vista Schiava</button></div>
 <div class="sect-title in" style="--i:3">${icon('hist')}<h2 class="serif">Ultime attività</h2></div>
-${recent.length?recent.map((x,i)=>{const h=histIcon(x);return `<div class="hist-row in" style="--i:${i+4}" data-act="set-nav" data-sec="pending"><span class="hist-ic" style="background:${hexA(h.col,.12)};color:${h.col};border:1px solid ${hexA(h.col,.4)}">${icon(h.ic)}</span><div class="hist-main"><div class="t">${esc(x.text)}</div><div class="m">${fmtDT(x.ts)}</div></div><span class="pts ${x.eff>0?'plus':x.eff<0?'minus':''}">${x.eff>0?'+':''}${x.eff}</span></div>`;}).join(''):`<div class="card empty in">${sigilMini()}<h3 class="serif">Tutto tace</h3><p>Le attività appariranno qui.</p></div>`}`;}
+${recent.length?recent.map((x,i)=>{const h=histIcon(x);return `<div class="hist-row in" style="--i:${i+4}" data-act="goto-tab" data-tab="history"><span class="hist-ic" style="background:${hexA(h.col,.12)};color:${h.col};border:1px solid ${hexA(h.col,.4)}">${icon(h.ic)}</span><div class="hist-main"><div class="t">${esc(x.text)}</div><div class="m">${fmtDT(x.ts)}</div></div><span class="pts ${x.eff>0?'plus':x.eff<0?'minus':''}">${x.eff>0?'+':''}${x.eff}</span></div>`;}).join(''):`<div class="card empty in">${sigilMini()}<h3 class="serif">Tutto tace</h3><p>Le attività appariranno qui.</p></div>`}`;}
 else if(s==='rooms'){UI.view='rooms';render();return;}
 else if(s==='initials'){html=head('Azioni iniziali','Le prime azioni soft. Le obbligatorie spezzano il sigillo.')+listEditorHTML(r,'initials')+
 r.initials.map((i,ix)=>listRowHTML(r,'initials',i,ix,`${i.mandatory?'<span class="mand">Obbligatoria</span>':''}${i.special?`<span class="chip gold" style="padding:1px 8px;font-size:10.5px">${i.special==='profile'?'nome+colore':'password'}</span>`:''}<span class="chip ${i.status==='done'?'ok':'info'}" style="padding:1px 8px;font-size:10.5px">${i.status==='done'?'Fatta':'In attesa'}</span>`,i.pts+' pt',!i.special)).join('')+
@@ -1338,17 +1677,17 @@ else if(s==='prefs'){html=head('Preferenze','Tema, chat, condivisione e backup.'
 <div class="card panel in"><div class="pref-line"><div class="pl-t"><b>Tema</b><span>Velluto notturno o carta dorata.</span></div></div>
 <div class="theme-seg"><button class="${DB.global.theme==='dark'?'on':''}" data-act="theme-set" data-t="dark">${icon('moon')}Dark</button><button class="${DB.global.theme==='light'?'on':''}" data-act="theme-set" data-t="light">${icon('sun')}Light</button></div></div>
 <div class="card panel in" style="--i:1;margin-top:14px"><div class="pref-line"><div class="pl-t"><b>Eventi in chat</b><span>Messaggi di sistema per azioni, punti e gradi.</span></div><input type="checkbox" data-ch="pref-sys" ${r.prefs.sysChat?'checked':''} aria-label="Messaggi di sistema"></div></div>
-<div class="card panel in" style="--i:2;margin-top:14px"><div class="pref-line" style="border:none;padding-bottom:4px"><div class="pl-t"><b>Condivisione</b><span>Template per Telegram, WhatsApp e copia. Segnaposto: {schiava} {master} {azione} {punti} {grado} {codice}</span></div></div>
+<div class="card panel in" style="--i:2;margin-top:14px"><div class="pref-line"><div class="pl-t"><b>Sincronizzazione online</b><span>Il codice stanza funziona su qualsiasi dispositivo. Messaggi cifrati AES con il codice.</span></div><button class="btn btn-soft sm" data-act="sync-info">${icon('cloud')}Dettagli</button></div></div>
+<div class="card panel in" style="--i:3;margin-top:14px"><div class="pref-line" style="border:none;padding-bottom:4px"><div class="pl-t"><b>Condivisione</b><span>Template per Telegram, WhatsApp e copia. Segnaposto: {schiava} {master} {azione} {punti} {grado} {codice}</span></div></div>
 <form data-form="prefs" novalidate><div class="field"><textarea name="share" rows="3">${esc(r.prefs.share||DEFAULT_SHARE)}</textarea></div>
 <div class="btnrow" style="margin-top:4px"><button class="btn btn-gold sm" type="submit">${icon('check')}Salva</button><button type="button" class="btn btn-soft sm" data-act="prefs-preview">${icon('eye')}Anteprima</button><button type="button" class="btn btn-soft sm" data-act="prefs-reset">${icon('refresh')}Ripristina</button></div></form></div>
-<div class="card panel in" style="--i:3;margin-top:14px"><div class="pref-line" style="border:none;padding-bottom:8px"><div class="pl-t"><b>Esporta / Importa</b><span>Backup completo della stanza, chat e storico.</span></div></div>
+<div class="card panel in" style="--i:4;margin-top:14px"><div class="pref-line" style="border:none;padding-bottom:8px"><div class="pl-t"><b>Esporta / Importa</b><span>Backup completo della stanza, chat e storico.</span></div></div>
 <div class="btnrow" style="margin-top:0"><button class="btn btn-soft sm" data-act="exp-room">${icon('dl')}Esporta</button><button class="btn btn-soft sm" data-act="imp-room">${icon('ul')}Importa</button><button class="btn btn-soft sm" data-act="exp-chat">${icon('dl')}Chat</button><button class="btn btn-soft sm" data-act="exp-hist">${icon('dl')}Storico</button></div></div>`;}
 else if(s==='danger'){html=head('Danger Zone','Operazioni irreversibili. Procedi con cura.')+`
 <div class="danger-zone in"><h2 class="serif">${icon('alert')}Cancella stanza</h2>
-<p class="sub" style="margin-bottom:16px">Eliminando la stanza <b style="color:var(--text)">${r.code}</b> perderai azioni, chat, storico e punti. L'operazione può essere annullata solo subito, dal toast.</p>
+<p class="sub" style="margin-bottom:16px">Eliminando la stanza <b style="color:var(--text)">${r.code}</b> perderai azioni, chat, storico e punti. La stanza viene rimossa anche dall'online.</p>
 <button class="btn btn-danger" data-act="del-room-current">${icon('trash')}Elimina stanza</button></div>`;}
-box.innerHTML=html;
-if(s==='rooms'){UI.view='rooms';render();}}
+box.innerHTML=html;}
 function listRowHTML(r,list,item,idx,metaHtml,rightHtml,canDel){
 const drag=['initials','cats','toys'].includes(list);
 return `<div class="listrow in" style="--i:${idx}" ${drag?`draggable="true" data-drag-item="${list}" data-idx="${idx}"`:''}>
@@ -1404,7 +1743,9 @@ const reader=new FileReader();
 reader.onload=()=>{try{
 const d=JSON.parse(reader.result);const nr=d&&d.room;
 if(!nr||!nr.code||!nr.slave||!Array.isArray(nr.actions)||!Array.isArray(nr.chat))throw 0;
-nr.ownerId=u.id;
+nr.ownerId=u.id;nr.guest=false;
+if(typeof nr.basePoints!=='number')nr.basePoints=0;
+ensureSync(nr);recompute(nr);
 const existing=DB.rooms.find(x=>x.code===nr.code&&x.ownerId===u.id);
 const doImport=()=>{if(existing){nr.id=existing.id;DB.rooms[DB.rooms.indexOf(existing)]=nr;}else{if(DB.rooms.some(x=>x.id===nr.id))nr.id=uid();DB.rooms.push(nr);}
 save();toast(`Stanza ${nr.code} importata`,'ok');if(UI.view==='settings')renderSettingsBody();else render();};
@@ -1420,8 +1761,11 @@ if(UI.view==='auth')app.innerHTML=viewAuth();
 else if(UI.view==='rooms'){app.innerHTML=viewRooms();renderRoomsList();}
 else if(UI.view==='room'){app.innerHTML=viewRoom();const r=room();if(r){updateCounts(r);renderTab();}}
 else if(UI.view==='settings'){app.innerHTML=viewSettings();renderSettingsBody();}
-renderSafe();window.scrollTo({top:0});}
-function go(view){UI.view=view;render();}
+renderSafe();
+const r=(UI.view==='room'||UI.view==='settings')?room():null;
+if(r)Net.enter(r);else if(!Net.lookup)Net.leave();
+updateSyncUI();
+window.scrollTo({top:0});}
 
 /* ---------- EVENTI: CLICK ---------- */
 document.addEventListener('click',e=>{
@@ -1431,15 +1775,15 @@ if(!el){if(e.target.dataset&&e.target.dataset.backdrop)closeModal();return;}
 const act=el.dataset.act;const r=room();const u=currentUser();
 const id=el.dataset.id;
 switch(act){
-case'mute':DB.global.muted=!DB.global.muted;save();$$('#muteBtn').forEach(b=>{b.innerHTML=icon(DB.global.muted?'volx':'vol');b.title=DB.global.muted?'Suoni: off':'Suoni: on';});if(!DB.global.muted)SFX.play('tick');break;
+case'mute':DB.global.muted=!DB.global.muted;save(true);$$('#muteBtn').forEach(b=>{b.innerHTML=icon(DB.global.muted?'volx':'vol');b.title=DB.global.muted?'Suoni: off':'Suoni: on';});if(!DB.global.muted)SFX.play('tick');break;
 case'go-register':UI.authMode='register';render();break;
 case'go-login':UI.authMode='login';UI.slaveStep='code';render();break;
 case'go-slave':UI.authMode='slave';UI.slaveStep='code';UI.pendingCode=null;render();break;
-case'demo-login':{el.disabled=true;el.innerHTML='<span class="spin"></span>';ensureDemo().then(()=>{DB.session={role:'master',userId:'u-demo',roomCode:'LUNA01',as:null};save();UI.view='room';UI.tab='actions';render();toast('Benvenuto nella demo, Master Alex','ok');});break;}
+case'demo-login':{el.disabled=true;el.innerHTML='<span class="spin"></span>';ensureDemo().then(()=>{DB.session={role:'master',userId:'u-demo',roomCode:'LUNA01',as:null};save(true);UI.view='room';UI.tab='actions';render();toast('Benvenuto nella demo, Master Alex','ok');});break;}
 case'toggle-pass':{const w=el.closest('.passwrap');const inp=w&&w.querySelector('input');if(inp){inp.type=inp.type==='password'?'text':'password';el.innerHTML=icon(inp.type==='password'?'eye':'eyeoff');}break;}
-case'logout':DB.session=null;save();UI.view='auth';UI.authMode='login';UI.slaveStep='code';UI.bulk=false;UI.sel.clear();UI.ed=null;UI.chatReply=null;render();toast('Sei uscita dall\u2019account');break;
+case'logout':Net.stop();DB.session=null;save(true);UI.view='auth';UI.authMode='login';UI.slaveStep='code';UI.bulk=false;UI.sel.clear();UI.ed=null;UI.chatReply=null;render();toast('Sei uscita dall\u2019account');break;
 case'rooms':if(isMaster()){UI.view='rooms';render();}break;
-case'open-room':{const rm=DB.rooms.find(x=>x.id===id);if(rm){DB.session.roomCode=rm.code;DB.session.as=null;save();UI.view='room';UI.tab='actions';UI.bulk=false;UI.sel.clear();UI.chatReply=null;render();}break;}
+case'open-room':{const rm=DB.rooms.find(x=>x.id===id);if(rm){DB.session.roomCode=rm.code;DB.session.as=null;save(true);UI.view='room';UI.tab='actions';UI.bulk=false;UI.sel.clear();UI.chatReply=null;render();}break;}
 case'new-room':openModal(`${sheetHead('Crea stanza','Una stanza, un patto. Il codice di 6 caratteri si genera da solo.')}
 <form data-form="new-room" novalidate><div class="form-err"></div>
 <div class="field"><label>Nome della Schiava</label><input name="slave" placeholder="Schiava" maxlength="24" autofocus></div>
@@ -1449,10 +1793,11 @@ case'new-room':openModal(`${sheetHead('Crea stanza','Una stanza, un patto. Il co
 <div class="btnrow"><button class="btn btn-gold" type="submit">${icon('spark')}Crea</button><button type="button" class="btn btn-soft" data-act="modal-close">Annulla</button></div></form>`);break;
 case'copy-code':copyText(el.dataset.code).then(ok=>toast(ok?`Codice ${el.dataset.code} copiato`:'Copia non riuscita',ok?'ok':'bad'));SFX.play('tick');break;
 case'del-room':{const rm=DB.rooms.find(x=>x.id===id);if(!rm)break;
-confirmModal({title:'Eliminare la stanza?',body:`La stanza <b>${esc(rm.code)}</b> (${esc(rm.slave.name)}) e tutti i suoi dati saranno eliminati.`,okText:'Elimina',danger:true,onOk:()=>{
-const idx=DB.rooms.indexOf(rm);DB.rooms.splice(idx,1);if(DB.session.roomCode===rm.code)DB.session.roomCode=null;save();render();
-toast('Stanza eliminata','bad',()=>{DB.rooms.splice(Math.min(idx,DB.rooms.length),0,rm);save();render();toast('Stanza ripristinata','ok');});}});break;}
-case'del-room-current':{if(!r)break;openModal(`${sheetHead('Cancella stanza','Questa operazione elimina tutto.')}
+confirmModal({title:'Eliminare la stanza?',body:`La stanza <b>${esc(rm.code)}</b> (${esc(rm.slave.name)}) sarà eliminata anche dall'online.`,okText:'Elimina',danger:true,onOk:()=>{
+Net.clearRetained(rm.code);
+const idx=DB.rooms.indexOf(rm);DB.rooms.splice(idx,1);if(DB.session.roomCode===rm.code)DB.session.roomCode=null;save(true);render();
+toast('Stanza eliminata','bad',()=>{DB.rooms.splice(Math.min(idx,DB.rooms.length),0,rm);save(true);render();toast('Stanza ripristinata','ok');});}});break;}
+case'del-room-current':{if(!r)break;openModal(`${sheetHead('Cancella stanza','Questa operazione elimina tutto, anche online.')}
 <form data-form="del-room-confirm" novalidate><div class="form-err"></div>
 <div class="field"><label>Scrivi il codice <b style="color:var(--gold2)">${r.code}</b> per confermare</label><input name="code" class="code-input" maxlength="6" autocapitalize="characters" autocomplete="off" autofocus></div>
 <div class="btnrow"><button class="btn btn-danger" type="submit">${icon('trash')}Elimina stanza</button><button type="button" class="btn btn-soft" data-act="modal-close">Annulla</button></div></form>`);break;}
@@ -1460,8 +1805,8 @@ case'tab':UI.tab=el.dataset.tab;UI.bulk=false;UI.sel.clear();$$('.tabbtn').forEa
 case'goto-tab':UI.tab=el.dataset.tab;UI.view='room';render();break;
 case'menu':el.closest('.menu-wrap').classList.toggle('open');break;
 case'menu-close':$$('.menu-wrap.open').forEach(m=>m.classList.remove('open'));break;
-case'switch-slave':if(isMaster()&&r){DB.session.as='slave';UI.writeAs=null;save();UI.view='room';render();toast('Ora vedi la stanza come '+r.slave.name);}break;
-case'switch-master':if(isMaster()){DB.session.as=null;save();UI.view='room';render();toast('Bentornato, Master');}break;
+case'switch-slave':if(isMaster()&&r){DB.session.as='slave';UI.writeAs=null;save(true);UI.view='room';render();toast('Ora vedi la stanza come '+r.slave.name);}break;
+case'switch-master':if(isMaster()){DB.session.as=null;save(true);UI.view='room';render();toast('Bentornato, Master');}break;
 case'open-settings':if(isMaster()){UI.view='settings';UI.setSec='dashboard';UI.ed=null;render();}break;
 case'back-room':UI.view='room';render();break;
 case'set-nav':{const sec=el.dataset.sec;if(sec==='rooms'){UI.view='rooms';render();break;}UI.setSec=sec;UI.ed=null;$$('.set-nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));renderSettingsBody();break;}
@@ -1507,10 +1852,10 @@ case'hist-filter':UI.histFilter=el.dataset.f;UI.sel.clear();$$('.hist-tools .seg
 case'bulk-mode':UI.bulk=!UI.bulk;UI.sel.clear();renderTab();break;
 case'bulk-cancel':UI.bulk=false;UI.sel.clear();renderTab();break;
 case'bulk-all':{if(!r)break;filteredHist(r).forEach(x=>UI.sel.add(x.id));renderHistList();break;}
-case'bulk-del':{if(!r||!UI.sel.size)break;const snaps=[];
-UI.sel.forEach(xid=>{const f=findAny(r,xid);if(f){const arr=f.list==='actions'?r.actions:r.initials;const idx=arr.findIndex(x=>x.id===xid);if(idx>=0){snaps.push({list:f.list,idx,item:arr[idx]});arr.splice(idx,1);}}});
-const n=snaps.length;UI.sel.clear();UI.bulk=false;touch(r);save();refreshRoom();
-toast(`${n} voci eliminate`,'bad',()=>{const rr=room();if(!rr)return;snaps.sort((a,b)=>a.idx-b.idx).forEach(s=>{const arr=s.list==='actions'?rr.actions:rr.initials;arr.splice(Math.min(s.idx,arr.length),0,s.item);});touch(rr);save();refreshRoom();toast('Ripristinate','ok');});break;}
+case'bulk-del':{if(!r||!UI.sel.size)break;const snaps=[];let effSum=0;
+UI.sel.forEach(xid=>{const f=findAny(r,xid);if(f){const arr=f.list==='actions'?r.actions:r.initials;const idx=arr.findIndex(x=>x.id===xid);if(idx>=0){effSum+=effOfItem(arr[idx]);snaps.push({list:f.list,idx,item:arr[idx]});arr.splice(idx,1);}}});
+const n=snaps.length;r.basePoints=(r.basePoints||0)+effSum;UI.sel.clear();UI.bulk=false;touch(r);recompute(r);save();refreshRoom();
+toast(`${n} voci eliminate`,'bad',()=>{const rr=room();if(!rr)return;snaps.sort((a,b)=>a.idx-b.idx).forEach(s=>{const arr=s.list==='actions'?rr.actions:rr.initials;arr.splice(Math.min(s.idx,arr.length),0,s.item);});rr.basePoints=(rr.basePoints||0)-effSum;touch(rr);recompute(rr);save();refreshRoom();toast('Ripristinate','ok');});break;}
 case'view-save-open':openModal(`${sheetHead('Salva vista','Filtri, ordine e ricerca correnti, con un nome.')}
 <form data-form="view-save" novalidate><div class="form-err"></div>
 <div class="field"><label>Nome vista</label><input name="name" placeholder="Es. Rifiutate di marzo" maxlength="30" autofocus required></div>
@@ -1536,15 +1881,22 @@ toast('Eliminato','bad',()=>{const rr=room();if(!rr)return;listArr(rr,list).spli
 case'friend-del':{if(!r)break;const i=parseInt(el.dataset.i);const snap=r.friends[i];if(snap==null)break;r.friends.splice(i,1);touch(r);save();renderSettingsBody();
 toast('Nome eliminato','bad',()=>{const rr=room();if(!rr)return;rr.friends.splice(Math.min(i,rr.friends.length),0,snap);save();renderSettingsBody();});break;}
 case'restart-init':confirmModal({title:'Riavviare l\u2019iniziazione?',body:'Tutte le azioni iniziali tornano in attesa e il gioco viene risigillato. I punti già assegnati restano.',okText:'Riavvia',onOk:()=>{if(!r)return;
-r.initials.forEach(i=>{i.status='pending';i.completedAt=null;i.note=null;});r.sealed=true;touch(r);
+let keep=0;r.initials.forEach(i=>{if(i.status==='done')keep+=i.pts;else if(i.status==='refused')keep-=(i.pen||0);});
+r.basePoints=(r.basePoints||0)+keep;
+r.initials.forEach(i=>{i.status='pending';i.completedAt=null;i.note=null;delete i.pen;});r.sealed=true;touch(r);recompute(r);
 sysMsg(r,'L\u2019iniziazione è ricominciata. Il gioco è di nuovo sigillato.',true);save();SFX.play('gong');renderSettingsBody();toast('Iniziazione riavviata','warn');}});break;
-case'theme-set':DB.global.theme=el.dataset.t;save();applyTheme();renderSettingsBody();SFX.play('tick');break;
+case'theme-set':DB.global.theme=el.dataset.t;save(true);applyTheme();renderSettingsBody();SFX.play('tick');break;
 case'prefs-preview':openShare(null);break;
 case'prefs-reset':{if(!r)break;r.prefs.share=DEFAULT_SHARE;save();renderSettingsBody();toast('Template ripristinato','ok');break;}
 case'exp-room':exportRoom();break;
 case'exp-chat':exportChat();break;
 case'exp-hist':exportHist();break;
 case'imp-room':$('#importFile').click();break;
+case'sync-info':openModal(`${sheetHead('Sincronizzazione','Master e Schiava, su due dispositivi, nella stessa stanza.')}
+<div id="netInfoBody">${netInfoHTML()}</div>
+<div class="btnrow"><button class="btn btn-soft" data-act="sync-retry">${icon('refresh')}Riprova ora</button><button class="btn btn-gold" data-act="sync-publish">${icon('cloud')}Pubblica stanza ora</button><button class="btn btn-soft" data-act="modal-close">Chiudi</button></div>`);updateSyncUI();break;
+case'sync-retry':{const rr=room();Net.tries=0;Net.brokerIdx=0;if(rr&&rr.id!=='r-demo'){Net.code=null;Net.enter(rr);}toast('Riconnessione…');break;}
+case'sync-publish':{const rr=room();if(rr&&rr.id!=='r-demo'){Net.publishRoom(rr,true);toast(Net.status==='online'?'Stanza pubblicata online':'In attesa di connessione: pubblico appena online',Net.status==='online'?'ok':'warn');}break;}
 case'toast-undo':{const fn=undoMap.get(el.dataset.tid);undoMap.delete(el.dataset.tid);const t=el.closest('.toast');if(t)t.remove();if(fn)fn();break;}
 case'toast-x':{const t=el.closest('.toast');if(t){t.classList.add('out');setTimeout(()=>t.remove(),240);}break;}
 }});
@@ -1561,7 +1913,7 @@ const btn=f.querySelector('button[type=submit]');btn.disabled=true;const old=btn
 await ensureDemo();
 const usr=DB.users.find(x=>x.email===em);const h=await hashPass(pw);
 if(!usr||usr.pass!==h){btn.disabled=false;btn.innerHTML=old;return formErr(f,'Credenziali non valide. Riprova o usa la demo.');}
-DB.session={role:'master',userId:usr.id,roomCode:null,as:null};save();UI.view='rooms';render();SFX.play('chime');toast(`Bentornato, ${usr.name}`,'ok');}
+DB.session={role:'master',userId:usr.id,roomCode:null,as:null};save(true);UI.view='rooms';render();SFX.play('chime');toast(`Bentornato, ${usr.name}`,'ok');}
 else if(kind==='register'){
 const name=fv(f,'name'),em=fv(f,'email').toLowerCase(),p1=fv(f,'password'),p2=fv(f,'confirm');
 if(name.length<2)return formErr(f,'Il nome serve: almeno 2 caratteri.');
@@ -1573,30 +1925,49 @@ if(DB.users.some(x=>x.email===em))return formErr(f,'Email già registrata. Acced
 const nu={id:uid(),name,email:em,pass:await hashPass(p1),createdAt:now()};DB.users.push(nu);
 const nr=makeRoom({ownerId:nu.id,masterName:name});
 nr.chat.push({id:uid(),role:'system',text:`La stanza ${nr.code} è stata creata. Benvenute. Il gioco è sigillato: cominciate dall'iniziazione.`,ts:now()});
-DB.rooms.push(nr);DB.session={role:'master',userId:nu.id,roomCode:null,as:null};save();
+DB.rooms.push(nr);DB.session={role:'master',userId:nu.id,roomCode:null,as:null};save(true);
 UI.view='rooms';render();SFX.play('chord');FX.burst(innerWidth/2,innerHeight*.3,60);
 toast(`Account creato · prima stanza: ${nr.code}`,'ok');}
 else if(kind==='slave-code'){
 const code=fv(f,'code').toUpperCase();
 if(code.length!==6)return formErr(f,'Il codice ha 6 caratteri.');
+const btn=f.querySelector('#slaveEnterBtn');const status=f.querySelector('#slaveStatus');const stTxt=f.querySelector('#slaveStatusTxt');
+const setStatus=t=>{if(status){status.classList.add('show');stTxt.textContent=t;}};
+const restore=()=>{if(btn){btn.disabled=false;btn.innerHTML=icon('chevr')+'Entra';}if(status)status.classList.remove('show');};
+if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>Ricerca…';}
 await ensureDemo();
-const rm=DB.rooms.find(x=>x.code===code);
-if(!rm)return formErr(f,'Codice non trovato su questo dispositivo. Chiedi al Master di creare la stanza qui, o importa il suo export.');
+let rm=DB.rooms.find(x=>x.code===code);
+if(!rm){
+if(!navigator.onLine){restore();return formErr(f,'Sei offline: collegati a internet per cercare la stanza su questo dispositivo.');}
+setStatus('Ricerca della stanza online…');
+try{
+const remote=await Net.lookupRoom(code,t=>setStatus(t));
+if(remote){
+rm=remote;rm.id=uid();rm.ownerId='remote';rm.guest=true;rm.updatedAt=now();
+if(typeof rm.basePoints!=='number')rm.basePoints=0;
+ensureSync(rm);recompute(rm);
+DB.rooms.push(rm);save(true);
+toast('Stanza trovata online','ok');
+}
+}catch(err){restore();return formErr(f,err.message||'Ricerca online non riuscita. Riprova.');}
+}
+restore();
+if(!rm)return formErr(f,'Nessuna stanza con questo codice, né qui né online. Verifica il codice e chiedi al Master di aprire la stanza con internet attivo almeno una volta.');
 if(rm.slavePass){UI.slaveStep='pass';UI.pendingCode=code;render();}
-else{DB.session={role:'slave',userId:null,roomCode:code,as:null};save();UI.view='room';UI.tab='actions';render();SFX.play('chime');toast(`Benvenuta, ${rm.slave.name}`,'ok');}}
+else{DB.session={role:'slave',userId:null,roomCode:rm.code,as:null};save(true);UI.view='room';UI.tab='actions';render();SFX.play('chime');toast(`Benvenuta, ${rm.slave.name}`,'ok');}}
 else if(kind==='slave-pass'){
 const rm=DB.rooms.find(x=>x.code===UI.pendingCode);if(!rm){UI.slaveStep='code';render();return;}
 const h=await hashPass(fv(f,'password'));
 if(h!==rm.slavePass)return formErr(f,'Password non valida.');
-DB.session={role:'slave',userId:null,roomCode:rm.code,as:null};save();UI.view='room';UI.tab='actions';render();SFX.play('chime');toast(`Benvenuta, ${rm.slave.name}`,'ok');}
+DB.session={role:'slave',userId:null,roomCode:rm.code,as:null};save(true);UI.view='room';UI.tab='actions';render();SFX.play('chime');toast(`Benvenuta, ${rm.slave.name}`,'ok');}
 else if(kind==='new-room'){
 if(!u)return;
 const slave=fv(f,'slave')||'Schiava',master=fv(f,'master')||u.name,color=f.elements.color.value;
 const nr=makeRoom({ownerId:u.id,masterName:master,slaveName:slave,slaveColor:color});
 nr.chat.push({id:uid(),role:'system',text:`La stanza ${nr.code} è stata creata. Benvenute. Il gioco è sigillato: cominciate dall'iniziazione.`,ts:now()});
-DB.rooms.push(nr);DB.session.roomCode=nr.code;DB.session.as=null;save();closeModal();
+DB.rooms.push(nr);DB.session.roomCode=nr.code;DB.session.as=null;save(true);closeModal();
 UI.view='room';UI.tab='actions';render();SFX.play('chord');FX.burst(innerWidth/2,innerHeight*.3,60);
-toast(`Stanza creata · codice ${nr.code}`,'ok');}
+toast(`Stanza creata · codice ${nr.code} · raggiungibile online`,'ok');}
 else if(kind==='manual'){
 if(!r||!guardPlay(r))return;if(r.sealed)return formErr(f,'Il gioco è sigillato: completa prima l\u2019iniziazione.');
 const text=fv(f,'text');if(text.length<4)return formErr(f,'Descrivi il compito (almeno 4 caratteri).');
@@ -1619,10 +1990,10 @@ const p1=fv(f,'p1'),p2=fv(f,'p2');
 if(p1.length<6)return formErr(f,'Almeno 6 caratteri.');
 if(p1!==p2)return formErr(f,'Le password non coincidono.');
 const h=await hashPass(p1);
-if(f.dataset.target==='master'){if(!u)return;u.pass=h;save();closeModal();toast('Password del Master aggiornata','ok');}
+if(f.dataset.target==='master'){if(!u)return;u.pass=h;save(true);closeModal();toast('Password del Master aggiornata','ok');}
 else{if(!r)return;r.slavePass=h;touch(r);
 const init=r.initials.find(i=>i.special==='password'&&i.status==='pending');
-if(init){init.status='done';init.completedAt=now();init.note='Password impostata.';r.earned+=init.pts;r.points+=init.pts;sysMsg(r,`${r.slave.name} ha completato «${init.text}» · +${init.pts} pt`);toast(`Password impostata · +${init.pts} pt`,'ok');}
+if(init){init.status='done';init.completedAt=now();init.note='Password impostata.';sysMsg(r,`${r.slave.name} ha completato «${init.text}» · +${init.pts} pt`);recompute(r);toast(`Password impostata · +${init.pts} pt`,'ok');}
 else toast('Password della Schiava aggiornata','ok');
 save();closeModal();checkUnseal(r);refreshRoom();if(UI.view==='settings')renderSettingsBody();}
 SFX.play('tick');}
@@ -1662,8 +2033,9 @@ else if(kind==='view-save'){if(!r)return;const name=fv(f,'name');if(name.length<
 r.views=r.views||[];r.views.push({id:uid(),name,filter:UI.histFilter,sort:UI.histSort,q:UI.histQ});save();closeModal();renderTab();toast('Vista salvata','ok');}
 else if(kind==='del-room-confirm'){if(!r)return;
 if(fv(f,'code').toUpperCase()!==r.code)return formErr(f,'Il codice non coincide.');
-const snap=r,idx=DB.rooms.indexOf(r);DB.rooms.splice(idx,1);DB.session.roomCode=null;save();closeModal();UI.view='rooms';render();
-toast('Stanza eliminata','bad',()=>{DB.rooms.splice(Math.min(idx,DB.rooms.length),0,snap);save();render();toast('Stanza ripristinata','ok');});}
+Net.clearRetained(r.code);
+const snap=r,idx=DB.rooms.indexOf(r);DB.rooms.splice(idx,1);DB.session.roomCode=null;save(true);closeModal();UI.view='rooms';render();
+toast('Stanza eliminata','bad',()=>{DB.rooms.splice(Math.min(idx,DB.rooms.length),0,snap);save(true);render();toast('Stanza ripristinata','ok');});}
 });
 
 /* ---------- EVENTI: CHANGE / INPUT / KEY ---------- */
@@ -1684,7 +2056,7 @@ refreshDrawBoxes();}
 });
 let searchTimer=null;
 document.addEventListener('input',e=>{
-const el=e.target;const r=room();
+const el=e.target;
 if(el.dataset.in==='hist-q'){UI.histQ=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(renderHistList,120);}
 else if(el.dataset.in==='rooms-q'){UI.roomsQ=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(renderRoomsList,120);}
 else if(el.dataset.in==='color-prev'){const form=el.closest('form');const prev=form&&form.querySelector('[data-prev]');if(prev){const c=hexOk(el.value);const nm=form.elements.name?(form.elements.name.value||'Anteprima'):(form.elements.slave?(form.elements.slave.value||'Schiava'):'Anteprima');prev.style.background=hexA(c,.14);prev.style.borderColor=hexA(c,.5);prev.style.color=c;prev.textContent=nm;}
@@ -1697,7 +2069,7 @@ if(e.key==='Escape'){if($('#modalRoot .backdrop'))closeModal();else if($('#drawe
 if(e.target.id==='chatInput'&&e.key==='Enter'&&!e.shiftKey&&!isCoarse()){e.preventDefault();sendChat();}
 });
 
-/* ---------- DRAG & DROP (riordino liste) ---------- */
+/* ---------- DRAG & DROP ---------- */
 let dragCtx=null;
 document.addEventListener('dragstart',e=>{const it=e.target.closest('[data-drag-item]');if(!it)return;
 dragCtx={list:it.dataset.dragItem,idx:parseInt(it.dataset.idx)};it.classList.add('dragging');
@@ -1710,9 +2082,10 @@ if(arr&&to!==dragCtx.idx){const[m]=arr.splice(dragCtx.idx,1);arr.splice(to,0,m);
 dragCtx=null;});
 document.addEventListener('dragend',()=>{dragCtx=null;$$('.dragging,.dragover').forEach(x=>x.classList.remove('dragging','dragover'));});
 
-/* ---------- TICK: scadenze e countdown ---------- */
+/* ---------- TICK ---------- */
 setInterval(()=>{
 const r=room();if(!r)return;
+updateSyncUI();
 if(r.paused){const pt=$('[data-pause-timer]');if(pt)pt.textContent=timeLeft(now()-(r.pausedAt||now()));return;}
 let changed=false;
 r.actions.forEach(a=>{if(a.kind==='task'&&a.status==='pending'&&a.deadline&&now()>a.deadline){expireAction(r,a);changed=true;}});
@@ -1723,6 +2096,8 @@ $$('[data-cdbar]').forEach(bar=>{const f=findAny(r,bar.dataset.cdbar);if(!f||!f.
 const a=f.item;const pct=clamp((a.deadline-now())/(a.deadline-a.createdAt)*100,0,100);bar.style.width=pct+'%';
 const wrap=bar.parentElement;if(wrap)wrap.classList.toggle('urgent',a.deadline-now()<H);});
 },1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Net.publishPresence();});
+addEventListener('online',()=>{const r=room();if(r&&r.id!=='r-demo'&&Net.status!=='online'){Net.tries=0;Net.brokerIdx=0;Net.code=null;Net.enter(r);}});
 
 /* ---------- AVVIO ---------- */
 (async function init(){
