@@ -64,7 +64,7 @@
     .font-display { font-family:'Cinzel',serif; }
     .num { font-variant-numeric:tabular-nums; }
     body::before { content:''; position:fixed; inset:0; z-index:90; pointer-events:none; opacity:var(--noise-opacity); background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"); }
-    .ambient { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(900px 480px at 50% -10%, var(--glow), transparent 70%); }
+    .ambient { position:fixed; inset:0; z-index:0; pointer-events:none; }
     ::selection { background:var(--blood); color:#fff; }
     ::-webkit-scrollbar { width:10px; height:10px; }
     ::-webkit-scrollbar-thumb { background:var(--line-strong); border-radius:99px; border:2px solid var(--bg); }
@@ -298,7 +298,7 @@
 
     <main class="max-w-3xl mx-auto px-4 py-8 pb-16">
       <div class="card card-hero stitch overflow-hidden">
-        <div class="px-6 py-5" style="background:linear-gradient(90deg,var(--glow),transparent); border-bottom:1px solid var(--line)">
+        <div class="px-6 py-5" style="background:var(--glow); border-bottom:1px solid var(--line)">
           <div class="grid grid-cols-3 gap-3 items-start">
             <div class="min-w-0"><p class="label mb-1">Schiava</p><div class="flex items-center gap-2 min-w-0"><p id="slave-name-display" class="font-display text-lg sm:text-2xl truncate">Schiava</p><button data-slave-only onclick="window.openNameModal()" class="name-edit-btn shrink-0" title="Cambia nome e colore" aria-label="Cambia nome e colore"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button></div></div>
             <div class="text-center min-w-0"><p class="label mb-1">Schiava di</p><h1 id="master-name-display" class="font-display text-lg sm:text-2xl truncate">Master</h1></div>
@@ -692,7 +692,13 @@
         categories:{"1":{id:1,name:"Messaggio / Testo soft",basePoints:15,template:"Invia un messaggio soft"}, "2":{id:2,name:"Messaggio / Testo esplicito",basePoints:35,template:"Invia un messaggio esplicito"}, "3":{id:3,name:"Fantasia con amica",basePoints:50,template:"Scrivi una fantasia con {amica}"}, "4":{id:4,name:"Azione in casa (soft)",basePoints:30,template:"Esegui un'azione soft"}, "5":{id:5,name:"Azione in casa (media)",basePoints:50,template:"Esegui un'azione media"}, "6":{id:6,name:"Azione in casa (intensa)",basePoints:85,template:"Esegui un'azione intensa con {toy}"}, "7":{id:7,name:"Esibizionismo leggero",basePoints:65,template:"Prova di esibizionismo leggero"}, "8":{id:8,name:"Esibizionismo medio",basePoints:110,template:"Prova di esibizionismo medio"}, "9":{id:9,name:"Esibizionismo spinto",basePoints:170,template:"Prova di esibizionismo spinto"}, "10":{id:10,name:"Iniziativa spontanea",basePoints:60,template:"Prendi un'iniziativa a sorpresa"}, "11":{id:11,name:"Obbedienza verbale",basePoints:45,template:"Prova di obbedienza verbale"}, "12":{id:12,name:"Compito speciale",basePoints:100,template:"Compito speciale con {toy}"}},
         toys:{"1":{id:1,name:"Collare",points:20}, "2":{id:2,name:"Mascherina",points:25}, "3":{id:3,name:"Manette",points:30}, "4":{id:4,name:"Corda",points:45}, "5":{id:5,name:"Paddle",points:40}, "6":{id:6,name:"Frustino",points:50}, "7":{id:7,name:"Mollette",points:55}, "8":{id:8,name:"Plug piccolo",points:45}, "9":{id:9,name:"Vibratore",points:60}, "10":{id:10,name:"Bacchetta",points:75}},
         friends:{},
-        onboarding:{"name":{id:"name",kind:"name",description:"Imposta il tuo nome da schiava e il colore del profilo",points:10,status:"pending",required:true}}
+        onboarding:{
+          "name":{id:"name",kind:"name",description:"Imposta il tuo nome da schiava e il colore del profilo",points:10,status:"pending",required:true},
+          "task1":{id:"task1",kind:"task",description:"Scrivi un messaggio di buongiorno al Master",points:5,status:"pending",required:false},
+          "task2":{id:"task2",kind:"task",description:"Prepara un caffè o un tè per il Master",points:5,status:"pending",required:false},
+          "task3":{id:"task3",kind:"task",description:"Metti in ordine una stanza della casa",points:8,status:"pending",required:false},
+          "task4":{id:"task4",kind:"task",description:"Dedica 10 minuti a stretching o alla cura di te",points:8,status:"pending",required:false}
+        }
       },
       state: { points:0, unlocked:false, nameSet:false, paused:false, pausedAt:null },
       accounts: { master: { pass:"", set:false, color:DEFAULT_COLORS.master }, slave: { pass:"", set:false, color:DEFAULT_COLORS.slave } },
