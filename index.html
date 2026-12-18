@@ -194,15 +194,9 @@ button.chip-toy:hover { border-color:var(--brass); }
 </head>
 <body class="min-h-screen">
 <div class="ambient"></div>
-<!-- LOADING -->
-<div id="loading-screen" class="fixed inset-0 z-[70] flex items-center justify-center hidden" style="background:var(--bg)">
-<div class="flex flex-col items-center gap-4">
-<div class="w-12 h-12 border-4 border-t-blood-bright border-r-brass border-b-blood-bright border-l-brass rounded-full animate-spin"></div>
-<p class="t-faint text-sm">Connessione...</p>
-</div>
-</div>
+
 <!-- AUTH SCREEN -->
-<div id="auth-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
+<div id="auth-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4" style="background:var(--bg)">
 <div class="ambient"></div>
 <div id="auth-card" class="card card-hero stitch p-7 max-w-md w-full relative z-10 fade-in">
 <div class="flex justify-center mb-4"><svg width="52" height="52" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="27" r="15" stroke="var(--blood-bright)" stroke-width="5"/></svg></div>
@@ -221,6 +215,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <!-- SLAVE JOIN -->
 <div id="slave-join-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
 <div class="ambient"></div>
@@ -236,6 +231,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 <button onclick="showMasterAuth()" class="btn btn-ghost w-full">Sei il Master? Accedi</button>
 </div>
 </div>
+
 <!-- ROOMS LIST -->
 <div id="rooms-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
 <div class="ambient"></div>
@@ -250,6 +246,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <!-- MAIN APP -->
 <div id="main-view" class="min-h-screen relative z-10 hidden">
 <header class="app-header sticky top-0 z-40">
@@ -268,6 +265,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </header>
+
 <main class="max-w-3xl mx-auto px-4 py-8 pb-16">
 <div class="card card-hero stitch overflow-hidden">
 <div class="px-6 py-5" style="background:var(--glow); border-bottom:1px solid var(--line)">
@@ -283,26 +281,31 @@ button.chip-toy:hover { border-color:var(--brass); }
 <p id="points-to-next" class="text-xs t-faint mt-2 text-right num">500 punti mancanti</p>
 </div>
 </div>
+
 <div id="lock-gate" class="mt-6 hidden">
 <div class="card card-hero stitch gate-card p-6 text-center">
 <div class="flex justify-center mb-4"><div class="gate-ring w-16 h-16 rounded-full flex items-center justify-center" style="border:2px solid var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
 <h2 class="font-display text-2xl t-brass mb-2">Il gioco è sigillato</h2>
-<p class="t-muted text-sm mb-1">La Schiava deve completare l'azione iniziale.</p>
+<p class="t-muted text-sm mb-1">La Schiava deve completare almeno una azione iniziale.</p>
+<p class="t-faint text-xs mb-4">Le azioni obbligatorie sono nome, colore e password.</p>
 <div class="flex justify-center mb-4"><span id="gate-progress" class="chip chip-brass num"></span></div>
 <button id="gate-name-btn" data-slave-only onclick="startSystemAction('name')" class="btn btn-primary w-full">Imposta nome e colore</button>
-<button id="gate-switch-btn" data-master-only onclick="toast('In attesa della Schiava...','info')" class="btn btn-primary w-full">In attesa della Schiava...</button>
+<button id="gate-switch-btn" data-master-only onclick="switchToSlave()" class="btn btn-primary w-full">Passa all'account della Schiava</button>
 </div>
 </div>
+
 <div id="action-bar" class="mt-6 grid grid-cols-2 gap-3">
 <button onclick="openActionModal('draw')" class="btn btn-brass"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
 <button onclick="openActionModal('manual')" class="btn btn-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Crea azione</button>
 </div>
+
 <div id="onboarding-section" class="mt-12 hidden">
 <div class="flex items-center gap-3 mb-2"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 id="ob-title" class="font-display t-blood text-lg tracking-wider">Iniziazione</h2><div class="flex-1 h-px" style="background:var(--line)"></div></div>
 <p id="ob-sub" class="t-faint text-sm mb-3"></p>
 <div id="ob-stats" class="flex flex-wrap gap-2 mb-5"></div>
 <div id="onboarding-list-card" class="space-y-4"></div>
 </div>
+
 <div id="pending-section" class="mt-12">
 <div class="flex items-center gap-3 mb-5"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 class="font-display t-blood text-lg tracking-wider">Azioni in sospeso</h2><span id="pending-count-chip" class="chip chip-brass num">0</span><div class="flex-1 h-px" style="background:var(--line)"></div></div>
 <div id="pending-actions" class="space-y-4"></div>
@@ -310,6 +313,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </main>
 </div>
+
 <!-- CHAT VIEW -->
 <div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0">
@@ -349,6 +353,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <!-- HISTORY VIEW -->
 <div id="history-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0">
@@ -390,6 +395,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <!-- ADMIN VIEW -->
 <div id="admin-view" class="hidden min-h-screen relative z-10">
 <header class="app-header sticky top-0 z-40">
@@ -404,6 +410,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </header>
+
 <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
 <nav class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-1 px-1">
 <button data-section="dashboard" onclick="showAdminSection('dashboard')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
@@ -420,6 +427,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 <button data-section="settings" onclick="showAdminSection('settings')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Preferenze</button>
 <button data-section="danger" onclick="showAdminSection('danger')" class="admin-nav w-auto lg:w-full text-left px-4 py-3 t-blood"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>Danger Zone</button>
 </nav>
+
 <div class="lg:col-span-3">
 <div id="admin-dashboard" class="admin-section">
 <h2 class="font-display text-2xl t-blood mb-1">Dashboard</h2><p class="t-faint text-sm mb-6">Panoramica</p>
@@ -429,21 +437,23 @@ button.chip-toy:hover { border-color:var(--brass); }
 <div class="card p-5"><p class="label mb-2">In sospeso</p><p class="num text-3xl font-light t-brass" id="admin-pending-count">0</p></div>
 <div class="card p-5"><p class="label mb-2">Messaggi</p><p class="num text-3xl font-light t-blood" id="admin-chat-count">0</p></div>
 </div>
-<div class="flex gap-3 flex-wrap"><button onclick="showAdminSection('assign')" class="btn btn-primary">+ Assegna azione</button><button onclick="showAdminSection('draw')" class="btn btn-brass">Sorteggia</button><button onclick="openHistory('settings')" class="btn btn-ghost">Storico</button><button onclick="openChat('settings')" class="btn btn-ghost">Chat</button></div>
+<div class="flex gap-3 flex-wrap"><button onclick="showAdminSection('assign')" class="btn btn-primary">+ Assegna</button><button onclick="showAdminSection('draw')" class="btn btn-brass">Sorteggia</button><button onclick="openHistory('settings')" class="btn btn-ghost">Storico</button><button onclick="openChat('settings')" class="btn btn-ghost">Chat</button></div>
 </div>
+
 <div id="admin-rooms" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Le mie stanze</h2>
-<p class="t-faint text-sm mb-6">Gestisci le stanze di gioco.</p>
+<p class="t-faint text-sm mb-6">Gestisci le stanze.</p>
 <div class="flex gap-3 mb-6"><button onclick="createRoom()" class="btn btn-primary">+ Crea nuova stanza</button></div>
 <div id="rooms-list-admin" class="space-y-3"></div>
 </div>
+
 <div id="admin-onboarding" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Azioni iniziali</h2>
 <p class="t-faint text-sm mb-6">Le prime azioni soft.</p>
 <div id="ob-admin-status" class="card p-4 mb-6 flex items-center justify-between gap-3 flex-wrap"></div>
 <div id="onboarding-list" class="space-y-3 mb-6"></div>
 <div class="card p-5">
-<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">1/5</span></div>
+<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">5/5</span></div>
 <input type="hidden" id="edit-ob-id" value="" />
 <div class="flex flex-col sm:flex-row gap-3"><input id="new-ob-desc" placeholder="Descrizione" class="input flex-1" /><input id="new-ob-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div>
 <label class="flex items-center gap-3 mt-3 cursor-pointer"><input type="checkbox" id="new-ob-required" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm t-muted">Obbligatoria</span></label>
@@ -451,6 +461,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 <div class="card p-5 mt-6"><h3 class="label mb-2">Riavvia iniziazione</h3><p class="text-xs t-faint mb-3">Riporta tutte le azioni in attesa.</p><button onclick="restartOnboarding()" class="btn btn-ghost btn-sm">Riavvia</button></div>
 </div>
+
 <div id="admin-assign" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Assegna Azione</h2><p class="t-faint text-sm mb-6">Crea un compito</p>
 <div class="card p-6 space-y-5">
@@ -461,6 +472,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 <button onclick="assignAction()" class="btn btn-primary w-full">Assegna</button>
 </div>
 </div>
+
 <div id="admin-draw" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Sorteggia</h2><p class="t-faint text-sm mb-6">Pesca casuale</p>
 <div class="card p-6 space-y-5">
@@ -471,41 +483,51 @@ button.chip-toy:hover { border-color:var(--brass); }
 <div id="draw-result" class="hidden surface rounded-xl p-5"><div class="flex justify-between items-start gap-3 mb-2"><span class="chip" id="draw-cat"></span><span class="t-brass font-semibold num text-sm whitespace-nowrap"><span id="draw-points"></span> pt</span></div><p id="draw-desc" class="text-[15px] mb-3"></p><div id="draw-toys" class="hidden flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3"><button onclick="confirmDraw()" class="btn btn-primary btn-sm flex-1">Assegna</button><button onclick="startDraw()" class="btn btn-ghost btn-sm flex-1">Rilancia</button></div></div>
 </div>
 </div>
+
 <div id="admin-pending" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Azioni in sospeso</h2><div id="admin-pending-list" class="space-y-3"></div></div>
+
 <div id="admin-categories" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Categorie</h2><p class="t-faint text-sm mb-6">Template e punti</p><div id="categories-list" class="space-y-3 mb-6"></div>
 <div class="card p-5"><h3 class="label mb-3">Nuova / Modifica</h3><input type="hidden" id="edit-cat-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-cat-name" placeholder="Nome" class="input flex-1" /><input id="new-cat-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div><input id="new-cat-template" placeholder="Template" class="input mt-3" /><div class="flex gap-3 mt-3"><button onclick="saveCategory()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetCategoryForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
 </div>
+
 <div id="admin-toys" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Toys</h2><p class="t-faint text-sm mb-6">Giochi</p><div id="toys-list" class="space-y-3 mb-6"></div>
 <div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-toy-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-toy-name" placeholder="Nome" class="input flex-1" /><input id="new-toy-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:8rem" /><button onclick="saveToy()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetToyForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
 </div>
+
 <div id="admin-ranks" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-6">Gradi</h2><div id="ranks-list" class="space-y-3 mb-6"></div>
 <div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-rank-level" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-rank-name" placeholder="Nome" class="input flex-1" /><input id="new-rank-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:9rem" /><button onclick="saveRank()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetRankForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
 </div>
+
 <div id="admin-names" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-6">Amiche</h2>
 <div class="card p-5"><h3 class="label mb-3">Nomi</h3><div id="friends-list" class="space-y-2 mb-4"></div><div class="flex gap-3"><input type="hidden" id="edit-friend-index" value="" /><input id="new-friend" placeholder="Nome" class="input flex-1" /><button onclick="saveFriend()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetFriendForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
 </div>
+
 <div id="admin-accounts" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Account</h2>
 <p class="t-faint text-sm mb-6">Gestisci profili.</p>
 <div id="accounts-list" class="space-y-4 mb-6"></div>
-<div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
+<div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
 </div>
+
 <div id="admin-settings" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-6">Preferenze</h2>
 <div class="space-y-6">
 <div class="card p-5"><h3 class="font-medium mb-3">Tema</h3><div class="flex gap-3"><button data-theme-btn="dark" onclick="setTheme('dark')" class="btn btn-ghost btn-sm">Dark</button><button data-theme-btn="light" onclick="setTheme('light')" class="btn btn-ghost btn-sm">Light</button></div></div>
 <div class="card p-5"><h3 class="font-medium mb-1">Chat</h3><p class="text-xs t-faint mb-3">Eventi in chat.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema</span></label></div>
 <div class="card p-5"><h3 class="font-medium mb-1">Condivisione</h3><p class="text-xs t-faint mb-3">Telegram.</p><input id="set-telegram-link" placeholder="https://t.me/..." class="input mb-4" /><label class="label block mb-2">Template</label><textarea id="set-share-template" rows="8" class="input mb-2" style="font-size:.8rem;line-height:1.55"></textarea><div id="share-tokens" class="flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3 flex-wrap"><button onclick="saveShareSettings()" class="btn btn-primary btn-sm">Salva</button><button onclick="previewShare()" class="btn btn-brass btn-sm">Anteprima</button><button onclick="resetShareTemplate()" class="btn btn-ghost btn-sm">Ripristina</button></div></div>
+<div class="card p-5"><h3 class="font-medium mb-3">Esporta / Importa</h3><div class="flex gap-3 flex-wrap"><button onclick="exportData()" class="btn btn-ghost btn-sm">↓ Esporta</button><label class="btn btn-ghost btn-sm cursor-pointer">↑ Importa<input type="file" accept=".json" class="hidden" onchange="importData(event)" /></label><button onclick="exportChat()" class="btn btn-ghost btn-sm">↓ Chat</button><button onclick="exportHistory()" class="btn btn-ghost btn-sm">↓ Storico</button></div></div>
 </div>
 </div>
+
 <div id="admin-danger" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Danger Zone</h2><div class="card danger-card p-6"><p class="t-muted mb-4">Cancella stanza.</p><button onclick="deleteCurrentRoom()" class="btn btn-primary">Elimina stanza</button></div></div>
 </div>
 </div>
 </div>
+
 <!-- MODALS -->
 <div id="account-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountModal()">
 <div class="card stitch max-w-sm w-full overflow-hidden">
@@ -521,6 +543,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <div id="name-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeNameModal()">
 <div id="name-card" class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6 max-h-[90vh] overflow-y-auto">
@@ -535,6 +558,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <div id="proof-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeProofModal()">
 <div id="proof-card" class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[88vh] overflow-y-auto">
@@ -546,6 +570,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <div id="share-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[88vh] overflow-y-auto">
@@ -560,6 +585,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <div id="action-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeActionModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[85vh] overflow-y-auto">
@@ -582,6 +608,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
+
 <div id="pause-overlay" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4" style="background:rgba(7,12,10,.96)">
 <div class="text-center max-w-sm w-full">
 <div class="breath mx-auto mb-8 w-24 h-24 rounded-full flex items-center justify-center" style="border:2px solid rgba(158,201,184,.5)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ec9b8" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></div>
@@ -591,8 +618,10 @@ button.chip-toy:hover { border-color:var(--brass); }
 <button onclick="resumeGame()" class="btn w-full" style="border:1px solid rgba(158,201,184,.5); color:#cfe6dc; background:rgba(158,201,184,.08)">Riprendi</button>
 </div>
 </div>
+
 <div id="toasts" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
-<!-- FIREBASE -->
+
+<!-- FIREBASE SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -630,30 +659,61 @@ const SHARE_TEMPLATE = `⛓ {gioco} · {stato}\n{schiava} — schiava di {master
 const SHARE_TOKENS = ["gioco","schiava","master","stato","azione","categoria","punti","bonus","toy","scadenza","nota","data"];
 
 const defaultData = {
-config: {
-masterName:"Master", slaveName:"Schiava", theme:"dark", shareTelegram:"", shareTemplate:SHARE_TEMPLATE, chatSystem:true,
-ranks:{ "1":{level:1,name:"Novizia",points:0}, "2":{level:2,name:"Schiava principiante",points:500}, "3":{level:3,name:"Schiava in addestramento",points:1300}, "4":{level:4,name:"Schiava ubbidiente",points:2500}, "5":{level:5,name:"Schiava dedicata",points:4200}, "6":{level:6,name:"Schiava esperta",points:6200}, "7":{level:7,name:"Schiava personale",points:8200}, "8":{level:8,name:"Schiava totale",points:10000} },
-categories:{"1":{id:1,name:"Messaggio / Testo soft",basePoints:15,template:"Invia un messaggio soft"}, "2":{id:2,name:"Messaggio / Testo esplicito",basePoints:35,template:"Invia un messaggio esplicito"}, "3":{id:3,name:"Fantasia con amica",basePoints:50,template:"Scrivi una fantasia con {amica}"}, "4":{id:4,name:"Azione in casa (soft)",basePoints:30,template:"Esegui un'azione soft"}, "5":{id:5,name:"Azione in casa (media)",basePoints:50,template:"Esegui un'azione media"}, "6":{id:6,name:"Azione in casa (intensa)",basePoints:85,template:"Esegui un'azione intensa con {toy}"}, "7":{id:7,name:"Esibizionismo leggero",basePoints:65,template:"Prova di esibizionismo leggero"}, "8":{id:8,name:"Esibizionismo medio",basePoints:110,template:"Prova di esibizionismo medio"}, "9":{id:9,name:"Esibizionismo spinto",basePoints:170,template:"Prova di esibizionismo spinto"}, "10":{id:10,name:"Iniziativa spontanea",basePoints:60,template:"Prendi un'iniziativa a sorpresa"}, "11":{id:11,name:"Obbedienza verbale",basePoints:45,template:"Prova di obbedienza verbale"}, "12":{id:12,name:"Compito speciale",basePoints:100,template:"Compito speciale con {toy}"}},
-toys:{"1":{id:1,name:"Collare",points:20}, "2":{id:2,name:"Mascherina",points:25}, "3":{id:3,name:"Manette",points:30}, "4":{id:4,name:"Corda",points:45}, "5":{id:5,name:"Paddle",points:40}, "6":{id:6,name:"Frustino",points:50}, "7":{id:7,name:"Mollette",points:55}, "8":{id:8,name:"Plug piccolo",points:45}, "9":{id:9,name:"Vibratore",points:60}, "10":{id:10,name:"Bacchetta",points:75}},
-friends:{},
-onboarding:{"name":{id:"name",kind:"name",description:"Imposta il tuo nome da schiava e il colore del profilo",points:10,status:"pending",required:true}}
-},
-state: { points:0, unlocked:false, nameSet:false, paused:false, pausedAt:null },
-accounts: { master: { pass:"", set:false, color:DEFAULT_COLORS.master }, slave: { pass:"", set:false, color:DEFAULT_COLORS.slave } },
-pending: {},
-history: {},
-chat: {}
+masterName:"Master", slaveName:"Schiava",
+accounts:{ master:{pass:"",set:false,color:DEFAULT_COLORS.master}, slave:{pass:"",set:false,color:DEFAULT_COLORS.slave} },
+points:0, theme:"dark", paused:false, pausedAt:null, unlocked:false, nameSet:false, friends:[],
+chat:[
+{ id:"seed-1", sender:"system", text:"Chat interna attivata.", date:Date.now()-1000*60*62, kind:"text" },
+{ id:"seed-2", sender:"master", text:"Benvenuta. Imposta nome, colore e password.", date:Date.now()-1000*60*60, kind:"text" },
+{ id:"seed-3", sender:"slave", text:"Sì, Master.", date:Date.now()-1000*60*58, kind:"text", replyToId:"seed-2", replyTo:{ sender:"master", text:"Benvenuta. Imposta nome, colore e password." } }
+],
+chatSeen:{ master:0, slave:0 }, chatSystem:true, shareTelegram:"", shareTemplate:SHARE_TEMPLATE,
+onboarding:[
+{ id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true },
+{ id:"pass", kind:"password", description:"Imposta la password del tuo account", points:10, status:"pending", required:true },
+{ id:101, kind:"task", description:"Scrivi un messaggio di buongiorno al Master", points:5, status:"pending", required:false },
+{ id:102, kind:"task", description:"Prepara un caffè o un tè per il Master", points:5, status:"pending", required:false },
+{ id:103, kind:"task", description:"Metti in ordine una stanza della casa", points:8, status:"pending", required:false }
+],
+toys:[
+{ id:1, name:"Collare", points:20 }, { id:2, name:"Mascherina / Blindfold", points:25 },
+{ id:3, name:"Manette", points:30 }, { id:4, name:"Corda (shibari soft)", points:45 },
+{ id:5, name:"Paddle", points:40 }, { id:6, name:"Frustino / Crop", points:50 },
+{ id:7, name:"Mollette", points:55 }, { id:8, name:"Plug piccolo", points:45 },
+{ id:9, name:"Vibratore", points:60 }, { id:10, name:"Bacchetta / Wand", points:75 }
+],
+categories:[
+{ id:1, name:"Messaggio / Testo soft", basePoints:15, template:"Invia un messaggio soft al Master" },
+{ id:2, name:"Messaggio / Testo esplicito", basePoints:35, template:"Invia un messaggio esplicito al Master" },
+{ id:3, name:"Fantasia con nome di un'amica", basePoints:50, template:"Scrivi una fantasia con {amica}" },
+{ id:4, name:"Azione in casa (soft)", basePoints:30, template:"Esegui un'azione soft in casa" },
+{ id:5, name:"Azione in casa (media)", basePoints:50, template:"Esegui un'azione media in casa" },
+{ id:6, name:"Azione in casa (intensa)", basePoints:85, template:"Esegui un'azione intensa in casa con {toy}" },
+{ id:7, name:"Esibizionismo leggero", basePoints:65, template:"Prova di esibizionismo leggero" },
+{ id:8, name:"Esibizionismo medio", basePoints:110, template:"Prova di esibizionismo medio" },
+{ id:9, name:"Esibizionismo spinto", basePoints:170, template:"Prova di esibizionismo spinto" },
+{ id:10, name:"Iniziativa spontanea", basePoints:60, template:"Prendi un'iniziativa spontanea a sorpresa" },
+{ id:11, name:"Umiliazione / Obbedienza verbale", basePoints:45, template:"Prova di obbedienza verbale" },
+{ id:12, name:"Compito speciale / Personalizzato", basePoints:100, template:"Compito speciale con {toy}: il Master deciderà i dettagli" }
+],
+ranks:[
+{ level:1, name:"Novizia", points:0 }, { level:2, name:"Schiava principiante", points:500 },
+{ level:3, name:"Schiava in addestramento", points:1300 }, { level:4, name:"Schiava ubbidiente", points:2500 },
+{ level:5, name:"Schiava dedicata", points:4200 }, { level:6, name:"Schiava esperta", points:6200 },
+{ level:7, name:"Schiava personale", points:8200 }, { level:8, name:"Schiava totale", points:10000 }
+],
+pending:[], history:[]
 };
 
 // HELPERS
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pick = a => { const keys=Object.keys(a); return keys.length ? a[keys[Math.floor(Math.random()*keys.length)]] : null; };
+const pick = a => a.length ? a[Math.floor(Math.random()*a.length)] : null;
 const validHex = h => /^#[0-9a-f]{6}$/i.test(String(h||""));
 const accountColor = role => { const a=data?.accounts?.[role]; return (a&&validHex(a.color))?a.color:(DEFAULT_COLORS[role]||"#c9a962"); };
 const onColor = h => { const m=/^#([0-9a-f]{6})$/i.exec(String(h||"")); if(!m)return"#fff"; const n=parseInt(m[1],16); const L=(0.2126*((n>>16)&255)+0.7152*((n>>8)&255)+0.0722*(n&255))/255; return L>0.62?"#12100f":"#ffffff"; };
 const tint = (c,pct,base) => `color-mix(in srgb, ${c} ${pct}%, ${base})`;
-const nameOf = r => r === "master" ? data.config.masterName : r === "slave" ? data.config.slaveName : "Sistema";
+const nameOf = r => r === "master" ? data.masterName : r === "slave" ? data.slaveName : "Sistema";
 const initialOf = r => (nameOf(r) || "?").trim().charAt(0).toUpperCase();
 const senderColor = s => (s === "master" || s === "slave") ? accountColor(s) : "var(--faint)";
 const fmtDate = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -676,10 +736,10 @@ async function copyText(t){ try{ if(navigator.clipboard&&window.isSecureContext)
 function download(name,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
 
 // DB SYNC
-async function saveData(partialUpdate) {
-if (!currentGameId) return;
+async function saveData() {
+if (!currentGameId || !data) return;
 try {
-await update(ref(db, 'games/' + currentGameId), partialUpdate);
+await set(ref(db, 'games/' + currentGameId), data);
 } catch (e) {
 toast("Errore salvataggio: " + e.message, "err");
 }
@@ -690,16 +750,15 @@ currentGameId = gameId;
 currentUserRole = role;
 if (role === 'slave') localStorage.setItem('ms_slave_gameId', gameId);
 
-$("loading-screen").classList.remove("hidden");
 $("auth-screen").classList.add("hidden");
 $("slave-join-screen").classList.add("hidden");
 $("rooms-screen").classList.add("hidden");
+$("main-view").classList.remove("hidden");
 
 if (dbUnsubscribe) dbUnsubscribe();
 
 const gameRef = ref(db, 'games/' + gameId);
 dbUnsubscribe = onValue(gameRef, (snapshot) => {
-$("loading-screen").classList.add("hidden");
 if (!snapshot.exists()) {
 if (role === 'slave') {
 localStorage.removeItem('ms_slave_gameId');
@@ -709,17 +768,9 @@ showSlaveJoin();
 return;
 }
 data = snapshot.val();
-if (!data.config) data.config = defaultData.config;
-if (!data.state) data.state = defaultData.state;
-if (!data.accounts) data.accounts = defaultData.accounts;
-if (!data.pending) data.pending = {};
-if (!data.history) data.history = {};
-if (!data.chat) data.chat = {};
-
 applyTheme();
 renderAll();
 }, (error) => {
-$("loading-screen").classList.add("hidden");
 toast("Errore: " + error.message, "err");
 });
 }
@@ -763,7 +814,6 @@ showMasterAuth();
 };
 
 onAuthStateChanged(auth, (user) => {
-$("loading-screen").classList.add("hidden");
 if (user) {
 showRoomsList(user.uid);
 } else {
@@ -816,10 +866,7 @@ window.createRoom = async () => {
 const user = auth.currentUser;
 if (!user) return;
 const code = generateRoomCode();
-const newRoomData = {
-...defaultData,
-config: { ...defaultData.config, masterUid: user.uid, createdAt: Date.now() }
-};
+const newRoomData = { ...defaultData, createdAt: Date.now() };
 try {
 await set(ref(db, 'games/' + code), newRoomData);
 await update(ref(db, 'users/' + user.uid + '/rooms/' + code), { createdAt: Date.now() });
@@ -892,11 +939,11 @@ $("join-code").disabled = false;
 }
 };
 
-// RENDER (mantenuto tutto dal codice originale)
+// RENDER - MANTENUTO TUTTO DAL CODICE ORIGINALE
 function applyTheme() {
-document.documentElement.classList.toggle("dark", data.config.theme !== "light");
-document.querySelector('meta[name="theme-color"]').setAttribute("content", data.config.theme === "light" ? "#f4f1ec" : "#0a0a0b");
-document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("theme-active", b.dataset.themeBtn === data.config.theme));
+document.documentElement.classList.toggle("dark", data.theme !== "light");
+document.querySelector('meta[name="theme-color"]').setAttribute("content", data.theme === "light" ? "#f4f1ec" : "#0a0a0b");
+document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("theme-active", b.dataset.themeBtn === data.theme));
 }
 
 function renderAll() {
@@ -925,46 +972,42 @@ $("room-code-display").textContent = currentGameId;
 }
 
 function getCurrentRank() {
-let c = {level:1, name:"Novizia", points:0};
-const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
-for (let r of ranks) { if (data.state.points >= r.points) c = r; }
+let c = data.ranks[0];
+for (let r of data.ranks) { if (data.points >= r.points) c = r; }
 return c;
 }
 function getNextRank() {
 const c = getCurrentRank();
-const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
-return ranks.find(r => r.points > c.points) || null;
+return [...data.ranks].sort((a,b)=>a.points-b.points).find(r => r.points > c.points) || null;
 }
 
 function renderMain() {
-const sn = $("slave-name-display"); sn.textContent = data.config.slaveName; sn.title = data.config.slaveName; sn.style.color = accountColor("slave");
-const mn = $("master-name-display"); mn.textContent = data.config.masterName; mn.title = data.config.masterName; mn.style.color = accountColor("master");
-$("current-points").textContent = data.state.points.toLocaleString("it-IT");
+const sn = $("slave-name-display"); sn.textContent = data.slaveName; sn.title = data.slaveName; sn.style.color = accountColor("slave");
+const mn = $("master-name-display"); mn.textContent = data.masterName; mn.title = data.masterName; mn.style.color = accountColor("master");
+$("current-points").textContent = data.points.toLocaleString("it-IT");
 const rank = getCurrentRank(), next = getNextRank();
-const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
+const sorted = [...data.ranks].sort((a,b)=>a.points-b.points);
 const rn = $("rank-name"); rn.textContent = rank.name; rn.title = rank.name;
-$("rank-level").textContent = "Liv. " + romanize(ranks.findIndex(r => r.level === rank.level) + 1);
+$("rank-level").textContent = "Liv. " + romanize(sorted.findIndex(r => r.level === rank.level) + 1);
 if (next) {
 $("next-rank-points").textContent = next.points.toLocaleString("it-IT");
-const p = ((data.state.points - rank.points) / (next.points - rank.points)) * 100;
+const p = ((data.points - rank.points) / (next.points - rank.points)) * 100;
 $("progress-bar").style.width = Math.min(100, Math.max(0, p)) + "%";
-$("points-to-next").textContent = (next.points - data.state.points).toLocaleString("it-IT") + " punti mancanti";
+$("points-to-next").textContent = (next.points - data.points).toLocaleString("it-IT") + " punti mancanti";
 } else {
 $("next-rank-points").textContent = "MAX";
 $("progress-bar").style.width = "100%";
-$("points-to-next").textContent = "Grado massimo";
+$("points-to-next").textContent = "Grado massimo raggiunto";
 }
 renderOnboardingCard();
-$("pending-count-chip").textContent = Object.keys(data.pending).length;
+$("pending-count-chip").textContent = data.pending.length;
 const container = $("pending-actions");
 container.innerHTML = "";
-const now = data.state.paused && data.state.pausedAt ? data.state.pausedAt : Date.now();
-const pendingList = Object.values(data.pending);
-if (pendingList.length === 0) {
-$("no-pending").classList.remove("hidden");
-} else {
+const now = data.paused && data.pausedAt ? data.pausedAt : Date.now();
+if (!data.pending.length) $("no-pending").classList.remove("hidden");
+else {
 $("no-pending").classList.add("hidden");
-pendingList.forEach(action => {
+data.pending.forEach(action => {
 const expired = action.expiresAt && now > action.expiresAt;
 const toys = action.toys || [], used = action.usedToys || [];
 const bonus = toyBonus(action), total = action.points + bonus;
@@ -980,19 +1023,26 @@ container.appendChild(div);
 }
 
 function renderOnboardingCard() {
-const pending = Object.values(data.config.onboarding).filter(a => a.status === "pending");
-$("lock-gate").classList.toggle("hidden", data.state.unlocked);
-$("action-bar").classList.toggle("hidden", !data.state.unlocked);
-$("pending-section").classList.toggle("hidden", !data.state.unlocked);
-$("onboarding-section").classList.toggle("hidden", pending.length === 0 || data.state.unlocked);
-if (!data.state.unlocked && pending.length > 0) {
-$("ob-title").textContent = "Iniziazione";
-$("ob-sub").textContent = "Completa l'azione.";
-$("gate-progress").textContent = "0 di 1";
+const stats = obStats(), locked = !data.unlocked;
+const pending = data.onboarding.filter(a => a.status === "pending");
+$("lock-gate").classList.toggle("hidden", !locked);
+$("action-bar").classList.toggle("hidden", locked);
+$("pending-section").classList.toggle("hidden", locked);
+$("onboarding-section").classList.toggle("hidden", pending.length === 0);
+$("ob-title").textContent = locked ? "Iniziazione" : "Azioni iniziali";
+$("ob-sub").textContent = locked ? "Completa almeno una azione per sbloccare tutto il gioco. Le obbligatorie non si possono rifiutare." : "Le prime azioni del percorso: completale per guadagnare punti.";
+$("ob-stats").innerHTML = `<span class="chip chip-ok num">${stats.completed} completate</span><span class="chip num">${stats.refused} rifiutate</span><span class="chip chip-brass num">${stats.pending} in attesa</span>`;
+if (locked) $("gate-progress").textContent = stats.completed + " di " + stats.total + " completate · ne basta una";
 $("onboarding-list-card").innerHTML = pending.map(a => {
-return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip chip-brass">Obbligatoria</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3"><button onclick="startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">Completa</button></div></div>`;
-}).join("");
+const sys = a.kind !== "task";
+let actions;
+if (sys) {
+actions = currentUserRole === "slave" ? `<button onclick="startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">${a.kind === "name" ? "Imposta nome e colore" : "Imposta la password"}</button>` : `<button onclick="switchToSlave()" class="btn btn-brass btn-sm flex-1">Passa alla Schiava per completarla</button>`;
+} else {
+actions = `<button onclick="completeOnboarding('${a.id}')" class="btn btn-ok btn-sm flex-1">Completata</button>` + (a.required ? "" : `<button onclick="refuseOnboarding('${a.id}')" class="btn btn-refuse btn-sm flex-1">Rifiuta · −2</button>`);
 }
+return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip ${a.required ? "chip-brass" : ""}">${a.required ? "Obbligatoria" : "Facoltativa"}</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3">${actions}</div></div>`;
+}).join("");
 }
 
 function romanize(n) {
@@ -1005,11 +1055,12 @@ const m = Math.max(1, Math.ceil(ms / 60000));
 if (m < 60) return m + " min";
 return Math.floor(m / 60) + " h " + (m % 60) + " min";
 }
-function toyBonus(a) { return (a.toys || []).filter(t => (a.usedToys || []).includes(t.id)).reduce((s, t) => s + t.points, 0); }
+function toyBonus(a) { return (a.toys||[]).filter(t => (a.usedToys||[]).includes(t.id)).reduce((s,t)=>s+t.points,0); }
+function obStats() { return { total:data.onboarding.length, completed:data.onboarding.filter(a=>a.status==="completed").length, refused:data.onboarding.filter(a=>a.status==="refused").length, pending:data.onboarding.filter(a=>a.status==="pending").length }; }
 
 window.startSystemAction = (kind) => {
-if (currentUserRole !== "slave") { toast("Solo la Schiava", "info"); return; }
-if (kind === "name") openNameModal();
+if (currentUserRole !== "slave") { toast("Questa azione la completa la Schiava dal suo account", "info"); return; }
+if (kind === "name") openNameModal(); else openPasswordModal("slave");
 };
 
 window.updateSlavePreview = () => {
@@ -1024,13 +1075,14 @@ markSwatches("slave-swatches", col);
 window.pickSlaveColor = (c) => { slaveColorDraft = c; $("slave-color").value = c; window.updateSlavePreview(); };
 
 window.openNameModal = () => {
-if (currentUserRole !== "slave") return;
+if (currentUserRole !== "slave") { toast("Solo la Schiava cambia il proprio profilo dalla card", "info"); return; }
+const na = data.onboarding.find(a => a.kind === "name");
 slaveColorDraft = accountColor("slave");
-$("name-input").value = data.config.slaveName;
+$("name-input").value = data.slaveName;
 $("slave-color").value = slaveColorDraft;
 $("slave-swatches").innerHTML = swatchHtml("pickSlaveColor", slaveColorDraft);
-$("name-hint").textContent = !data.state.nameSet ? "Prima impostazione." : "Puoi cambiare.";
-$("name-cost-warning").classList.toggle("hidden", data.state.nameSet);
+$("name-hint").textContent = !data.nameSet ? "Prima impostazione: scegli nome e colore, completi l'azione iniziale" + (na ? " (+" + na.points + " punti)" : "") + "." : "Puoi cambiare nome, colore o entrambi. Lascia tutto invariato per non perdere punti.";
+$("name-cost-warning").classList.toggle("hidden", !data.nameSet);
 window.updateSlavePreview();
 $("name-modal").classList.remove("hidden");
 setTimeout(() => { $("name-input").focus(); $("name-input").select(); }, 30);
@@ -1038,177 +1090,458 @@ setTimeout(() => { $("name-input").focus(); $("name-input").select(); }, 30);
 window.closeNameModal = () => { $("name-modal").classList.add("hidden"); };
 
 window.confirmSlaveName = async () => {
-if (currentUserRole !== "slave") return;
+if (currentUserRole !== "slave") { window.closeNameModal(); return; }
 const val = $("name-input").value.trim();
 const col = validHex(slaveColorDraft) ? slaveColorDraft : accountColor("slave");
-if (!val) { toast("Inserisci nome", "err"); shake("name-card"); return; }
-const first = !data.state.nameSet;
-const nameChanged = val !== data.config.slaveName;
+if (!val) { toast("Inserisci un nome", "err"); shake("name-card"); return; }
+const first = !data.nameSet;
+const nameChanged = val !== data.slaveName;
 const colorChanged = col.toLowerCase() !== accountColor("slave").toLowerCase();
-if (!first && !nameChanged && !colorChanged) { window.closeNameModal(); toast("Nessuna modifica", "info"); return; }
-const prev = data.config.slaveName, prevCol = accountColor("slave");
-data.config.slaveName = val;
+if (!first && !nameChanged && !colorChanged) { window.closeNameModal(); toast("Nessuna modifica · nessun punto perso", "info"); return; }
+const prev = data.slaveName, prevCol = accountColor("slave");
+data.slaveName = val;
 data.accounts.slave.color = col;
-const updates = {
-'config/slaveName': val,
-'accounts/slave/color': col
-};
-if (first) {
-updates['config/onboarding/name/status'] = "completed";
-updates['state/nameSet'] = true;
-updates['state/points'] = (data.state.points || 0) + 10;
-updates[`history/${crypto.randomUUID()}`] = { id:crypto.randomUUID(), description:"Impostazione nome", category:"Azione iniziale", pointsChange:10, status:"Completata", date:Date.now(), originalPoints:10, basePoints:10, toyBonus:0, toyNames:[], toyIds:[] };
-} else {
-updates['state/points'] = (data.state.points || 0) - 3;
-updates[`history/${crypto.randomUUID()}`] = { id:crypto.randomUUID(), description:`Cambio profilo`, pointsChange:-3, status:"Modifica", category:"Profilo", date:Date.now(), originalPoints:3, basePoints:0, toyBonus:0, toyNames:[], toyIds:[] };
-}
 window.closeNameModal();
-await saveData(updates);
-toast(first ? "Profilo impostato!" : "Aggiornato", first ? "ok" : "err");
+if (first) {
+const na = data.onboarding.find(a => a.kind === "name");
+if (na && na.status === "pending") completeOnboarding(na.id);
+else {
+data.nameSet = true;
+pushSystem("✎ " + val + " ha impostato il profilo · colore " + col.toUpperCase());
+if (!data.unlocked) { data.unlocked = true; await saveData(); celebrateUnlock(); } else await saveData();
+}
+toast("Profilo impostato: " + val, "ok");
+} else {
+applyPoints(-3);
+const what = nameChanged && colorChanged ? "nome e colore" : nameChanged ? "nome" : "colore";
+const desc = nameChanged ? `Cambio ${what}: ${prev} → ${val}${colorChanged ? " · " + prevCol.toUpperCase() + " → " + col.toUpperCase() : ""}` : `Cambio colore account: ${prevCol.toUpperCase()} → ${col.toUpperCase()}`;
+data.history.unshift({ id: crypto.randomUUID(), description: desc, pointsChange: -3, status: "Modifica", category: "Profilo", date: Date.now(), originalPoints: 3, basePoints: 0, toyBonus: 0, toyNames: [], toyIds: [] });
+pushSystem("✎ " + val + " ha cambiato " + what + " · −3 punti");
+await saveData();
+toast("Profilo aggiornato · −3 punti", "err");
+}
 };
 
-window.completeAction = async (id) => {
-const action = data.pending[id];
-if (!action) return;
-const bonus = toyBonus(action), total = action.points + bonus;
-const usedToys = (action.toys || []).filter(t => (action.usedToys || []).includes(t.id));
-const updates = {
-[`pending/${id}`]: null,
-'state/points': (data.state.points || 0) + total,
-[`history/${crypto.randomUUID()}`]: { id:crypto.randomUUID(), description:action.description, category:action.category, pointsChange:total, status:"Completata", date:Date.now(), originalPoints:total, basePoints:action.points, toyBonus:bonus, toyNames:usedToys.map(t=>t.name), toyIds:usedToys.map(t=>t.id) }
-};
-await saveData(updates);
-toast("+" + total + " punti", "ok");
-};
-
-window.refuseAction = async (id) => {
-const action = data.pending[id];
-if (!action) return;
-const updates = {
-[`pending/${id}`]: null,
-'state/points': (data.state.points || 0) - action.points,
-[`history/${crypto.randomUUID()}`]: { id:crypto.randomUUID(), description:action.description, category:action.category, pointsChange:-action.points, status:"Rifiutata", date:Date.now(), originalPoints:action.points, basePoints:action.points, toyBonus:0, toyNames:[], toyIds:[] }
-};
-await saveData(updates);
-toast("−" + action.points + " punti", "err");
-};
-
-window.toggleToyUsed = async (actionId, toyId) => {
-const action = data.pending[actionId];
-if (!action) return;
-action.usedToys = action.usedToys || [];
-const i = action.usedToys.indexOf(toyId);
-if (i >= 0) action.usedToys.splice(i, 1); else action.usedToys.push(toyId);
-await saveData({ [`pending/${actionId}/usedToys`]: action.usedToys });
-};
+function completeOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a || a.status !== "pending") return;
+const wasLocked = !data.unlocked;
+a.status = "completed";
+if (a.kind === "name") data.nameSet = true;
+applyPoints(a.points);
+data.history.unshift({ id: crypto.randomUUID(), description: a.description, category: "Azione iniziale", pointsChange: a.points, status: "Completata", date: Date.now(), originalPoints: a.points, basePoints: a.points, toyBonus: 0, toyNames: [], toyIds: [], onboardingId: a.id });
+pushSystem("✦ Azione iniziale completata: «" + a.description + "» · +" + a.points + " pt");
+data.unlocked = true;
+if (wasLocked) pushSystem("⛓ Il gioco è sbloccato. Benvenuta, " + data.slaveName + ".");
+saveData();
+if (wasLocked) celebrateUnlock();
+else toast("+" + a.points + " punti · azione iniziale completata", "ok");
+}
+function refuseOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a || a.status !== "pending") return;
+if (a.required) { toast("Questa azione è obbligatoria: non si può rifiutare", "err"); return; }
+a.status = "refused";
+applyPoints(-2);
+data.history.unshift({ id: crypto.randomUUID(), description: a.description, category: "Azione iniziale", pointsChange: -2, status: "Rifiutata", date: Date.now(), originalPoints: 2, basePoints: 0, toyBonus: 0, toyNames: [], toyIds: [], onboardingId: a.id });
+pushSystem("✕ " + data.slaveName + " ha rifiutato l'azione iniziale «" + a.description + "» · −2 pt");
+saveData();
+toast("Azione iniziale rifiutata · −2 punti", "err");
+}
+function toggleRequired(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+a.required = !a.required;
+saveData();
+toast(a.required ? "Ora è obbligatoria" : "Ora è facoltativa", "info");
+}
+function reopenOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+a.status = "pending";
+if (a.kind === "name") data.nameSet = false;
+saveData();
+toast("Azione riportata in attesa", "info");
+}
+function restartOnboarding() {
+if (!confirm("Riavviare l'iniziazione? Tutte le azioni iniziali tornano in attesa e il gioco viene sigillato. Punti, storico, colori e password restano invariati.")) return;
+data.onboarding.forEach(a => a.status = "pending");
+data.unlocked = false;
+data.nameSet = false;
+pushSystem("↺ Iniziazione riavviata: il gioco è di nuovo sigillato.");
+saveData();
+toast("Iniziazione riavviata", "info");
+}
+function editOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+$("edit-ob-id").value = a.id;
+$("new-ob-desc").value = a.description;
+$("new-ob-points").value = a.points;
+$("new-ob-required").checked = !!a.required;
+$("new-ob-desc").focus();
+}
+function resetOnboardingForm() {
+$("edit-ob-id").value = "";
+$("new-ob-desc").value = "";
+$("new-ob-points").value = "";
+$("new-ob-required").checked = false;
+}
+function saveOnboarding() {
+const id = $("edit-ob-id").value;
+const desc = $("new-ob-desc").value.trim();
+const pts = parseInt($("new-ob-points").value);
+const req = $("new-ob-required").checked;
+if (!desc) { toast("Inserisci una descrizione", "err"); return; }
+if (isNaN(pts)) { toast("Inserisci i punti", "err"); return; }
+if (id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (a) { a.description = desc; a.points = pts; a.required = req; }
+} else {
+if (data.onboarding.length >= 5) { toast("Massimo 5 azioni iniziali (2 di sistema + 3 libere)", "err"); return; }
+data.onboarding.push({ id: Date.now(), kind: "task", description: desc, points: pts, status: "pending", required: req });
+}
+resetOnboardingForm();
+saveData();
+toast("Azione iniziale salvata", "ok");
+}
+function deleteOnboarding(id) {
+const idx = data.onboarding.findIndex(x => String(x.id) === String(id));
+if (idx === -1) return;
+if (data.onboarding[idx].kind !== "task") { toast("Le azioni di sistema non si possono eliminare", "err"); return; }
+const [removed] = data.onboarding.splice(idx, 1);
+saveData();
+toast("Azione iniziale eliminata", "info", "Ripristina", () => {
+data.onboarding.splice(Math.min(idx, data.onboarding.length), 0, removed);
+saveData();
+});
+}
 
 // CHAT
 window.sendChatMessage = async () => {
+if (!currentUserRole) { toast("Accedi per scrivere", "err"); return; }
 const ta = $("chat-input"), text = ta.value.trim();
-if (!text) { toast("Scrivi messaggio", "err"); return; }
-const extra = replyTarget ? { replyToId:replyTarget.id, replyTo:{sender:replyTarget.sender, text:replyTarget.text} } : {};
-const msgId = push(ref(db, 'games/' + currentGameId + '/chat')).key;
-await saveData({
-[`chat/${msgId}`]: { id:msgId, sender:currentUserRole, text:text, date:Date.now(), kind:"text", ...extra }
-});
+if (!text) { toast("Scrivi un messaggio", "err"); return; }
+const extra = replyTarget ? { replyToId: replyTarget.id, replyTo: { sender: replyTarget.sender, text: replyTarget.text } } : {};
+data.chat.push({ id: crypto.randomUUID(), sender: currentUserRole, text: text, date: Date.now(), kind: "text", ...extra });
+if (data.chat.length > 600) data.chat = data.chat.slice(-600);
 const wasReply = !!replyTarget;
 replyTarget = null;
 renderReplyBar();
-ta.value = ""; autoGrow(ta);
+ta.value = "";
+autoGrow(ta);
+data.chatSeen[currentUserRole] = Date.now();
+await saveData();
+requestAnimationFrame(() => scrollChat(true));
+ta.focus();
 if (wasReply) toast("Risposta inviata", "ok");
 };
 
 function renderChat() {
-$("chat-title-names").textContent = data.config.masterName + " · " + data.config.slaveName;
-$("filter-master-label").textContent = data.config.masterName;
-$("filter-slave-label").textContent = data.config.slaveName;
+updateChatBadges();
+$("chat-title-names").textContent = data.masterName + " · " + data.slaveName;
+$("filter-master-label").textContent = data.masterName;
+$("filter-slave-label").textContent = data.slaveName;
 $("filter-master-dot").style.background = accountColor("master");
 $("filter-slave-dot").style.background = accountColor("slave");
-$("chat-author-name").textContent = nameOf(currentUserRole);
-const ac = accountColor(currentUserRole);
-$("chat-author-chip").style.cssText = `background:${ac};color:${onColor(ac)};border-color:${ac}`;
+$("chat-author-name").textContent = currentUserRole ? nameOf(currentUserRole) : "—";
+const ac = currentUserRole ? accountColor(currentUserRole) : "var(--brass)";
+$("chat-author-chip").style.cssText = `background:${ac};color:${currentUserRole ? onColor(ac) : "var(--bg)"};border-color:${ac}`;
 document.querySelectorAll("[data-chat-filter]").forEach(b => b.classList.toggle("chip-on", b.dataset.chatFilter === chatFilter));
 if (document.activeElement !== $("chat-search")) $("chat-search").value = chatQuery;
 $("chat-sort").value = chatSort;
 const counts = {}, firstReply = {};
-Object.values(data.chat).forEach(m => {
+data.chat.forEach(m => {
 if (m.replyToId) {
 counts[m.replyToId] = (counts[m.replyToId] || 0) + 1;
 if (!firstReply[m.replyToId]) firstReply[m.replyToId] = m.id;
 }
 });
 const q = chatQuery.trim().toLowerCase();
-let list = Object.values(data.chat).filter(m => {
+let list = data.chat.filter(m => {
 if (chatFilter !== "all" && m.sender !== chatFilter) return false;
-if (q && !(m.text || "").toLowerCase().includes(q) && !(m.replyTo && m.replyTo.text.toLowerCase().includes(q))) return false;
+if (q && !(m.text || "").toLowerCase().includes(q) && !(m.actionTitle || "").toLowerCase().includes(q) && !(m.replyTo && m.replyTo.text.toLowerCase().includes(q))) return false;
 return true;
 });
 if (chatSort === "desc") list = list.slice().reverse();
 $("chat-count").textContent = list.length + (list.length === 1 ? " messaggio" : " messaggi");
 const box = $("chat-messages");
+const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
 if (!list.length) {
-box.innerHTML = `<div class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center text-center py-16"><p class="font-display text-lg t-brass mb-1">Nessun messaggio</p></div>`;
-renderReplyBar(); return;
+box.innerHTML = `<div class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center text-center py-16"><div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="border:1px dashed var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg></div><p class="font-display text-lg t-brass mb-1">${q || chatFilter !== "all" ? "Nessun risultato" : "Nessun messaggio"}</p><p class="text-sm t-faint max-w-xs">${q || chatFilter !== "all" ? "Prova a cambiare filtro o ricerca." : "Scrivi qui sotto: messaggi solo testuali, firmati col tuo profilo. Usa ↩ per rispondere."}</p></div>`;
+renderReplyBar();
+return;
 }
 let html = '<div class="max-w-3xl mx-auto">', lastDay = "";
 list.forEach(m => {
 const key = new Date(m.date).toDateString();
-if (key !== lastDay) { lastDay = key; html += `<div class="day-sep"><span>${esc(new Date(m.date).toLocaleDateString("it-IT", {day:"2-digit",month:"long",year:"numeric"}))}</span></div>`; }
+if (key !== lastDay) {
+lastDay = key;
+html += `<div class="day-sep"><span>${esc(dayLabel(m.date))}</span></div>`;
+}
 const rc = counts[m.id] || 0;
-const repliesChip = rc ? `<button onclick="jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs">↩ ${rc}</button>` : "";
+const repliesChip = rc ? `<button onclick="jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs" title="Vai alla prima risposta">↩ ${rc}</button>` : "";
 if (m.sender === "system") {
-html += `<div class="flex justify-center my-1 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble-system">${esc(m.text)}<div class="flex items-center justify-center gap-2 mt-1"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}</div></div></div>`;
+html += `<div class="flex justify-center my-1 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble-system">${esc(m.text)}<div class="flex items-center justify-center gap-2 mt-1"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}<span class="msg-actions"><button onclick="replyToMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Rispondi" aria-label="Rispondi">↩</button></span></div></div></div>`;
 } else {
 const mine = m.sender === currentUserRole, col = senderColor(m.sender);
 const style = `background:${tint(col, 12, "var(--card)")};border-color:${tint(col, 38, "transparent")}`;
-const quote = m.replyTo ? `<button type="button" class="quote-block" style="border-left-color:${col};background:${tint(col,9,"transparent")}" onclick="jumpToMessage('${m.replyToId}')"><span class="quote-name" style="color:${col}">${esc(nameOf(m.replyTo.sender))}</span><span class="quote-text">${esc(m.replyTo.text)}</span></button>` : "";
-html += `<div class="flex ${mine ? "justify-end" : "justify-start"} mb-2 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble ${mine ? "bubble-mine" : "bubble-other"}" style="${style}"><p class="bubble-name" style="color:${col}">${esc(nameOf(m.sender))}${mine ? " · tu" : ""}</p>${quote}<p class="bubble-text">${esc(m.text)}</p><div class="flex items-center gap-2 mt-1.5 ${mine ? "justify-end" : ""}"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}<span class="msg-actions"><button onclick="replyToMessage('${m.id}')" class="icon-btn icon-btn-xs">↩</button><button onclick="copyChatMessage('${m.id}')" class="icon-btn icon-btn-xs">📋</button><button onclick="deleteChatMessage('${m.id}')" class="icon-btn icon-btn-xs">🗑</button></span></div></div></div>`;
+const quote = m.replyTo ? `<button type="button" class="quote-block" style="border-left-color:${col};background:${tint(col, 9, "transparent")}" onclick="jumpToMessage('${m.replyToId}')"><span class="quote-name" style="color:${col}">${esc(nameOf(m.replyTo.sender))}</span><span class="quote-text">${esc(m.replyTo.text)}</span></button>` : "";
+html += `<div class="flex ${mine ? "justify-end" : "justify-start"} mb-2 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble ${mine ? "bubble-mine" : "bubble-other"}" style="${style}"><p class="bubble-name" style="color:${col}">${esc(nameOf(m.sender))}${mine ? " · tu" : ""}</p>${quote}<p class="bubble-text">${esc(m.text)}</p><div class="flex items-center gap-2 mt-1.5 ${mine ? "justify-end" : ""}"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}<span class="msg-actions"><button onclick="replyToMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Rispondi" aria-label="Rispondi">↩</button><button onclick="copyChatMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Copia" aria-label="Copia">📋</button><button onclick="deleteChatMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Elimina" aria-label="Elimina">🗑</button></span></div></div></div>`;
 }
 });
 box.innerHTML = html + "</div>";
-box.scrollTop = chatSort === "desc" ? 0 : box.scrollHeight;
+if (atBottom || chatSort === "asc") box.scrollTop = chatSort === "desc" ? 0 : box.scrollHeight;
 renderReplyBar();
 }
 
 window.replyToMessage = (id) => {
-const m = Object.values(data.chat).find(x => x.id === id);
+const m = data.chat.find(x => x.id === id);
 if (!m) return;
 replyTarget = { id: m.id, sender: m.sender, text: m.text };
 renderReplyBar();
-const ta = $("chat-input"); ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length;
+const ta = $("chat-input");
+ta.focus();
+ta.selectionStart = ta.selectionEnd = ta.value.length;
 };
 window.cancelReply = () => { replyTarget = null; renderReplyBar(); };
 function renderReplyBar() {
-const bar = $("reply-preview"), ta = $("chat-input");
-if (!replyTarget) { bar.classList.add("hidden"); bar.innerHTML = ""; ta.placeholder = "Scrivi messaggio…"; return; }
-const color = senderColor(replyTarget.sender);
-bar.innerHTML = `<div class="reply-bar" style="border-left-color:${color}"><div class="min-w-0 flex-1"><span class="quote-name" style="color:${color}">Risposta a ${esc(nameOf(replyTarget.sender))}</span><span class="quote-text">${esc(replyTarget.text)}</span></div><button onclick="cancelReply()" class="icon-btn icon-btn-xs">✕</button></div>`;
-bar.classList.remove("hidden"); ta.placeholder = "Rispondi a " + nameOf(replyTarget.sender) + "…";
+const bar = $("reply-preview"), ta = $("chat-input"), send = $("chat-send");
+if (!replyTarget) {
+bar.classList.add("hidden");
+bar.innerHTML = "";
+ta.placeholder = "Scrivi come " + (currentUserRole ? nameOf(currentUserRole) : "…") + "…";
+send.title = "Invia";
+send.setAttribute("aria-label", "Invia");
+return;
+}
+const color = senderColor(replyTarget.sender), alive = data.chat.some(x => x.id === replyTarget.id);
+bar.innerHTML = `<div class="reply-bar" style="border-left-color:${color}"><div class="min-w-0 flex-1"><span class="quote-name" style="color:${color}">Risposta a ${esc(nameOf(replyTarget.sender))}${alive ? "" : " · originale eliminato"}</span><span class="quote-text">${esc(replyTarget.text)}</span></div><button onclick="cancelReply()" class="icon-btn icon-btn-xs" title="Annulla risposta (Esc)" aria-label="Annulla risposta">✕</button></div>`;
+bar.classList.remove("hidden");
+ta.placeholder = "Rispondi a " + nameOf(replyTarget.sender) + "…";
+send.title = "Invia risposta";
+send.setAttribute("aria-label", "Invia risposta");
 }
 window.jumpToMessage = (id) => {
-const el = document.querySelector(`[data-msg-id="${id}"]`);
-if (el) {
-el.scrollIntoView({ block: "center", behavior: "smooth" });
-el.querySelector(".bubble, .bubble-system").classList.add("msg-flash");
-setTimeout(() => el.querySelector(".bubble, .bubble-system").classList.remove("msg-flash"), 1600);
+if (!data.chat.some(m => m.id === id)) { toast("Messaggio originale non disponibile", "info"); return; }
+const sel = window.CSS && CSS.escape ? CSS.escape(id) : id;
+if (!document.querySelector('[data-msg-id="' + sel + '"]')) {
+chatFilter = "all";
+chatQuery = "";
+$("chat-search").value = "";
+renderChat();
 }
+requestAnimationFrame(() => {
+const el = document.querySelector('[data-msg-id="' + sel + '"]');
+if (!el) { toast("Messaggio non visibile", "info"); return; }
+el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+const target = el.querySelector(".bubble, .bubble-system") || el;
+target.classList.remove("msg-flash");
+void target.offsetWidth;
+target.classList.add("msg-flash");
+setTimeout(() => target.classList.remove("msg-flash"), 1600);
+});
 };
 window.copyChatMessage = async (id) => {
-const m = Object.values(data.chat).find(x => x.id === id);
-if (m) { const ok = await copyText(m.text); toast(ok ? "Copiato" : "Errore", ok ? "ok" : "err"); }
+const m = data.chat.find(x => x.id === id);
+if (!m) return;
+const ok = await copyText(m.text);
+toast(ok ? "Messaggio copiato" : "Copia non riuscita", ok ? "ok" : "err");
 };
 window.deleteChatMessage = async (id) => {
-await saveData({ [`chat/${id}`]: null });
-toast("Eliminato", "info");
+const idx = data.chat.findIndex(m => m.id === id);
+if (idx === -1) return;
+if (replyTarget && replyTarget.id === id) cancelReply();
+const [removed] = data.chat.splice(idx, 1);
+await saveData();
+toast("Messaggio eliminato", "info", "Ripristina", () => {
+data.chat.splice(Math.min(idx, data.chat.length), 0, removed);
+saveData();
+});
 };
 window.setChatFilter = (f) => { chatFilter = f; renderChat(); };
-window.openChat = (from) => { chatReturnTo = from || "main"; $("main-view").classList.add("hidden"); $("admin-view").classList.add("hidden"); $("history-view").classList.add("hidden"); $("chat-view").classList.remove("hidden"); renderChat(); $("chat-input").focus(); };
-window.closeChat = () => { $("chat-view").classList.add("hidden"); $("main-view").classList.remove("hidden"); renderMain(); };
-function updateChatBadges() { }
+window.openChat = (from) => {
+if (!currentUserRole) return;
+chatReturnTo = from || view;
+$("main-view").classList.add("hidden");
+$("admin-view").classList.add("hidden");
+$("history-view").classList.add("hidden");
+$("chat-view").classList.remove("hidden");
+data.chatSeen[currentUserRole] = Date.now();
+saveData();
+requestAnimationFrame(() => { scrollChat(true); $("chat-input").focus(); });
+};
+window.closeChat = () => {
+cancelReply();
+let t = chatReturnTo || "main";
+if (t === "settings" && currentUserRole !== "master") t = "main";
+$("chat-view").classList.add("hidden");
+$(t === "settings" ? "admin-view" : "main-view").classList.remove("hidden");
+renderAll();
+};
+function scrollChat(force) {
+const box = $("chat-messages");
+if (!box) return;
+box.scrollTop = (chatSort === "desc" && force) ? 0 : box.scrollHeight;
+}
+function updateChatBadges() {
+if (!currentUserRole) return;
+const seen = data.chatSeen[currentUserRole] || 0;
+const n = data.chat.filter(m => m.date > seen && m.sender !== currentUserRole).length;
+document.querySelectorAll("[data-chat-badge]").forEach(b => {
+b.textContent = n > 9 ? "9+" : String(n);
+b.classList.toggle("hidden", n === 0);
+});
+}
+function exportChat() {
+if (!data.chat.length) { toast("Nessun messaggio da esportare", "err"); return; }
+const lines = [`M&S Game — chat tra ${data.masterName} e ${data.slaveName}`, `Esportata il ${fmtDateTime(Date.now())}`, ""];
+data.chat.forEach(m => {
+const tag = m.kind === "proof" ? " [PROVA]" : m.sender === "system" ? " [SISTEMA]" : "";
+lines.push(`[${fmtDateTime(m.date)}] ${nameOf(m.sender)}${tag}: ${m.text}`);
+if (m.replyTo) lines.push(`    ↳ in risposta a ${nameOf(m.replyTo.sender)}: ${m.replyTo.text}`);
+if (m.actionTitle) lines.push(`    ↳ azione: ${m.actionTitle}`);
+});
+download("ms-game-chat.txt", lines.join("\n"), "text/plain;charset=utf-8");
+toast("Chat esportata", "ok");
+}
+function clearChat() {
+if (!data.chat.length) { toast("La chat è già vuota", "info"); return; }
+if (!confirm("Svuotare la chat? Potrai ripristinarla subito dal toast.")) return;
+const backup = data.chat.slice();
+data.chat = [];
+cancelReply();
+saveData();
+toast("Chat svuotata", "info", "Ripristina", () => {
+data.chat = backup;
+saveData();
+});
+}
+function toggleChatSystem(on) {
+data.chatSystem = !!on;
+saveData();
+toast(on ? "Eventi di gioco in chat: attivi" : "Eventi di gioco in chat: disattivati", "info");
+}
+
+// HISTORY
+window.openHistory = (from) => {
+if (!currentUserRole) return;
+historyReturnTo = from || view;
+$("main-view").classList.add("hidden");
+$("admin-view").classList.add("hidden");
+$("chat-view").classList.add("hidden");
+$("history-view").classList.remove("hidden");
+renderAll();
+requestAnimationFrame(() => {
+const b = $("history-scroll");
+if (b) b.scrollTop = 0;
+});
+};
+window.closeHistory = () => {
+let t = historyReturnTo || "main";
+if (t === "settings" && currentUserRole !== "master") t = "main";
+$("history-view").classList.add("hidden");
+$(t === "settings" ? "admin-view" : "main-view").classList.remove("hidden");
+renderAll();
+};
+function renderHistory() {
+$("history-sub").textContent = data.slaveName + " · " + data.points.toLocaleString("it-IT") + " punti totali";
+const gain = data.history.filter(h => h.pointsChange > 0).reduce((s, h) => s + h.pointsChange, 0);
+const loss = data.history.filter(h => h.pointsChange < 0).reduce((s, h) => s + Math.abs(h.pointsChange), 0);
+$("hist-gain").textContent = "+" + gain.toLocaleString("it-IT");
+$("hist-loss").textContent = "−" + loss.toLocaleString("it-IT");
+$("hist-net").textContent = (gain - loss >= 0 ? "+" : "−") + Math.abs(gain - loss).toLocaleString("it-IT");
+$("hist-done").textContent = data.history.filter(h => h.status === "Completata").length;
+document.querySelectorAll("[data-hist-filter]").forEach(b => b.classList.toggle("chip-on", b.dataset.histFilter === historyFilter));
+if (document.activeElement !== $("history-search")) $("history-search").value = historyQuery;
+$("history-sort").value = historySort;
+const q = historyQuery.trim().toLowerCase();
+let list = data.history.filter(h => {
+if (!historyMatches(h, historyFilter)) return false;
+if (q && !(h.description || "").toLowerCase().includes(q) && !(h.category || "").toLowerCase().includes(q) && !(h.toyNames || []).join(" ").toLowerCase().includes(q)) return false;
+return true;
+});
+if (historySort === "recent") list = list.slice().sort((a, b) => b.date - a.date);
+else if (historySort === "old") list = list.slice().sort((a, b) => a.date - b.date);
+else if (historySort === "gain") list = list.slice().sort((a, b) => b.pointsChange - a.pointsChange);
+else list = list.slice().sort((a, b) => a.pointsChange - b.pointsChange);
+$("history-count").textContent = list.length + (list.length === 1 ? " voce" : " voci");
+const box = $("history-list");
+if (!list.length) {
+box.innerHTML = `<div class="flex flex-col items-center justify-center text-center py-16"><div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="border:1px dashed var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></div><p class="font-display text-lg t-brass mb-1">${data.history.length ? "Nessun risultato" : "Registro vuoto"}</p><p class="text-sm t-faint max-w-xs">${data.history.length ? "Cambia filtro o ricerca per vedere altre voci." : "Completa, rifiuta o documenta un'azione: ogni evento viene registrato qui."}</p></div>`;
+return;
+}
+const grouped = historySort === "recent" || historySort === "old";
+let html = "", lastDay = "";
+list.forEach(h => {
+if (grouped) {
+const key = new Date(h.date).toDateString();
+if (key !== lastDay) {
+lastDay = key;
+html += `<div class="day-sep"><span>${esc(dayLabel(h.date))}</span></div>`;
+}
+}
+const positive = h.pointsChange >= 0;
+const accent = positive ? "var(--ok)" : "var(--blood-bright)";
+html += `<div class="card led-card p-4 flex justify-between items-start gap-3 msg-in" style="border-left:2px solid ${accent}"><div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap mb-1.5">${histStatusChip(h)}${h.category ? `<span class="chip">${esc(h.category)}</span>` : ""}${h.onboardingId != null ? '<span class="chip chip-brass">Iniziale</span>' : ""}<span class="text-xs t-faint num">${fmtDateTime(h.date)}</span></div><p class="text-[15px] leading-relaxed">${esc(h.description)}</p>${h.toyBonus ? `<p class="text-xs t-brass mt-1">con ${esc((h.toyNames || []).join(", "))} · +${h.toyBonus} toy</p>` : ""}</div><div class="text-right shrink-0"><p class="num text-lg font-semibold ${positive ? "t-ok" : "t-blood"}">${positive ? "+" : ""}${h.pointsChange}</p><div class="msg-actions justify-end mt-1"><button onclick="shareHistory('${h.id}')" class="icon-btn icon-btn-xs" title="Condividi" aria-label="Condividi">📤</button><button onclick="cancelHistory('${h.id}')" class="icon-btn icon-btn-xs" title="Annulla voce" aria-label="Annulla voce">↩</button></div></div></div>`;
+});
+box.innerHTML = html;
+}
+function historyMatches(h, f) {
+if (f === "all") return true;
+if (f === "done") return h.status === "Completata";
+if (f === "refused") return h.status === "Rifiutata";
+if (f === "onboarding") return h.onboardingId != null;
+if (f === "other") return h.status !== "Completata" && h.status !== "Rifiutata";
+return true;
+}
+function histStatusChip(h) {
+if (h.status === "Completata") return '<span class="chip chip-ok">Completata</span>';
+if (h.status === "Rifiutata") return '<span class="chip chip-blood">Rifiutata</span>';
+return '<span class="chip chip-brass">' + esc(h.status) + '</span>';
+}
+window.setHistoryFilter = (f) => { historyFilter = f; renderHistory(); };
+window.cancelHistory = async (id) => {
+const idx = data.history.findIndex(h => h.id === id);
+if (idx === -1) return;
+const h = data.history[idx];
+const ob = h.onboardingId != null ? data.onboarding.find(x => String(x.id) === String(h.onboardingId)) : null;
+const obPrev = ob ? ob.status : null;
+const namePrev = data.nameSet;
+applyPoints(-h.pointsChange);
+if (ob) {
+ob.status = "pending";
+if (ob.kind === "name") data.nameSet = false;
+}
+data.history.splice(idx, 1);
+pushSystem("↺ Voce annullata: «" + h.description + "»");
+await saveData();
+toast("Voce annullata · punti ripristinati", "info", "Ripristina", () => {
+data.history.splice(Math.min(idx, data.history.length), 0, h);
+applyPoints(h.pointsChange);
+if (ob) {
+ob.status = obPrev;
+if (ob.kind === "name") data.nameSet = namePrev;
+}
+saveData();
+});
+};
+window.exportHistory = () => {
+if (!data.history.length) { toast("Nessuna voce da esportare", "err"); return; }
+const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+const rows = [["Data", "Stato", "Categoria", "Descrizione", "Punti", "Bonus toy", "Toys"].map(q).join(";")];
+data.history.slice().sort((a, b) => a.date - b.date).forEach(h => {
+rows.push([fmtDateTime(h.date), h.status, h.category || "", h.description, h.pointsChange, h.toyBonus || 0, (h.toyNames || []).join(", ")].map(q).join(";"));
+});
+rows.push("");
+rows.push([q("Punti attuali"), q(data.points)].join(";"));
+download("ms-game-storico.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
+toast("Storico esportato", "ok");
+};
 
 // ADMIN
 window.openSettings = () => {
-if (currentUserRole !== "master") return;
+if (currentUserRole !== "master") { toast("Solo il Master accede alle Impostazioni", "err"); return; }
 $("main-view").classList.add("hidden");
 $("admin-view").classList.remove("hidden");
 showAdminSection('dashboard');
@@ -1227,99 +1560,380 @@ if (name === 'rooms' && auth.currentUser) showRoomsList(auth.currentUser.uid);
 };
 
 function renderAdmin() {
-$("admin-points").textContent = (data.state.points || 0).toLocaleString("it-IT");
+$("admin-points").textContent = data.points.toLocaleString("it-IT");
 $("admin-rank").textContent = getCurrentRank().name;
-$("admin-pending-count").textContent = Object.keys(data.pending).length;
-$("admin-chat-count").textContent = Object.keys(data.chat).length;
-const cats = Object.values(data.config.categories);
-$("action-category").innerHTML = cats.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
-$("action-category").onchange = () => { const o = $("action-category").selectedOptions[0]; if (o) $("action-points").value = o.dataset.points; };
-if ($("action-category").options.length) $("action-category").onchange();
-$("m-action-category").innerHTML = cats.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
-$("m-action-category").onchange = () => { const o = $("m-action-category").selectedOptions[0]; if (o) $("m-action-points").value = o.dataset.points; };
-if ($("m-action-category").options.length) $("m-action-category").onchange();
-$("draw-category").innerHTML = '<option value="">Tutte</option>' + cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-$("m-draw-category").innerHTML = '<option value="">Tutte</option>' + cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+$("admin-pending-count").textContent = data.pending.length;
+$("admin-chat-count").textContent = data.chat.length;
+renderOnboardingAdmin();
+renderAccountsAdmin();
+const sel = $("action-category");
+sel.innerHTML = data.categories.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
+sel.onchange = () => {
+const o = sel.selectedOptions[0];
+if (o) $("action-points").value = o.dataset.points;
+};
+if (sel.options.length) sel.onchange();
+const dsel = $("draw-category"), prevDraw = dsel.value;
+dsel.innerHTML = '<option value="">Tutte le categorie</option>' + data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+if ([...dsel.options].some(o => o.value === prevDraw)) dsel.value = prevDraw;
+toyOptions($("draw-toy"), true);
 renderToyPicker("");
-renderToyPicker("m-");
-$("set-chat-system").checked = data.config.chatSystem;
-$("set-telegram-link").value = data.config.shareTelegram || "";
-$("set-share-template").value = data.config.shareTemplate || SHARE_TEMPLATE;
+$("categories-list").innerHTML = data.categories.map(c => `
+<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
+<div class="min-w-0">
+<p class="truncate">${esc(c.name)} <span class="t-faint text-sm num">(${c.basePoints} pt)</span></p>
+${c.template ? `<p class="text-xs t-faint truncate mt-0.5">${esc(c.template)}</p>` : ""}
+</div>
+<div class="flex gap-3 shrink-0">
+<button onclick="editCategory(${c.id})" class="link-btn">Modifica</button>
+<button onclick="deleteCategory(${c.id})" class="link-danger">Elimina</button>
+</div>
+</div>`).join("");
+const usage = {};
+data.history.forEach(h => (h.toyIds || []).forEach(id => usage[id] = (usage[id] || 0) + 1));
+$("toys-list").innerHTML = data.toys.map(t => `
+<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
+<div class="min-w-0">
+<p class="truncate">${esc(t.name)} <span class="t-brass text-sm num font-medium">+${t.points} pt</span></p>
+<p class="text-xs t-faint">${usage[t.id] || 0} utilizzi nello storico</p>
+</div>
+<div class="flex gap-3 shrink-0">
+<button onclick="editToy(${t.id})" class="link-btn">Modifica</button>
+<button onclick="deleteToy(${t.id})" class="link-danger">Elimina</button>
+</div>
+</div>`).join("") || "<p class='t-faint text-sm italic'>Nessun toy registrato</p>";
+const sortedRanks = [...data.ranks].sort((a, b) => a.points - b.points);
+$("ranks-list").innerHTML = sortedRanks.map((r, i) => `
+<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
+<span class="flex items-center gap-3 min-w-0">
+<span class="chip chip-brass shrink-0">${romanize(i + 1)}</span>
+<span class="font-display truncate">${esc(r.name)}</span>
+</span>
+<div class="flex items-center gap-4 shrink-0">
+<span class="t-muted num text-sm">${r.points.toLocaleString("it-IT")} pt</span>
+<button onclick="editRank(${r.level})" class="link-btn">Modifica</button>
+<button onclick="deleteRank(${r.level})" class="link-danger">Elimina</button>
+</div>
+</div>`).join("");
+setVal("set-telegram-link", data.shareTelegram);
+setVal("set-share-template", data.shareTemplate);
+$("set-chat-system").checked = data.chatSystem;
 $("share-tokens").innerHTML = SHARE_TOKENS.map(t => `<button type="button" onclick="insertAtCursor($('set-share-template'),'{${t}}')" class="chip chip-brass">{${t}}</button>`).join("");
-const pendingList = Object.values(data.pending);
-$("admin-pending-list").innerHTML = pendingList.length ? pendingList.map(a => `
+$("friends-list").innerHTML = data.friends.map((f, i) => `
+<div class="flex justify-between items-center rounded-lg px-3 py-2" style="background:var(--input-bg)">
+<span>${esc(f)}</span>
+<div class="flex gap-3 items-center">
+<button onclick="editFriend(${i})" class="link-btn">Modifica</button>
+<button onclick="removeFriend(${i})" class="link-danger text-base leading-none">×</button>
+</div>
+</div>`).join("");
+const now = data.paused && data.pausedAt ? data.pausedAt : Date.now();
+$("admin-pending-list").innerHTML = data.pending.map(a => {
+const expired = a.expiresAt && now > a.expiresAt;
+const toys = a.toys || [], bonus = toyBonus(a);
+return `
 <div class="card p-4 flex justify-between items-start gap-3">
-<div class="min-w-0"><p class="text-[15px]">${esc(a.description)}</p><p class="t-brass text-sm mt-1 num font-medium">${a.points} pt</p></div>
-<button onclick="deletePending('${a.id}')" class="link-danger shrink-0">Elimina</button>
-</div>`).join("") : "<p class='t-faint text-sm italic'>Nessuna azione</p>";
+<div class="min-w-0">
+<div class="flex items-center gap-2 flex-wrap mb-1">
+<span class="chip">${esc(a.category)}</span>
+${expired ? '<span class="chip chip-blood">Scaduta</span>' : a.expiresAt ? `<span class="text-xs t-faint num">scade tra ${timeLeft(a.expiresAt - now)}</span>` : ""}
+${a.documented ? `<span class="chip chip-ok">✓ Documentata</span>` : ""}
+</div>
+<p class="text-[15px]">${esc(a.description)}</p>
+${a.documented && a.proofNote ? `<p class="text-xs t-brass mt-1">Nota: ${esc(a.proofNote)}</p>` : ""}
+${toys.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${toys.map(t => `<span class="chip chip-toy ${(a.usedToys || []).includes(t.id) ? "chip-on" : ""}">${esc(t.name)} +${t.points}</span>`).join("")}</div>` : ""}
+<p class="t-brass text-sm mt-2 num font-medium">${a.points} punti${bonus ? ` · +${bonus} toy flaggati` : ""}</p>
+</div>
+<div class="flex flex-col gap-2 shrink-0 items-end">
+<button onclick="shareActionById('${a.id}')" class="link-btn">Condividi</button>
+<button onclick="deletePending('${a.id}')" class="link-danger">Elimina</button>
+</div>
+</div>`;
+}).join("") || "<p class='t-faint text-sm italic'>Nessuna azione in sospeso</p>";
 }
 
-function renderToyPicker(prefix) {
-const box = $(prefix + "action-toys");
-if (!box) return;
-const toys = Object.values(data.config.toys);
-box.innerHTML = toys.length ? toys.map(t => {
-const on = selectedToys[prefix].has(t.id);
-return `<button type="button" onclick="toggleToySelect('${prefix}',${t.id})" class="chip chip-toy ${on ? "chip-on" : ""}">${on ? "✓" : ""}${esc(t.name)} <span class="num">+${t.points}</span></button>`;
-}).join("") : '<span class="text-xs t-faint italic">Nessun toy</span>';
+function renderOnboardingAdmin() {
+const stats = obStats();
+$("ob-admin-status").innerHTML = data.unlocked ? `<p class="text-sm t-ok">Gioco sbloccato · ${stats.completed}/${stats.total} azioni iniziali completate.</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Gioco sigillato · basta una azione iniziale completata dalla Schiava.</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
+$("ob-count").textContent = data.onboarding.length + "/5";
+$("onboarding-list").innerHTML = data.onboarding.map(a => {
+const sys = a.kind !== "task";
+const chip = a.status === "completed" ? '<span class="chip chip-ok">Completata</span>' : a.status === "refused" ? '<span class="chip chip-blood">Rifiutata</span>' : '<span class="chip">In attesa</span>';
+return `
+<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
+<div class="min-w-0">
+<p class="truncate">${esc(a.description)} <span class="t-brass text-sm num font-medium">+${a.points}</span></p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+${chip}
+<button onclick="toggleRequired('${a.id}')" class="chip ${a.required ? "chip-brass" : ""}" title="Cambia obbligatorietà">${a.required ? "Obbligatoria" : "Facoltativa"}</button>
+${sys ? '<span class="chip">Sistema</span>' : ""}
+</div>
+</div>
+<div class="flex gap-3 shrink-0 items-center">
+${a.status !== "pending" ? `<button onclick="reopenOnboarding('${a.id}')" class="link-btn">Riapri</button>` : ""}
+<button onclick="editOnboarding('${a.id}')" class="link-btn">Modifica</button>
+${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">Elimina</button>`}
+</div>
+</div>`;
+}).join("");
 }
-window.toggleToySelect = (prefix, id) => {
-const s = selectedToys[prefix];
-s.has(id) ? s.delete(id) : s.add(id);
+
+function renderAccountsAdmin() {
+const rows = [
+{ role: "master", desc: "Vede le Impostazioni, assegna azioni, governa il gioco.", tone: "t-blood" },
+{ role: "slave", desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni.", tone: "t-brass" }
+];
+$("accounts-list").innerHTML = rows.map(r => {
+const acc = data.accounts[r.role], col = accountColor(r.role);
+return `
+<div class="card p-5">
+<div class="flex items-center gap-4 flex-wrap mb-4">
+<span id="account-ring-${r.role}" class="avatar-ring" style="border-color:${tint(col, 55, "transparent")}"><span id="account-initial-${r.role}" class="font-display text-lg" style="color:${col}">${esc(initialOf(r.role))}</span></span>
+<div class="min-w-0 flex-1">
+<p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p>
+<p class="text-xs t-faint mb-1">${r.desc}</p>
+${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}
+</div>
+</div>
+<label class="label block mb-2">Nome</label>
+<input id="account-name-${r.role}" class="input mb-3" value="${esc(nameOf(r.role))}" maxlength="40" oninput="previewAccountName('${r.role}',this.value)" />
+<label class="label block mb-2">Colore account</label>
+<div class="flex items-center gap-3 flex-wrap mb-4">
+<input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" />
+<span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span>
+<div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatchHtml(c => `pickAccountColor('${r.role}','${c}')`, col)}</div>
+</div>
+<div class="flex gap-3 flex-wrap">
+<button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>
+<button onclick="openPasswordModal('${r.role}')" class="btn btn-ghost btn-sm">${acc.set ? "Cambia password" : "Imposta password"}</button>
+<button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button>
+</div>
+</div>`;
+}).join("");
+$("session-info").textContent = "Stai usando l'app come " + nameOf(currentUserRole) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
+}
+
+function previewAccountColor(role, color) {
+const c = validHex(color) ? color : accountColor(role);
+const ring = $("account-ring-" + role), ini = $("account-initial-" + role), nm = $("account-name-preview-" + role), hx = $("account-hex-" + role);
+if (ring) ring.style.borderColor = tint(c, 55, "transparent");
+if (ini) ini.style.color = c;
+if (nm) nm.style.color = c;
+if (hx) hx.textContent = c.toUpperCase();
+markSwatches("account-swatches-" + role, c);
+}
+function previewAccountName(role, val) {
+const nm = $("account-name-preview-" + role), ini = $("account-initial-" + role);
+const v = String(val).trim() || (role === "master" ? "Master" : "Schiava");
+if (nm) nm.textContent = v;
+if (ini) ini.textContent = v.charAt(0).toUpperCase();
+}
+function pickAccountColor(role, c) {
+const inp = $("account-color-" + role);
+if (inp) inp.value = c;
+previewAccountColor(role, c);
+}
+function saveAccountProfile(role) {
+if (currentUserRole !== "master") { toast("Solo il Master modifica i profili dalla sezione Account", "err"); return; }
+const nameEl = $("account-name-" + role), colEl = $("account-color-" + role);
+if (!nameEl || !colEl) return;
+const val = nameEl.value.trim() || (role === "master" ? "Master" : "Schiava");
+const col = validHex(colEl.value) ? colEl.value : accountColor(role);
+const prevName = nameOf(role), prevColor = accountColor(role);
+const nameChanged = val !== prevName, colorChanged = col.toLowerCase() !== prevColor.toLowerCase();
+if (!nameChanged && !colorChanged) { toast("Nessuna modifica", "info"); return; }
+if (role === "master") data.masterName = val; else data.slaveName = val;
+data.accounts[role].color = col;
+const parts = [];
+if (nameChanged) parts.push("nome " + prevName + " → " + val);
+if (colorChanged) parts.push("colore " + prevColor.toUpperCase() + " → " + col.toUpperCase());
+pushSystem("✎ Il Master ha aggiornato il profilo di " + val + ": " + parts.join(" · ") + (role === "slave" ? " · nessun punto perso" : ""));
+saveData();
+toast("Profilo account aggiornato", "ok");
+}
+function deleteAccountPassword(role) {
+if (currentUserRole !== "master") { toast("Solo il Master gestisce le password", "err"); return; }
+const acc = data.accounts[role];
+if (!acc.set) { toast("Nessuna password da eliminare", "info"); return; }
+const msg = role === "slave" ? "Eliminare la password della Schiava? Entrerà senza password e dovrà impostarla di nuovo come azione iniziale." : "Eliminare la password del Master? L'account Master potrà entrare senza password finché non ne imposta una nuova.";
+if (!confirm(msg)) return;
+data.accounts[role].pass = "";
+data.accounts[role].set = false;
+if (role === "slave") {
+const pa = data.onboarding.find(a => a.kind === "password");
+if (pa) pa.status = "pending";
+}
+pushSystem("🔓 Il Master ha eliminato la password di " + nameOf(role) + ".");
+saveData();
+toast("Password eliminata", "info");
+}
+
+let passTargetRole = null;
+function openPasswordModal(role) {
+passTargetRole = role || currentUserRole;
+if (!passTargetRole) return;
+closeAccountModal();
+const acc = data.accounts[passTargetRole], pa = data.onboarding.find(a => a.kind === "password");
+$("password-title").textContent = "Password di " + nameOf(passTargetRole);
+$("password-hint").textContent = !acc.set ? (passTargetRole === "slave" ? "Prima impostazione: completa l'azione iniziale obbligatoria" + (pa ? " (+" + pa.points + " punti)" : "") + "." : "Prima impostazione della password.") : "Scegli una nuova password (almeno 4 caratteri).";
+$("new-pass").value = "";
+$("confirm-pass").value = "";
+$("password-modal").classList.remove("hidden");
+setTimeout(() => { $("new-pass").focus(); }, 30);
+}
+function closePasswordModal() {
+$("password-modal").classList.add("hidden");
+passTargetRole = null;
+}
+function savePassword() {
+if (!passTargetRole) return;
+const a = $("new-pass").value, b = $("confirm-pass").value;
+if (a.length < 4) { toast("Almeno 4 caratteri", "err"); shake("password-card"); return; }
+if (a !== b) { toast("Le password non coincidono", "err"); shake("password-card"); return; }
+const role = passTargetRole, first = !data.accounts[role].set;
+data.accounts[role].pass = hashPass(a);
+data.accounts[role].set = true;
+closePasswordModal();
+if (role === "slave" && first) {
+const pa = data.onboarding.find(a => a.kind === "password");
+if (pa && pa.status === "pending") completeOnboarding(pa.id);
+else {
+pushSystem("🔒 " + data.slaveName + " ha impostato la password del suo account.");
+saveData();
+}
+toast("Password impostata", "ok");
+} else {
+pushSystem("🔒 Password di " + nameOf(role) + " aggiornata.");
+saveData();
+toast("Password aggiornata", "ok");
+}
+}
+
+function hashPass(s) {
+let h = 0x811c9dc5, g = 0x01000193;
+const str = "ms-game::" + String(s);
+for (let i = 0; i < str.length; i++) {
+h ^= str.charCodeAt(i);
+h = Math.imul(h, 0x01000193) >>> 0;
+g = (Math.imul(g ^ str.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
+}
+return ("00000000" + h.toString(16)).slice(-8) + ("00000000" + g.toString(16)).slice(-8);
+}
+
+window.openAccountModal = () => {
+if (!currentUserRole) return;
+const col = accountColor(currentUserRole);
+$("account-ring").style.borderColor = tint(col, 55, "transparent");
+$("account-avatar").style.color = col;
+$("account-avatar").textContent = initialOf(currentUserRole);
+$("account-name").textContent = nameOf(currentUserRole);
+$("account-name").style.color = col;
+$("account-role").textContent = currentUserRole === "master" ? "Amministratore · accesso completo" : "Schiava · card, storico e chat";
+$("account-pass-status").innerHTML = data.accounts[currentUserRole].set ? '<span class="t-ok">Password impostata.</span> Puoi cambiarla quando vuoi.' : '<span class="t-brass">Nessuna password impostata.</span> Impostala per proteggere l'account.';
+$("account-modal").classList.remove("hidden");
+updateRoleUI();
+};
+window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
+
+// ACTIONS
+window.completeAction = async (id) => {
+const idx = data.pending.findIndex(a => a.id === id);
+if (idx === -1) return;
+const action = data.pending[idx];
+const bonus = toyBonus(action), total = action.points + bonus;
+const usedToys = (action.toys || []).filter(t => (action.usedToys || []).includes(t.id));
+applyPoints(total);
+data.history.unshift({ id: crypto.randomUUID(), description: action.description, category: action.category, pointsChange: total, status: "Completata", date: Date.now(), originalPoints: total, basePoints: action.points, toyBonus: bonus, toyNames: usedToys.map(t => t.name), toyIds: usedToys.map(t => t.id) });
+pushSystem("✦ " + data.slaveName + " ha completato «" + action.description + "» · +" + total + " pt" + (bonus ? " (toy +" + bonus + ")" : ""));
+data.pending.splice(idx, 1);
+await saveData();
+toast("+" + total + " punti" + (bonus ? " (toy +" + bonus + ")" : ""), "ok");
+};
+
+window.refuseAction = async (id) => {
+const idx = data.pending.findIndex(a => a.id === id);
+if (idx === -1) return;
+const action = data.pending[idx];
+applyPoints(-action.points);
+data.history.unshift({ id: crypto.randomUUID(), description: action.description, category: action.category, pointsChange: -action.points, status: "Rifiutata", date: Date.now(), originalPoints: action.points, basePoints: action.points, toyBonus: 0, toyNames: [], toyIds: [] });
+pushSystem("✕ " + data.slaveName + " ha rifiutato «" + action.description + "» · −" + action.points + " pt");
+data.pending.splice(idx, 1);
+await saveData();
+toast("−" + action.points + " punti", "err");
+};
+
+window.toggleToyUsed = async (actionId, toyId) => {
+const a = data.pending.find(x => x.id === actionId);
+if (!a) return;
+a.usedToys = a.usedToys || [];
+const i = a.usedToys.indexOf(toyId);
+if (i >= 0) a.usedToys.splice(i, 1); else a.usedToys.push(toyId);
+await saveData();
+};
+
+window.deletePending = async (id) => {
+const idx = data.pending.findIndex(a => a.id === id);
+if (idx === -1) return;
+const [removed] = data.pending.splice(idx, 1);
+await saveData();
+toast("Azione eliminata", "info", "Ripristina", () => {
+data.pending.splice(Math.min(idx, data.pending.length), 0, removed);
+saveData();
+});
+};
+
+window.assignAction = async (prefix = "") => {
+if (!data.unlocked) { toast("Gioco sigillato: la Schiava deve completare un'azione iniziale", "err"); return false; }
+const desc = $(prefix + "action-desc").value.trim();
+const catId = $(prefix + "action-category").value;
+const points = parseInt($(prefix + "action-points").value) || 0;
+const expiryHours = parseInt($(prefix + "action-expiry").value);
+if (!desc) { toast("Inserisci una descrizione", "err"); return false; }
+if (needsAmica(desc) && !data.friends.length) { toast("Per usare {amica} aggiungi almeno un'amica nella sezione Amiche", "err"); return false; }
+if (needsToy(desc) && !data.toys.length) { toast("Per usare {toy} aggiungi almeno un toy nella sezione Toys", "err"); return false; }
+const resolved = resolveTags(desc);
+const manual = data.toys.filter(t => selectedToys[prefix].has(t.id));
+const toys = mergeToys(resolved.toys, manual);
+const cat = data.categories.find(c => c.id == catId);
+data.pending.unshift({ id: crypto.randomUUID(), description: resolved.text, category: cat ? cat.name : "Sconosciuta", points, toys, usedToys: [], documented: false, proofNote: "", createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null });
+$(prefix + "action-desc").value = "";
+selectedToys[prefix].clear();
 renderToyPicker(prefix);
-};
-
-window.assignAction = async () => {
-const desc = $("action-desc").value.trim();
-const catId = $("action-category").value;
-const points = parseInt($("action-points").value) || 0;
-const expiryHours = parseInt($("action-expiry").value);
-if (!desc) { toast("Inserisci descrizione", "err"); return; }
-const cat = Object.values(data.config.categories).find(c => c.id == catId);
-const manual = Object.values(data.config.toys).filter(t => selectedToys[""].has(t.id));
-const actionId = crypto.randomUUID();
-const updates = {
-[`pending/${actionId}`]: {
-id: actionId, description: desc, category: cat ? cat.name : "Sconosciuta", points,
-toys: manual, usedToys: [], documented: false, proofNote: "",
-createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null
-}
-};
-$("action-desc").value = "";
-selectedToys[""].clear();
-renderToyPicker("");
-await saveData(updates);
-toast("Assegnata", "ok");
+pushSystem("▸ Nuova azione per " + data.slaveName + ": «" + resolved.text + "» · " + points + " pt");
+await saveData();
+toast("Azione assegnata" + (toys.length ? " · " + toys.length + " toy collegati" : ""), "ok");
+return true;
 };
 
 window.submitManualAction = async () => {
-const desc = $("m-action-desc").value.trim();
-const catId = $("m-action-category").value;
-const points = parseInt($("m-action-points").value) || 0;
-const expiryHours = parseInt($("m-action-expiry").value);
-if (!desc) { toast("Inserisci descrizione", "err"); return; }
-const cat = Object.values(data.config.categories).find(c => c.id == catId);
-const manual = Object.values(data.config.toys).filter(t => selectedToys["m-"].has(t.id));
-const actionId = crypto.randomUUID();
-await saveData({
-[`pending/${actionId}`]: {
-id: actionId, description: desc, category: cat ? cat.name : "Sconosciuta", points,
-toys: manual, usedToys: [], documented: false, proofNote: "",
-createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null
-}
-});
-$("m-action-desc").value = "";
-selectedToys["m-"].clear();
-renderToyPicker("m-");
-window.closeActionModal();
-toast("Assegnata", "ok");
+if (await assignAction("m-")) window.closeActionModal();
 };
 
-window.openActionModal = (tab) => {
-$("action-modal").classList.remove("hidden");
-window.showActionTab(tab);
+window.openActionModal = (tab = "draw") => {
+if (!data.unlocked) { toast("Gioco sigillato: la Schiava deve completare un'azione iniziale", "err"); return; }
+const asel = $("m-action-category");
+asel.innerHTML = data.categories.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
+asel.onchange = () => {
+const o = asel.selectedOptions[0];
+if (o) $("m-action-points").value = o.dataset.points;
 };
-window.closeActionModal = () => { $("action-modal").classList.add("hidden"); };
+if (asel.options.length) asel.onchange();
+$("m-draw-category").innerHTML = '<option value="">Tutte le categorie</option>' + data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+toyOptions($("m-draw-toy"), false);
+renderToyPicker("m-");
+clearInterval(drawTimers["m-"]);
+drawnActions["m-"] = null;
+$("m-draw-btn").disabled = false;
+$("m-draw-result").classList.add("hidden");
+$("m-draw-reel").textContent = "—";
+$("action-modal").classList.remove("hidden");
+showActionTab(tab);
+};
+window.closeActionModal = () => {
+clearInterval(drawTimers["m-"]);
+$("m-draw-btn").disabled = false;
+$("action-modal").classList.add("hidden");
+};
 window.showActionTab = (tab) => {
 $("m-tab-draw").classList.toggle("hidden", tab !== "draw");
 $("m-tab-manual").classList.toggle("hidden", tab !== "manual");
@@ -1328,215 +1942,679 @@ $("tab-manual").className = "btn btn-sm flex-1 " + (tab === "manual" ? "btn-bras
 };
 
 window.startDraw = async (prefix = "") => {
+if (!data.unlocked) { toast("Gioco sigillato: la Schiava deve completare un'azione iniziale", "err"); return; }
 const catFilter = $(prefix + "draw-category").value;
-const all = catFilter ? Object.values(data.config.categories).filter(c => c.id == catFilter) : Object.values(data.config.categories);
-if (!all.length) return;
-const cat = all[Math.floor(Math.random() * all.length)];
-let desc = cat.template || cat.name;
+const all = catFilter ? data.categories.filter(c => c.id == catFilter) : [...data.categories];
+if (!all.length) { toast("Nessuna categoria disponibile", "err"); return; }
+const pool = all.filter(c => {
+const src = (c.template || "") + " " + c.name;
+return (data.friends.length || !needsAmica(src)) && (data.toys.length || !needsToy(src));
+});
+if (!pool.length) { toast("Servono amiche o toys registrati per sorteggiare questa categoria", "err"); return; }
+const cat = pick(pool);
+const resolved = resolveTags((cat.template && cat.template.trim()) ? cat.template.trim() : cat.name);
+let toys = resolved.toys;
 const choice = $(prefix + "draw-toy").value;
-let toys = [];
 if (choice === "random") {
-const t = pick(data.config.toys);
-if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
+const t = pick(data.toys);
+if (t) toys = mergeToys(toys, [t]);
 } else if (choice) {
-const t = Object.values(data.config.toys).find(x => x.id == choice);
-if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
+const t = data.toys.find(x => x.id == choice);
+if (t) toys = mergeToys(toys, [t]);
 }
-const friends = Object.values(data.config.friends);
-if (desc.includes("{amica}") && friends.length) {
-desc = desc.replace("{amica}", friends[Math.floor(Math.random() * friends.length)]);
-}
-drawnActions[prefix] = { cat, desc, toys };
-$(prefix + "draw-result").classList.add("hidden");
-$(prefix + "draw-btn").disabled = true;
-let ticks = 0;
-clearInterval(drawTimers[prefix]);
-drawTimers[prefix] = setInterval(() => {
-$(prefix + "draw-reel").textContent = all[Math.floor(Math.random() * all.length)].name;
-if (++ticks >= 14) {
-clearInterval(drawTimers[prefix]);
-$(prefix + "draw-reel").textContent = cat.name;
+drawnActions[prefix] = { cat, desc: resolved.text, toys };
+const btn = $(prefix + "draw-btn"), reel = $(prefix + "draw-reel"), result = $(prefix + "draw-result");
+result.classList.add("hidden");
+btn.disabled = true;
+const finish = () => {
+reel.textContent = cat.name;
 $(prefix + "draw-cat").textContent = cat.name;
-$(prefix + "draw-desc").textContent = desc;
+$(prefix + "draw-desc").textContent = resolved.text;
 $(prefix + "draw-points").textContent = cat.basePoints;
 const tbox = $(prefix + "draw-toys");
 tbox.innerHTML = toys.map(t => `<span class="chip chip-toy">${esc(t.name)} +${t.points}</span>`).join("");
 tbox.classList.toggle("hidden", !toys.length);
-$(prefix + "draw-result").classList.remove("hidden");
-$(prefix + "draw-btn").disabled = false;
+result.classList.remove("hidden");
+btn.disabled = false;
+};
+clearInterval(drawTimers[prefix]);
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+finish();
+return;
+}
+const names = pool.map(c => c.name);
+let ticks = 0;
+drawTimers[prefix] = setInterval(() => {
+reel.textContent = names[Math.floor(Math.random() * names.length)];
+if (++ticks >= 14) {
+clearInterval(drawTimers[prefix]);
+finish();
 }
 }, 75);
 };
 
-window.confirmDraw = async () => {
-const drawn = drawnActions[""];
-if (!drawn) return;
-const actionId = crypto.randomUUID();
-await saveData({
-[`pending/${actionId}`]: {
-id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints,
-toys: drawn.toys, usedToys: [], documented: false, proofNote: "",
-createdAt: Date.now(), expiresAt: null
-}
-});
-drawnActions[""] = null;
-$("draw-result").classList.add("hidden");
-toast("Assegnata", "ok");
+window.confirmDraw = async (prefix = "") => {
+if (!data.unlocked) { toast("Gioco sigillato: la Schiava deve completare un'azione iniziale", "err"); return false; }
+const drawn = drawnActions[prefix];
+if (!drawn) return false;
+const hours = parseInt($(prefix + "draw-expiry").value);
+data.pending.unshift({ id: crypto.randomUUID(), description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints, toys: drawn.toys || [], usedToys: [], documented: false, proofNote: "", createdAt: Date.now(), expiresAt: hours > 0 ? Date.now() + hours * 3600 * 1000 : null });
+pushSystem("▸ Azione sorteggiata: «" + drawn.desc + "» · " + drawn.cat.basePoints + " pt");
+drawnActions[prefix] = null;
+$(prefix + "draw-result").classList.add("hidden");
+await saveData();
+toast("Azione sorteggiata e assegnata", "ok");
+return true;
 };
 
 window.confirmDrawFromModal = async () => {
-const drawn = drawnActions["m-"];
-if (!drawn) return;
-const actionId = crypto.randomUUID();
-await saveData({
-[`pending/${actionId}`]: {
-id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints,
-toys: drawn.toys, usedToys: [], documented: false, proofNote: "",
-createdAt: Date.now(), expiresAt: null
+if (await confirmDraw("m-")) window.closeActionModal();
+};
+
+function resolveTags(text) {
+const toys = [];
+const out = String(text).replace(/\{amica\}/gi, () => pick(data.friends) || "{amica}").replace(/\{toy\}/gi, () => {
+const t = pick(data.toys);
+if (!t) return "{toy}";
+if (!toys.some(x => x.id === t.id)) toys.push({ id: t.id, name: t.name, points: t.points });
+return t.name;
+});
+return { text: out, toys };
 }
+function mergeToys(...lists) {
+const out = [];
+lists.flat().forEach(t => {
+if (t && !out.some(x => x.id === t.id)) out.push({ id: t.id, name: t.name, points: t.points });
 });
-drawnActions["m-"] = null;
-window.closeActionModal();
-toast("Assegnata", "ok");
-};
+return out;
+}
+const needsAmica = t => /\{amica\}/i.test(t || "");
+const needsToy = t => /\{toy\}/i.test(t || "");
 
-window.deletePending = async (id) => {
-await saveData({ [`pending/${id}`]: null });
-toast("Eliminata", "info");
-};
-
-window.pauseGame = async () => {
-if (data.state.paused) return;
-await saveData({ 'state/paused': true, 'state/pausedAt': Date.now() });
-toast("In pausa", "info");
-};
-window.resumeGame = async () => {
-if (!data.state.paused) return;
-const delta = Date.now() - (data.state.pausedAt || Date.now());
-const updates = { 'state/paused': false, 'state/pausedAt': null };
-Object.values(data.pending).forEach(a => {
-if (a.expiresAt) updates[`pending/${a.id}/expiresAt`] = a.expiresAt + delta;
-});
-await saveData(updates);
-toast("Ripreso", "ok");
-};
-function updatePauseUI() {
-$("pause-overlay").classList.toggle("hidden", !data.state.paused);
-if (data.state.paused && data.state.pausedAt) $("pause-since").textContent = "In pausa dalle " + fmtTime(data.state.pausedAt);
-document.querySelectorAll("[data-pause-btn]").forEach(b => b.classList.toggle("hidden", data.state.paused));
+function toyOptions(sel, preserve) {
+const fresh = sel.options.length === 0;
+const prev = (preserve && !fresh) ? sel.value : "random";
+sel.innerHTML = '<option value="">Nessun toy</option><option value="random">Toy casuale</option>' + data.toys.map(t => `<option value="${t.id}">${esc(t.name)} (+${t.points})</option>`).join("");
+sel.value = [...sel.options].some(o => o.value === prev) ? prev : "random";
 }
 
-window.openAccountModal = () => {
-const col = accountColor(currentUserRole);
-$("account-ring").style.borderColor = tint(col, 55, "transparent");
-$("account-avatar").style.color = col;
-$("account-avatar").textContent = initialOf(currentUserRole);
-$("account-name").textContent = nameOf(currentUserRole);
-$("account-name").style.color = col;
-$("account-role").textContent = currentUserRole === "master" ? "Amministratore" : "Schiava";
-$("account-modal").classList.remove("hidden");
-};
-window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
-
-window.openHistory = (from) => {
-historyReturnTo = from || "main";
-$("main-view").classList.add("hidden");
-$("admin-view").classList.add("hidden");
-$("chat-view").classList.add("hidden");
-$("history-view").classList.remove("hidden");
-renderHistory();
-};
-window.closeHistory = () => {
-$("history-view").classList.add("hidden");
-$(historyReturnTo === "settings" && currentUserRole === "master" ? "admin-view" : "main-view").classList.remove("hidden");
-renderAll();
-};
-function renderHistory() {
-$("history-sub").textContent = data.config.slaveName + " · " + (data.state.points || 0).toLocaleString("it-IT") + " punti";
-const histList = Object.values(data.history).sort((a,b) => b.date - a.date);
-$("hist-done").textContent = histList.filter(h => h.status === "Completata").length;
-const q = historyQuery.trim().toLowerCase();
-let list = histList.filter(h => {
-if (historyFilter !== "all") {
-if (historyFilter === "done" && h.status !== "Completata") return false;
-if (historyFilter === "refused" && h.status !== "Rifiutata") return false;
-if (historyFilter === "onboarding" && h.category !== "Azione iniziale") return false;
-if (historyFilter === "other" && (h.status === "Completata" || h.status === "Rifiutata")) return false;
+let selectedToys = { "": new Set(), "m-": new Set() };
+function renderToyPicker(prefix) {
+const box = $(prefix + "action-toys");
+if (!box) return;
+box.innerHTML = data.toys.length ? data.toys.map(t => {
+const on = selectedToys[prefix].has(t.id);
+return `<button type="button" onclick="toggleToy('${prefix}',${t.id})" class="chip chip-toy ${on ? "chip-on" : ""}">${on ? "✓" : ""}${esc(t.name)} <span class="num">+${t.points}</span></button>`;
+}).join("") : '<span class="text-xs t-faint italic">Nessun toy: aggiungili nella sezione Toys.</span>';
 }
-if (q && !(h.description || "").toLowerCase().includes(q)) return false;
-return true;
-});
-if (historySort === "gain") list.sort((a,b) => b.pointsChange - a.pointsChange);
-else if (historySort === "loss") list.sort((a,b) => a.pointsChange - b.pointsChange);
-else if (historySort === "old") list.reverse();
-$("history-count").textContent = list.length + (list.length === 1 ? " voce" : " voci");
-const box = $("history-list");
-if (!list.length) { box.innerHTML = "<p class='t-faint text-sm italic text-center py-8'>Nessuna voce</p>"; return; }
-box.innerHTML = list.map(h => {
-const positive = h.pointsChange >= 0, accent = positive ? "var(--ok)" : "var(--blood-bright)";
-return `<div class="card led-card p-4 flex justify-between items-start gap-3" style="border-left:2px solid ${accent}">
-<div class="min-w-0 flex-1">
-<div class="flex items-center gap-2 flex-wrap mb-1.5">
-<span class="chip ${h.status === 'Completata' ? 'chip-ok' : (h.status === 'Rifiutata' ? 'chip-blood' : 'chip-brass')}">${esc(h.status)}</span>
-${h.category ? `<span class="chip">${esc(h.category)}</span>` : ""}
-<span class="text-xs t-faint num">${fmtDateTime(h.date)}</span>
-</div>
-<p class="text-[15px] leading-relaxed">${esc(h.description)}</p>
-</div>
-<div class="text-right shrink-0">
-<p class="num text-lg font-semibold ${positive ? "t-ok" : "t-blood"}">${positive ? "+" : ""}${h.pointsChange}</p>
-<div class="msg-actions justify-end mt-1">
-<button onclick="cancelHistory('${h.id}')" class="icon-btn icon-btn-xs" title="Annulla">↩</button>
-</div>
-</div>
-</div>`;
-}).join("");
-}
-window.setHistoryFilter = (f) => { historyFilter = f; renderHistory(); };
-window.cancelHistory = async (id) => {
-const h = data.history[id];
-if (!h) return;
-await saveData({
-[`history/${id}`]: null,
-'state/points': (data.state.points || 0) - h.pointsChange
-});
-toast("Annullata", "info");
-};
-window.exportHistory = () => {
-const histList = Object.values(data.history).sort((a,b) => a.date - b.date);
-if (!histList.length) return toast("Nessuna voce", "err");
-const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-const rows = [["Data", "Stato", "Categoria", "Descrizione", "Punti"].map(q).join(";")];
-histList.forEach(h => rows.push([fmtDateTime(h.date), h.status, h.category || "", h.description, h.pointsChange].map(q).join(";")));
-download("ms-game-storico.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
-toast("Esportato", "ok");
+window.toggleToy = (prefix, id) => {
+const s = selectedToys[prefix];
+s.has(id) ? s.delete(id) : s.add(id);
+renderToyPicker(prefix);
 };
 
+// CATEGORIES
+function editCategory(id) {
+const c = data.categories.find(x => x.id === id);
+if (!c) return;
+$("edit-cat-id").value = c.id;
+$("new-cat-name").value = c.name;
+$("new-cat-points").value = c.basePoints;
+$("new-cat-template").value = c.template || "";
+}
+function resetCategoryForm() {
+$("edit-cat-id").value = "";
+$("new-cat-name").value = "";
+$("new-cat-points").value = "";
+$("new-cat-template").value = "";
+}
+function saveCategory() {
+const id = $("edit-cat-id").value;
+const name = $("new-cat-name").value.trim();
+const pts = parseInt($("new-cat-points").value) || 0;
+const template = $("new-cat-template").value.trim();
+if (!name) return toast("Inserisci un nome", "err");
+if (id) {
+const c = data.categories.find(x => x.id == id);
+if (c) {
+c.name = name;
+c.basePoints = pts;
+c.template = template;
+}
+} else {
+data.categories.push({ id: Date.now(), name, basePoints: pts, template });
+}
+resetCategoryForm();
+saveData();
+toast("Categoria salvata", "ok");
+}
+function deleteCategory(id) {
+const idx = data.categories.findIndex(c => c.id === id);
+if (idx === -1) return;
+const [removed] = data.categories.splice(idx, 1);
+saveData();
+toast("Categoria eliminata", "info", "Ripristina", () => {
+data.categories.splice(Math.min(idx, data.categories.length), 0, removed);
+saveData();
+});
+}
+
+// TOYS
+function editToy(id) {
+const t = data.toys.find(x => x.id === id);
+if (!t) return;
+$("edit-toy-id").value = t.id;
+$("new-toy-name").value = t.name;
+$("new-toy-points").value = t.points;
+}
+function resetToyForm() {
+$("edit-toy-id").value = "";
+$("new-toy-name").value = "";
+$("new-toy-points").value = "";
+}
+function saveToy() {
+const id = $("edit-toy-id").value;
+const name = $("new-toy-name").value.trim();
+const pts = parseInt($("new-toy-points").value) || 0;
+if (!name) return toast("Inserisci un nome", "err");
+if (id) {
+const t = data.toys.find(x => x.id == id);
+if (t) {
+t.name = name;
+t.points = pts;
+}
+} else {
+data.toys.push({ id: Date.now(), name, points: pts });
+}
+resetToyForm();
+saveData();
+toast("Toy salvato", "ok");
+}
+function deleteToy(id) {
+const idx = data.toys.findIndex(t => t.id === id);
+if (idx === -1) return;
+const [removed] = data.toys.splice(idx, 1);
+selectedToys[""].delete(id);
+selectedToys["m-"].delete(id);
+saveData();
+toast("Toy eliminato", "info", "Ripristina", () => {
+data.toys.splice(Math.min(idx, data.toys.length), 0, removed);
+saveData();
+});
+}
+
+// RANKS
+function editRank(level) {
+const r = data.ranks.find(x => x.level === level);
+if (!r) return;
+$("edit-rank-level").value = r.level;
+$("new-rank-name").value = r.name;
+$("new-rank-points").value = r.points;
+}
+function resetRankForm() {
+$("edit-rank-level").value = "";
+$("new-rank-name").value = "";
+$("new-rank-points").value = "";
+}
+function saveRank() {
+const level = $("edit-rank-level").value;
+const name = $("new-rank-name").value.trim();
+const pts = parseInt($("new-rank-points").value);
+if (!name || isNaN(pts)) return toast("Compila nome e punti", "err");
+if (level) {
+const r = data.ranks.find(x => x.level == level);
+if (r) {
+r.name = name;
+r.points = pts;
+}
+} else {
+const newLevel = data.ranks.length ? Math.max(...data.ranks.map(r => r.level)) + 1 : 1;
+data.ranks.push({ level: newLevel, name, points: pts });
+}
+resetRankForm();
+saveData();
+toast("Grado salvato", "ok");
+}
+function deleteRank(level) {
+if (data.ranks.length <= 1) return toast("Deve restare almeno un grado", "err");
+const idx = data.ranks.findIndex(r => r.level === level);
+if (idx === -1) return;
+const [removed] = data.ranks.splice(idx, 1);
+saveData();
+toast("Grado eliminato", "info", "Ripristina", () => {
+data.ranks.splice(Math.min(idx, data.ranks.length), 0, removed);
+saveData();
+});
+}
+
+// FRIENDS
+function editFriend(i) {
+$("edit-friend-index").value = i;
+$("new-friend").value = data.friends[i];
+}
+function resetFriendForm() {
+$("edit-friend-index").value = "";
+$("new-friend").value = "";
+}
+function saveFriend() {
+const idx = $("edit-friend-index").value;
+const name = $("new-friend").value.trim();
+if (!name) return;
+if (idx !== "") data.friends[idx] = name; else data.friends.push(name);
+resetFriendForm();
+saveData();
+}
+function removeFriend(i) {
+const [removed] = data.friends.splice(i, 1);
+saveData();
+toast("Amica rimossa", "info", "Ripristina", () => {
+data.friends.splice(Math.min(i, data.friends.length), 0, removed);
+saveData();
+});
+}
+
+// SETTINGS
 window.setTheme = async (t) => {
-await saveData({ 'config/theme': t });
+data.theme = t;
+applyTheme();
+await saveData();
 };
 window.toggleChatSystem = async (on) => {
-await saveData({ 'config/chatSystem': on });
+data.chatSystem = !!on;
+await saveData();
+toast(on ? "Eventi di gioco in chat: attivi" : "Eventi di gioco in chat: disattivati", "info");
 };
 window.saveShareSettings = async () => {
 let link = $("set-telegram-link").value.trim();
 if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
-await saveData({ 'config/shareTelegram': link, 'config/shareTemplate': $("set-share-template").value });
-toast("Salvato", "ok");
+if (link && !/^https?:\/\/[^\s]+$/i.test(link)) { toast("Link Telegram non valido", "err"); return; }
+const tpl = $("set-share-template").value;
+if (!tpl.trim()) { toast("Il template non può essere vuoto", "err"); return; }
+data.shareTelegram = link;
+data.shareTemplate = tpl;
+await saveData();
+toast("Condivisione configurata", "ok");
 };
 window.resetShareTemplate = async () => {
-await saveData({ 'config/shareTemplate': SHARE_TEMPLATE });
+data.shareTemplate = SHARE_TEMPLATE;
 $("set-share-template").value = SHARE_TEMPLATE;
-toast("Ripristinato", "info");
+await saveData();
+toast("Template ripristinato", "info");
 };
-window.previewShare = () => { toast("Anteprima", "info"); };
+window.previewShare = () => {
+const sample = data.pending[0] || { description: "Azione di esempio", category: (data.categories[0] || {}).name || "Azione", points: 50, toys: data.toys.slice(0, 1), usedToys: data.toys.length ? [data.toys[0].id] : [], expiresAt: Date.now() + 3600000 };
+openShareSheet(buildActionShare(sample, { stato: "Anteprima", nota: "Qui puoi allegare la prova nel gruppo." }), "Anteprima messaggio", "Template attuale");
+};
 
 window.insertAtCursor = (el, str) => {
 const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
 el.value = el.value.slice(0, s) + str + el.value.slice(e);
-el.focus(); el.selectionStart = el.selectionEnd = s + str.length;
+el.focus();
+el.selectionStart = el.selectionEnd = s + str.length;
 };
-window.insertTag = (prefix, tag) => { window.insertAtCursor($(prefix + "action-desc"), tag); };
+window.insertTag = (prefix, tag) => {
+window.insertAtCursor($(prefix + "action-desc"), tag);
+};
+
+// SHARE
+function fillShareTemplate(ctx) {
+const t = (data.shareTemplate || SHARE_TEMPLATE).replace(/\{(\w+)\}/g, (m, k) => (ctx[k] !== undefined && ctx[k] !== null) ? String(ctx[k]) : "");
+const out = [];
+t.split("\n").map(l => l.replace(/\s+$/, "")).forEach(l => {
+if (l === "" && (out.length === 0 || out[out.length - 1] === "")) return;
+out.push(l);
+});
+return out.join("\n").trim();
+}
+function buildActionShare(a, opts) {
+opts = opts || {};
+const bonus = opts.bonus != null ? opts.bonus : toyBonus(a);
+const total = opts.total != null ? opts.total : (a.points + bonus);
+const toys = opts.toys || a.toys || [];
+const now = data.paused && data.pausedAt ? data.pausedAt : Date.now();
+return fillShareTemplate({
+gioco: "M&S Game",
+schiava: data.slaveName,
+master: data.masterName,
+stato: opts.stato || "Azione in sospeso",
+azione: a.description,
+categoria: a.category || "Azione",
+punti: total,
+bonus: bonus,
+toy: toys.length ? "\nToys: " + toys.map(t => t.name + " (+" + t.points + ")").join(", ") : "",
+scadenza: opts.scadenza !== undefined ? opts.scadenza : (a.expiresAt ? "Scadenza: tra " + timeLeft(a.expiresAt - now) : "Nessuna scadenza"),
+nota: opts.nota ? "\nNota: " + opts.nota : "",
+data: fmtDateTime(Date.now())
+});
+}
+function buildHistoryShare(h) {
+const names = h.toyNames || [];
+return fillShareTemplate({
+gioco: "M&S Game",
+schiava: data.slaveName,
+master: data.masterName,
+stato: h.status === "Completata" ? "AZIONE COMPLETATA" : h.status === "Rifiutata" ? "AZIONE RIFIUTATA" : String(h.status).toUpperCase(),
+azione: h.description,
+categoria: h.category || "—",
+punti: Math.abs(h.pointsChange),
+bonus: h.toyBonus || 0,
+toy: names.length ? "\nToys: " + names.join(", ") + " (+" + (h.toyBonus || 0) + ")" : "",
+scadenza: "",
+nota: "",
+data: fmtDateTime(h.date)
+});
+}
+function openShareSheet(text, title, sub) {
+$("share-title").textContent = title || "Condividi fuori";
+$("share-sub").textContent = sub || "";
+$("share-text").value = text;
+$("share-native").classList.toggle("hidden", typeof navigator.share !== "function");
+$("share-hint").textContent = data.shareTelegram ? "Telegram: il testo viene copiato e si apre il tuo gruppo. Incolla e allega foto o video come prova." : "Telegram: si apre la scelta della chat. Incolla il testo e allega la prova. Puoi impostare un gruppo fisso in Preferenze.";
+$("share-modal").classList.remove("hidden");
+}
+window.closeShareModal = () => { $("share-modal").classList.add("hidden"); };
+window.shareNative = async () => {
+const text = $("share-text").value;
+if (typeof navigator.share !== "function") { toast("Condivisione di sistema non disponibile: usa Copia", "err"); return; }
+try {
+await navigator.share({ title: "M&S Game", text });
+} catch (e) {
+if (e && e.name !== "AbortError") toast("Condivisione non riuscita: usa Copia testo", "err");
+}
+};
+window.shareTelegram = async () => {
+const text = $("share-text").value;
+if (data.shareTelegram) {
+const opened = openExternal(data.shareTelegram);
+const ok = await copyText(text);
+toast(ok ? "Testo copiato · incollalo nel gruppo e allega la prova" : (opened ? "Gruppo aperto · copia il testo manualmente" : "Consenti i popup o copia il testo"), ok ? "ok" : "info");
+} else {
+const opened = openExternal("https://t.me/share/url?url=&text=" + encodeURIComponent(text));
+if (!opened) {
+const ok = await copyText(text);
+toast(ok ? "Popup bloccato: testo copiato" : "Popup bloccato", "info");
+}
+}
+};
+window.shareWhatsApp = async () => {
+const text = $("share-text").value;
+const opened = openExternal("https://wa.me/?text=" + encodeURIComponent(text));
+if (!opened) {
+const ok = await copyText(text);
+toast(ok ? "Popup bloccato: testo copiato" : "Popup bloccato", "info");
+}
+};
+window.copyShareText = async () => {
+const ok = await copyText($("share-text").value);
+toast(ok ? "Testo copiato negli appunti" : "Copia non riuscita: seleziona il testo manualmente", ok ? "ok" : "err");
+};
+window.shareActionById = (id) => {
+const a = data.pending.find(x => x.id === id);
+if (!a) return;
+openShareSheet(buildActionShare(a, { stato: a.documented ? "Azione documentata" : "Azione in sospeso", nota: a.documented ? a.proofNote : "" }), "Condividi azione", a.description);
+};
+window.shareHistory = (id) => {
+const h = data.history.find(x => x.id === id);
+if (!h) return;
+openShareSheet(buildHistoryShare(h), "Condividi dallo storico", h.description);
+};
+window.shareChatMessage = (id) => {
+const m = data.chat.find(x => x.id === id);
+if (!m) return;
+const to = m.sender === "master" ? data.slaveName : data.masterName;
+const head = m.kind === "proof" ? "PROVA DOCUMENTATA" : "Messaggio";
+const quote = m.replyTo ? `> ${nameOf(m.replyTo.sender)}: ${m.replyTo.text}\n\n` : "";
+const body = `⛓ M&S Game · ${head}\n${nameOf(m.sender)} → ${to}\n\n` + quote + (m.actionTitle ? "Azione: " + m.actionTitle + "\n" : "") + m.text + "\n\n" + fmtDateTime(m.date);
+openShareSheet(body, "Condividi messaggio", nameOf(m.sender));
+};
+let lastRankUp = null;
+window.shareRankUp = () => {
+if (!lastRankUp) return;
+openShareSheet(`⛓ M&S Game · NUOVO GRADO\n${data.slaveName} — schiava di ${data.masterName}\n\n${lastRankUp.name} · ${lastRankUp.level}\nPunti totali: ${data.points.toLocaleString("it-IT")}\n\n${fmtDateTime(Date.now())}`, "Condividi il grado", lastRankUp.name);
+};
+
+// PROOF
+let proofActionId = null;
+window.openProofModal = (id) => {
+const a = data.pending.find(x => x.id === id);
+if (!a) return;
+proofActionId = id;
+$("proof-action").innerHTML = `
+<div class="flex justify-between items-start gap-3 mb-2">
+<span class="chip">${esc(a.category)}</span>
+<span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points + toyBonus(a)} pt</span>
+</div>
+<p class="text-[15px]">${esc(a.description)}</p>
+${(a.toys || []).length ? `<div class="flex flex-wrap gap-1.5 mt-2">${a.toys.map(t => `<span class="chip chip-toy">${esc(t.name)} +${t.points}</span>`).join("")}</div>` : ""}`;
+$("proof-note").value = a.proofNote || "Ho completato questa azione.";
+$("proof-complete").checked = false;
+$("proof-modal").classList.remove("hidden");
+setTimeout(() => {
+$("proof-note").focus();
+$("proof-note").select();
+}, 30);
+};
+window.closeProofModal = () => {
+$("proof-modal").classList.add("hidden");
+proofActionId = null;
+};
+window.publishProof = async (alsoShare) => {
+const a = data.pending.find(x => x.id === proofActionId);
+if (!a) return;
+const note = $("proof-note").value.trim();
+if (!note) {
+toast("Scrivi una nota per documentare l'azione", "err");
+shake("proof-card");
+return;
+}
+const alsoComplete = $("proof-complete").checked;
+a.documented = true;
+a.proofNote = note;
+a.proofAt = Date.now();
+data.chat.push({ id: crypto.randomUUID(), sender: currentUserRole || "slave", text: note, date: Date.now(), kind: "proof", actionId: a.id, actionTitle: a.description });
+if (data.chat.length > 600) data.chat = data.chat.slice(-600);
+if (currentUserRole) data.chatSeen[currentUserRole] = Date.now();
+const shareText = buildActionShare(a, { stato: "DOCUMENTAZIONE AZIONE", nota: note });
+const desc = a.description, id = a.id;
+window.closeProofModal();
+if (alsoComplete) await window.completeAction(id);
+else {
+await saveData();
+toast("Prova pubblicata in chat", "ok");
+}
+if (alsoShare) openShareSheet(shareText, "Condividi la prova", desc);
+};
+
+// PAUSE
+window.pauseGame = async () => {
+if (data.paused) return;
+data.paused = true;
+data.pausedAt = Date.now();
+pushSystem("⏸ " + nameOf(currentUserRole) + " ha messo il gioco in pausa (safeword). Scadenze congelate.");
+await saveData();
+toast("Gioco in pausa", "info");
+};
+window.resumeGame = async () => {
+if (!data.paused) return;
+if (!confirm("Riprendere il gioco? Le scadenze ripartiranno da dove erano rimaste.")) return;
+const delta = Date.now() - (data.pausedAt || Date.now());
+data.pending.forEach(a => {
+if (a.expiresAt) a.expiresAt += delta;
+});
+data.paused = false;
+data.pausedAt = null;
+pushSystem("▶ Gioco ripreso. Le scadenze sono state spostate della durata della pausa.");
+await saveData();
+toast("Gioco ripreso", "ok");
+};
+function updatePauseUI() {
+$("pause-overlay").classList.toggle("hidden", !data.paused);
+if (data.paused && data.pausedAt) $("pause-since").textContent = "In pausa dalle " + fmtTime(data.pausedAt);
+document.querySelectorAll("[data-pause-btn]").forEach(b => b.classList.toggle("hidden", data.paused));
+}
+
+function applyPoints(delta) {
+const before = getCurrentRank();
+data.points += delta;
+const after = getCurrentRank();
+if (after.points > before.points) celebrateRank(after);
+}
+function celebrateRank(rank) {
+const sorted = [...data.ranks].sort((a, b) => a.points - b.points);
+const lvl = "Liv. " + romanize(sorted.findIndex(r => r.level === rank.level) + 1);
+lastRankUp = { name: rank.name, level: lvl };
+$("rankup-level").textContent = lvl;
+$("rankup-name").textContent = rank.name;
+$("rankup-sub").textContent = data.slaveName + " è salita di grado · " + data.points.toLocaleString("it-IT") + " punti totali";
+// rankup overlay removed for simplicity
+pushSystem("◆ " + data.slaveName + " è salita al grado «" + rank.name + "» (" + lvl + ")");
+}
+function celebrateUnlock() {
+// unlock overlay removed for simplicity
+pushSystem("⛓ Il gioco è sbloccato. Benvenuta, " + data.slaveName + ".");
+}
+
+window.switchToSlave = () => {
+closeAccountModal();
+cancelReply();
+currentUserRole = null;
+view = "main";
+loginRole = "slave";
+renderAll();
+selectLoginRole("slave");
+toast("Entra come " + data.slaveName, "info");
+};
+
+function selectLoginRole(role) {
+loginRole = role;
+const acc = data.accounts[role];
+const needsPass = acc.set;
+$("login-tile-master").classList.toggle("tile-on", role === "master");
+$("login-tile-slave").classList.toggle("tile-on", role === "slave");
+$("login-tile-master").style.borderColor = role === "master" ? accountColor("master") : "";
+$("login-tile-slave").style.borderColor = role === "slave" ? accountColor("slave") : "";
+$("login-pass-wrap").classList.toggle("hidden", !needsPass);
+$("login-pass").value = "";
+$("login-hint").textContent = needsPass ? "Inserisci la password di " + nameOf(role) + "." : (role === "slave" && !data.accounts.slave.set ? "Primo accesso di " + nameOf(role) + ": nessuna password richiesta. La imposterai come azione iniziale." : "Nessuna password impostata per " + nameOf(role) + ". Puoi entrare e impostarne una dall'account.");
+$("login-enter").classList.remove("hidden");
+if (needsPass) setTimeout(() => { $("login-pass").focus(); }, 30);
+}
+
+window.doLogin = () => {
+if (!loginRole) { toast("Scegli un profilo", "err"); return; }
+const acc = data.accounts[loginRole];
+if (acc.set && hashPass($("login-pass").value) !== acc.pass) {
+toast("Password errata", "err");
+shake("login-card");
+return;
+}
+currentUserRole = loginRole;
+$("login-pass").value = "";
+view = "main";
+renderAll();
+toast("Accesso come " + nameOf(loginRole), "ok");
+};
+
+window.doSetup = () => {
+const name = $("setup-name").value.trim() || "Master";
+const p1 = $("setup-pass").value;
+const p2 = $("setup-pass2").value;
+if (p1.length < 4) { toast("La password deve avere almeno 4 caratteri", "err"); shake("setup-card"); return; }
+if (p1 !== p2) { toast("Le password non coincidono", "err"); shake("setup-card"); return; }
+data.masterName = name;
+data.accounts.master = { pass: hashPass(p1), set: true, color: $("setup-color").value };
+if (!data.accounts.slave) data.accounts.slave = { pass: "", set: false, color: DEFAULT_COLORS.slave };
+$("setup-pass").value = "";
+$("setup-pass2").value = "";
+currentUserRole = "master";
+view = "main";
+loginRole = null;
+pushSystem("⛓ App inizializzata · account " + name + " creato. " + data.slaveName + " può entrare senza password la prima volta.");
+saveData();
+toast("Account creati · sei dentro come " + name, "ok");
+};
+
+function previewSetupColor(c) {
+$("setup-hex").textContent = String(c).toUpperCase();
+$("setup-color").value = c;
+markSwatches("setup-swatches", c);
+}
+function pickSetupColor(c) {
+previewSetupColor(c);
+}
+
+function renderAuth() {
+// Simplified - handled by Firebase auth state
+}
+
+window.exportData = () => {
+download("ms-game-backup.json", JSON.stringify(data, null, 2), "application/json");
+toast("Backup esportato", "ok");
+};
+window.importData = (e) => {
+const file = e.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = ev => {
+try {
+data = JSON.parse(ev.target.result);
+selectedToys[""].clear();
+selectedToys["m-"].clear();
+replyTarget = null;
+$("setup-swatches").innerHTML = "";
+currentUserRole = null;
+loginRole = null;
+view = "main";
+saveData();
+toast("Dati importati · accedi di nuovo", "ok");
+} catch (err) {
+toast("File non valido", "err");
+}
+};
+reader.readAsText(file);
+e.target.value = "";
+};
+window.resetAllData = async () => {
+if (currentUserRole !== "master") { toast("Solo il Master può cancellare tutto", "err"); return; }
+if (!confirm("Sei sicuro? Tutti i dati verranno cancellati: punti, azioni, storico, chat e account.")) return;
+data = JSON.parse(JSON.stringify(defaultData));
+selectedToys[""].clear();
+selectedToys["m-"].clear();
+replyTarget = null;
+chatQuery = "";
+chatFilter = "all";
+chatSort = "asc";
+historyQuery = "";
+historyFilter = "all";
+historySort = "recent";
+$("setup-swatches").innerHTML = "";
+currentUserRole = null;
+loginRole = null;
+view = "main";
+await saveData();
+toast("Dati resettati · si torna al primo avvio", "info");
+};
+
+function setVal(id, v) {
+const el = $(id);
+if (el && document.activeElement !== el) el.value = v;
+}
+
+function openExternal(url) {
+const w = window.open(url, "_blank");
+if (w) {
+try { w.opener = null; } catch (e) {}
+return true;
+}
+return false;
+}
+
+function pushSystem(text) {
+if (data.chatSystem) {
+data.chat.push({ id: crypto.randomUUID(), sender: "system", text: String(text), date: Date.now(), kind: "text" });
+if (data.chat.length > 600) data.chat = data.chat.slice(-600);
+}
+}
 
 // BIND EVENTS
 $("auth-submit-btn").addEventListener("click", window.handleAuth);
@@ -1554,8 +2632,113 @@ if (!$("proof-modal").classList.contains("hidden")) window.closeProofModal();
 if (currentUserRole === "slave" && replyTarget) { window.cancelReply(); $("chat-input").focus(); }
 }
 });
+window.addEventListener("resize", () => { if (view === "chat") scrollChat(false); });
 
-$("loading-screen").classList.remove("hidden");
+// Expose functions to global scope for onclick handlers
+window.connectToGame = connectToGame;
+window.showMasterAuth = showMasterAuth;
+window.showSlaveJoin = showSlaveJoin;
+window.joinRoom = joinRoom;
+window.createRoom = createRoom;
+window.deleteRoom = deleteRoom;
+window.deleteCurrentRoom = deleteCurrentRoom;
+window.showAdminSection = showAdminSection;
+window.openSettings = openSettings;
+window.closeSettings = closeSettings;
+window.openAccountModal = openAccountModal;
+window.closeAccountModal = closeAccountModal;
+window.openNameModal = openNameModal;
+window.closeNameModal = closeNameModal;
+window.confirmSlaveName = confirmSlaveName;
+window.updateSlavePreview = updateSlavePreview;
+window.pickSlaveColor = pickSlaveColor;
+window.openChat = openChat;
+window.closeChat = closeChat;
+window.openHistory = openHistory;
+window.closeHistory = closeHistory;
+window.sendChatMessage = sendChatMessage;
+window.replyToMessage = replyToMessage;
+window.cancelReply = cancelReply;
+window.jumpToMessage = jumpToMessage;
+window.copyChatMessage = copyChatMessage;
+window.deleteChatMessage = deleteChatMessage;
+window.setChatFilter = setChatFilter;
+window.setHistoryFilter = setHistoryFilter;
+window.cancelHistory = cancelHistory;
+window.exportHistory = exportHistory;
+window.exportChat = exportChat;
+window.clearChat = clearChat;
+window.toggleChatSystem = toggleChatSystem;
+window.completeAction = completeAction;
+window.refuseAction = refuseAction;
+window.toggleToyUsed = toggleToyUsed;
+window.deletePending = deletePending;
+window.assignAction = assignAction;
+window.submitManualAction = submitManualAction;
+window.openActionModal = openActionModal;
+window.closeActionModal = closeActionModal;
+window.showActionTab = showActionTab;
+window.startDraw = startDraw;
+window.confirmDraw = confirmDraw;
+window.confirmDrawFromModal = confirmDrawFromModal;
+window.saveCategory = saveCategory;
+window.resetCategoryForm = resetCategoryForm;
+window.editCategory = editCategory;
+window.deleteCategory = deleteCategory;
+window.saveToy = saveToy;
+window.resetToyForm = resetToyForm;
+window.editToy = editToy;
+window.deleteToy = deleteToy;
+window.saveRank = saveRank;
+window.resetRankForm = resetRankForm;
+window.editRank = editRank;
+window.deleteRank = deleteRank;
+window.saveFriend = saveFriend;
+window.resetFriendForm = resetFriendForm;
+window.editFriend = editFriend;
+window.removeFriend = removeFriend;
+window.setTheme = setTheme;
+window.saveShareSettings = saveShareSettings;
+window.previewShare = previewShare;
+window.resetShareTemplate = resetShareTemplate;
+window.openProofModal = openProofModal;
+window.closeProofModal = closeProofModal;
+window.publishProof = publishProof;
+window.pauseGame = pauseGame;
+window.resumeGame = resumeGame;
+window.shareActionById = shareActionById;
+window.shareHistory = shareHistory;
+window.shareChatMessage = shareChatMessage;
+window.shareRankUp = shareRankUp;
+window.shareNative = shareNative;
+window.shareTelegram = shareTelegram;
+window.shareWhatsApp = shareWhatsApp;
+window.copyShareText = copyShareText;
+window.closeShareModal = closeShareModal;
+window.insertTag = insertTag;
+window.insertAtCursor = insertAtCursor;
+window.toggleToy = toggleToy;
+window.saveOnboarding = saveOnboarding;
+window.resetOnboardingForm = resetOnboardingForm;
+window.editOnboarding = editOnboarding;
+window.deleteOnboarding = deleteOnboarding;
+window.toggleRequired = toggleRequired;
+window.reopenOnboarding = reopenOnboarding;
+window.restartOnboarding = restartOnboarding;
+window.startSystemAction = startSystemAction;
+window.switchToSlave = switchToSlave;
+window.doLogout = doLogout;
+window.openPasswordModal = openPasswordModal;
+window.closePasswordModal = closePasswordModal;
+window.savePassword = savePassword;
+window.previewAccountColor = previewAccountColor;
+window.previewAccountName = previewAccountName;
+window.pickAccountColor = pickAccountColor;
+window.saveAccountProfile = saveAccountProfile;
+window.deleteAccountPassword = deleteAccountPassword;
+window.exportData = exportData;
+window.importData = importData;
+window.resetAllData = resetAllData;
 </script>
 </body>
 </html>
