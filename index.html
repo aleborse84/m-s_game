@@ -2,7 +2,7 @@
 <html lang="it" class="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0a0a0b" />
 <title>M&S Game</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23c1121f' stroke-width='6'/%3E%3C/svg%3E" />
@@ -171,7 +171,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 .quote-name { display:block; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--brass); margin-bottom:.1rem; }
 .quote-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.75rem; line-height:1.4; color:var(--muted); word-break:break-word; }
 .msg-flash { animation:msgFlash 1.5s ease; }
-@keyframes msgFlash { 0%,100% { box-shadow:0 0 0 0 transparent; } 12%,55% { box-shadow:0 0 0 2px var(--brass), 0 0 28px -6px var(--brass); } }
+@keyframes msgFlash { 0%,100%{ box-shadow:0 0 0 0 transparent; } 12%,55%{ box-shadow:0 0 0 2px var(--brass), 0 0 28px -6px var(--brass); } }
 .toast { display:flex; align-items:center; gap:.6rem; padding:.8rem 1.1rem; background:var(--card); border:1px solid var(--line-strong); border-radius:.9rem; box-shadow:var(--card-shadow); font-size:.85rem; animation:toastIn .25s ease; }
 .toast-ok { border-left:3px solid var(--ok); }
 .toast-err { border-left:3px solid var(--blood-bright); }
@@ -190,11 +190,17 @@ button.chip-toy:hover { border-color:var(--brass); }
 .fade-in { animation:fadeIn .35s ease; }
 @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+/* ===== FIX ZOOM MOBILE: campi a 16px su smartphone/touch (iOS non zooma più al focus) ===== */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+button, .btn, .icon-btn, .chip, .link-btn, .link-danger, .swatch, .name-edit-btn, a, label { touch-action:manipulation; }
+@media (max-width: 640px), (pointer: coarse) {
+input, select, textarea, .input { font-size:16px !important; }
+#join-code { font-size:1.5rem !important; }
+}
 </style>
 </head>
 <body class="min-h-screen">
 <div class="ambient"></div>
-
 <!-- AUTH SCREEN -->
 <div id="auth-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4" style="background:var(--bg)">
 <div class="ambient"></div>
@@ -205,9 +211,9 @@ button.chip-toy:hover { border-color:var(--brass); }
 <p id="auth-subtitle" class="text-center t-faint text-sm mb-5">Accedi per gestire le stanze.</p>
 <div id="auth-error" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)"><p id="auth-error-text" class="text-xs t-blood font-medium"></p></div>
 <label class="label block mb-2">Email</label>
-<input id="auth-email" type="email" class="input mb-4" placeholder="master@esempio.com" />
+<input id="auth-email" type="email" class="input mb-4" placeholder="master@esempio.com" autocomplete="email" autocapitalize="none" spellcheck="false" />
 <label class="label block mb-2">Password</label>
-<input id="auth-pass" type="password" class="input mb-5" placeholder="La tua password" />
+<input id="auth-pass" type="password" class="input mb-5" placeholder="La tua password" autocomplete="current-password" />
 <button id="auth-submit-btn" onclick="handleAuth()" class="btn btn-primary w-full mb-3">Accedi</button>
 <button id="auth-toggle-btn" onclick="toggleAuthMode()" class="btn btn-ghost w-full">Non hai un account? Registrati</button>
 <div class="mt-4 pt-4 text-center" style="border-top:1px solid var(--line)">
@@ -215,7 +221,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- SLAVE JOIN -->
 <div id="slave-join-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
 <div class="ambient"></div>
@@ -226,12 +231,11 @@ button.chip-toy:hover { border-color:var(--brass); }
 <p class="text-center t-faint text-sm mb-5">Inserisci il codice di 6 caratteri.</p>
 <div id="join-error" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)"><p id="join-error-text" class="text-xs t-blood font-medium"></p></div>
 <label class="label block mb-2">Codice Stanza</label>
-<input id="join-code" type="text" class="input mb-5 text-center text-2xl tracking-widest font-display uppercase" placeholder="ABC123" maxlength="6" />
-<button onclick="joinRoom()" class="btn btn-brass w-full mb-3">Entra</button>
+<input id="join-code" type="text" class="input mb-5 text-center text-2xl tracking-widest font-display uppercase" placeholder="ABC123" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" />
+<button id="join-submit-btn" onclick="joinRoom()" class="btn btn-brass w-full mb-3">Entra</button>
 <button onclick="showMasterAuth()" class="btn btn-ghost w-full">Sei il Master? Accedi</button>
 </div>
 </div>
-
 <!-- ROOMS LIST -->
 <div id="rooms-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
 <div class="ambient"></div>
@@ -246,7 +250,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- CARD -->
 <div id="main-view" class="min-h-screen relative z-10 hidden">
 <header class="app-header sticky top-0 z-40">
@@ -304,7 +307,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </main>
 </div>
-
 <!-- STORICO -->
 <div id="history-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0">
@@ -320,8 +322,8 @@ button.chip-toy:hover { border-color:var(--brass); }
 <div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
 <div class="max-w-3xl mx-auto space-y-2">
 <div class="flex gap-2 items-center">
-<input id="history-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="historyQuery=this.value; renderHistory()" />
-<select id="history-sort" class="input" style="width:auto;min-width:8rem" onchange="historySort=this.value; renderHistory()"><option value="recent">Più recenti</option><option value="old">Più vecchie</option><option value="gain">Punti: alti → bassi</option><option value="loss">Punti: bassi → alti</option></select>
+<input id="history-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="setHistoryQuery(this.value)" />
+<select id="history-sort" class="input" style="width:auto;min-width:8rem" onchange="setHistorySort(this.value)"><option value="recent">Più recenti</option><option value="old">Più vecchie</option><option value="gain">Punti: alti → bassi</option><option value="loss">Punti: bassi → alti</option></select>
 <button onclick="exportHistory()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
 </div>
 <div class="flex gap-2 items-center overflow-x-auto pb-1">
@@ -346,7 +348,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- CHAT -->
 <div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0">
@@ -362,8 +363,8 @@ button.chip-toy:hover { border-color:var(--brass); }
 <div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
 <div class="max-w-3xl mx-auto space-y-2">
 <div class="flex gap-2 items-center">
-<input id="chat-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="chatQuery=this.value; renderChat()" />
-<select id="chat-sort" class="input" style="width:auto;min-width:7.5rem" onchange="chatSort=this.value; renderChat(); scrollChat(true)"><option value="asc">Cronologico</option><option value="desc">Inverso</option></select>
+<input id="chat-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="setChatQuery(this.value)" />
+<select id="chat-sort" class="input" style="width:auto;min-width:7.5rem" onchange="setChatSort(this.value)"><option value="asc">Cronologico</option><option value="desc">Inverso</option></select>
 <button onclick="exportChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
 <button onclick="clearChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
 </div>
@@ -386,7 +387,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- ACCOUNT MODAL -->
 <div id="account-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountModal()">
 <div class="card stitch max-w-sm w-full overflow-hidden">
@@ -403,20 +403,18 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- PASSWORD MODAL -->
 <div id="password-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closePasswordModal()">
 <div id="password-card" class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6">
 <h2 id="password-title" class="font-display text-xl t-blood mb-1">Password</h2>
 <p id="password-hint" class="text-xs t-faint mb-4"></p>
-<label class="label block mb-2">Nuova password</label><input id="new-pass" type="password" class="input mb-3" placeholder="Almeno 4 caratteri" />
-<label class="label block mb-2">Conferma password</label><input id="confirm-pass" type="password" class="input mb-4" placeholder="Ripeti la password" />
+<label class="label block mb-2">Nuova password</label><input id="new-pass" type="password" class="input mb-3" placeholder="Almeno 4 caratteri" autocomplete="new-password" />
+<label class="label block mb-2">Conferma password</label><input id="confirm-pass" type="password" class="input mb-4" placeholder="Ripeti la password" autocomplete="new-password" />
 <div class="flex gap-3"><button onclick="savePassword()" class="btn btn-primary btn-sm flex-1">Salva</button><button onclick="closePasswordModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
 </div>
 </div>
 </div>
-
 <!-- NOME + COLORE -->
 <div id="name-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeNameModal()">
 <div id="name-card" class="card stitch max-w-sm w-full overflow-hidden">
@@ -432,7 +430,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- PROOF MODAL -->
 <div id="proof-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeProofModal()">
 <div id="proof-card" class="card stitch max-w-md w-full overflow-hidden">
@@ -445,7 +442,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- SHARE MODAL -->
 <div id="share-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
@@ -461,7 +457,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- ACTION MODAL -->
 <div id="action-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeActionModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
@@ -485,7 +480,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- IMPOSTAZIONI -->
 <div id="admin-view" class="hidden min-h-screen relative z-10">
 <header class="app-header sticky top-0 z-40">
@@ -602,7 +596,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </div>
-
 <!-- SAFEWORD -->
 <div id="pause-overlay" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4" style="background:rgba(7,12,10,.96)">
 <div class="text-center max-w-sm w-full">
@@ -613,15 +606,12 @@ button.chip-toy:hover { border-color:var(--brass); }
 <button onclick="resumeGame()" class="btn w-full" style="border:1px solid rgba(158,201,184,.5); color:#cfe6dc; background:rgba(158,201,184,.08)">Riprendi</button>
 </div>
 </div>
-
 <div id="toasts" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
-
 <!-- FIREBASE SDK -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
 const firebaseConfig = {
 apiKey: "AIzaSyBudoKHGcu91unZX6x_17JuU2gjG3YsB2U",
 authDomain: "mands-game.firebaseapp.com",
@@ -631,16 +621,18 @@ storageBucket: "mands-game.firebasestorage.app",
 messagingSenderId: "204588296675",
 appId: "1:204588296675:web:4fbe3f9fa11c51952f58d6"
 };
-
 const app = initializeApp(firebaseConfig);
 const fbAuth = getAuth(app);
 const db = getDatabase(app);
-
-const SHARE_TEMPLATE = `⛓ {gioco} · {stato}\n{schiava} — schiava di {master}\n\n{azione}\nCategoria: {categoria} · {punti} pt{toy}{nota}\n{scadenza}\n{data}`;
+const SHARE_TEMPLATE = `⛓ {gioco} · {stato}
+{schiava} — schiava di {master}
+{azione}
+Categoria: {categoria} · {punti} pt{toy}{nota}
+{scadenza}
+{data}`;
 const SHARE_TOKENS = ["gioco","schiava","master","stato","azione","categoria","punti","bonus","toy","scadenza","nota","data"];
 const DEFAULT_COLORS = { master:"#c1121f", slave:"#c9a962" };
 const COLOR_PRESETS = ["#c1121f","#e5383b","#7f0d16","#ff3d81","#c9a962","#e6cf9a","#ff9f1c","#8a6d3b","#4ade80","#2f6f5e","#9ec9b8","#2aabee","#7c5cff","#a1a1aa"];
-
 const defaultData = {
 masterName:"Master", slaveName:"Schiava",
 accounts:{ master:{pass:"",set:false,color:DEFAULT_COLORS.master}, slave:{pass:"",set:false,color:DEFAULT_COLORS.slave} },
@@ -685,12 +677,12 @@ ranks:[
 ],
 pending:[], history:[]
 };
-
 // STATE
 let currentGameId = null;
 let currentUserRole = null;
 let data = null;
 let dbUnsubscribe = null;
+let roomsUnsubscribe = null;
 let chatQuery="", chatFilter="all", chatSort="asc", chatReturnTo="main", replyTarget=null;
 let historyQuery="", historyFilter="all", historySort="recent", historyReturnTo="main";
 let selectedToys = {"": new Set(), "m-": new Set()};
@@ -698,7 +690,6 @@ let slaveColorDraft = DEFAULT_COLORS.slave;
 let drawTimers={}, drawnActions={};
 let isRegistering = false;
 let view = "main";
-
 // HELPERS
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -716,7 +707,6 @@ const fmtDate = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"
 const fmtDateTime = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const fmtTime = ts => new Date(ts).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 function dayLabel(ts){ const d=new Date(ts),t=new Date(),y=new Date(Date.now()-86400000); if(d.toDateString()===t.toDateString())return"Oggi"; if(d.toDateString()===y.toDateString())return"Ieri"; return d.toLocaleDateString("it-IT",{day:"2-digit",month:"long",year:"numeric"}); }
-
 function generateRoomCode() { return Math.random().toString(36).substring(2, 8).toUpperCase(); }
 function swatchHtml(handler, current){ return COLOR_PRESETS.map(c=>`<button type="button" data-color="${c}" onclick="${handler}('${c}')" class="swatch ${c.toLowerCase()===String(current).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join(""); }
 function markSwatches(id,color){ const box=$(id); if(!box)return; [...box.children].forEach(b=>b.classList.toggle("swatch-on", b.dataset.color===String(color).toLowerCase())); }
@@ -732,7 +722,6 @@ function autoGrow(el){ el.style.height="auto"; el.style.height=Math.min(el.scrol
 async function copyText(t){ try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;} }catch(e){} try{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e){return false;} }
 function openExternal(url){ const w=window.open(url,"_blank"); if(w){try{w.opener=null;}catch(e){} return true;} return false; }
 function download(name,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
-
 function toast(msg, type="info", actionLabel=null, actionFn=null){
 const icons={ ok:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>', err:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blood-bright)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>', info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>' };
 const div=document.createElement("div"); div.className="toast toast-"+type; div.innerHTML=icons[type]+'<span class="flex-1"></span>'; div.querySelector("span").textContent=msg;
@@ -740,26 +729,22 @@ if(actionLabel&&actionFn){ const b=document.createElement("button"); b.className
 $("toasts").appendChild(div); setTimeout(()=>div.classList.add("hide"),actionLabel?5200:2600); setTimeout(()=>div.remove(),actionLabel?5600:3000);
 }
 function shake(id){ const el=$(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
-
 // DB SYNC
 async function saveData() {
 if (!currentGameId || !data) return;
 try { await set(ref(db, 'games/' + currentGameId), data); }
 catch (e) { toast("Errore salvataggio: " + e.message, "err"); }
 }
-
 function connectToGame(gameId, role) {
 currentGameId = gameId;
 currentUserRole = role;
+if (roomsUnsubscribe) { roomsUnsubscribe(); roomsUnsubscribe = null; }
 if (role === 'slave') localStorage.setItem('ms_slave_gameId', gameId);
-
 $("auth-screen").classList.add("hidden");
 $("slave-join-screen").classList.add("hidden");
 $("rooms-screen").classList.add("hidden");
 $("main-view").classList.remove("hidden");
-
 if (dbUnsubscribe) dbUnsubscribe();
-
 const gameRef = ref(db, 'games/' + gameId);
 dbUnsubscribe = onValue(gameRef, (snapshot) => {
 if (!snapshot.exists()) {
@@ -775,7 +760,7 @@ data = snapshot.val();
 if (!Array.isArray(data.onboarding)) data.onboarding = defaultData.onboarding;
 if (!Array.isArray(data.toys)) data.toys = defaultData.toys;
 if (!Array.isArray(data.categories)) data.categories = defaultData.categories;
-if (!Array.isArray(data.ranks)) data.ranks = defaultData.ranks;
+if (!Array.isArray(data.ranks) || !data.ranks.length) data.ranks = defaultData.ranks;
 if (!Array.isArray(data.pending)) data.pending = [];
 if (!Array.isArray(data.history)) data.history = [];
 if (!Array.isArray(data.friends)) data.friends = [];
@@ -783,32 +768,47 @@ if (!Array.isArray(data.chat)) data.chat = [];
 if (!data.accounts) data.accounts = defaultData.accounts;
 if (!data.accounts.master) data.accounts.master = {pass:"",set:false,color:DEFAULT_COLORS.master};
 if (!data.accounts.slave) data.accounts.slave = {pass:"",set:false,color:DEFAULT_COLORS.slave};
+if (!data.chatSeen || typeof data.chatSeen !== "object") data.chatSeen = { master:0, slave:0 };
+if (typeof data.points !== "number") data.points = 0;
+if (!data.masterName) data.masterName = "Master";
+if (!data.slaveName) data.slaveName = "Schiava";
 if (typeof data.unlocked !== "boolean") data.unlocked = false;
 if (typeof data.nameSet !== "boolean") data.nameSet = false;
 if (typeof data.paused !== "boolean") data.paused = false;
 if (typeof data.chatSystem !== "boolean") data.chatSystem = true;
-
 applyTheme();
 renderAll();
 }, (error) => {
 toast("Errore: " + error.message, "err");
 });
 }
-
 // AUTH
+function authErrorMessage(e){
+const c = (e && e.code) || "";
+if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Email o password non corretti.";
+if (c.includes("invalid-email")) return "Email non valida.";
+if (c.includes("missing-password") || c.includes("missing-email")) return "Compila email e password.";
+if (c.includes("email-already-in-use")) return "Email già registrata. Usa «Accedi».";
+if (c.includes("weak-password")) return "Password troppo debole (minimo 6 caratteri).";
+if (c.includes("too-many-requests")) return "Troppi tentativi. Riprova tra qualche minuto.";
+if (c.includes("network-request-failed")) return "Connessione assente. Controlla la rete.";
+if (c.includes("unauthorized-domain")) return "Dominio non autorizzato su Firebase (Authentication → Settings → Authorized domains).";
+if (c.includes("operation-not-allowed") || c.includes("configuration-not-found")) return "Provider Email/Password non abilitato su Firebase (Authentication → Sign-in method).";
+return ((e && e.message) ? e.message : "Errore di accesso.").replace("Firebase:", "").trim();
+}
 window.toggleAuthMode = () => {
 isRegistering = !isRegistering;
-$("auth-title").textContent = isRegistering ? "Registrazione" : "Accesso";
-$("auth-subtitle").textContent = isRegistering ? "Crea account." : "Accedi.";
+$("auth-title").textContent = isRegistering ? "Registrazione" : "Accesso Master";
+$("auth-subtitle").textContent = isRegistering ? "Crea il tuo account Master." : "Accedi per gestire le stanze.";
 $("auth-submit-btn").textContent = isRegistering ? "Registrati" : "Accedi";
-$("auth-toggle-btn").textContent = isRegistering ? "Hai account? Accedi" : "Non hai account? Registrati";
+$("auth-toggle-btn").textContent = isRegistering ? "Hai già un account? Accedi" : "Non hai un account? Registrati";
 $("auth-error").classList.add("hidden");
 };
-
 window.handleAuth = async () => {
 const email = $("auth-email").value.trim();
 const pass = $("auth-pass").value;
-if (!email || !pass) { $("auth-error-text").textContent="Compila campi"; $("auth-error").classList.remove("hidden"); return; }
+$("auth-error").classList.add("hidden");
+if (!email || !pass) { $("auth-error-text").textContent="Compila email e password."; $("auth-error").classList.remove("hidden"); shake("auth-card"); return; }
 $("auth-submit-btn").disabled = true;
 try {
 if (isRegistering) {
@@ -817,22 +817,22 @@ await createUserWithEmailAndPassword(fbAuth, email, pass);
 await signInWithEmailAndPassword(fbAuth, email, pass);
 }
 } catch (error) {
-$("auth-error-text").textContent = error.message.replace("Firebase:", "").trim();
+$("auth-error-text").textContent = authErrorMessage(error);
 $("auth-error").classList.remove("hidden");
+shake("auth-card");
 } finally {
 $("auth-submit-btn").disabled = false;
 }
 };
-
 window.doLogout = async () => {
 if (currentUserRole === 'slave') localStorage.removeItem('ms_slave_gameId');
-await signOut(fbAuth);
+if (roomsUnsubscribe) { roomsUnsubscribe(); roomsUnsubscribe = null; }
+try { await signOut(fbAuth); } catch(e) {}
 currentGameId = null;
 currentUserRole = null;
-if (dbUnsubscribe) dbUnsubscribe();
+if (dbUnsubscribe) { dbUnsubscribe(); dbUnsubscribe = null; }
 showMasterAuth();
 };
-
 onAuthStateChanged(fbAuth, (user) => {
 if (user) {
 showRoomsList(user.uid);
@@ -845,7 +845,6 @@ showMasterAuth();
 }
 }
 });
-
 function showRoomsList(uid) {
 $("auth-screen").classList.add("hidden");
 $("slave-join-screen").classList.add("hidden");
@@ -854,9 +853,9 @@ $("main-view").classList.add("hidden");
 $("admin-view").classList.add("hidden");
 $("chat-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
-
+if (roomsUnsubscribe) { roomsUnsubscribe(); roomsUnsubscribe = null; }
 const roomsRef = ref(db, 'users/' + uid + '/rooms');
-onValue(roomsRef, (snapshot) => {
+roomsUnsubscribe = onValue(roomsRef, (snapshot) => {
 const rooms = snapshot.val() || {};
 const list = $("rooms-list");
 list.innerHTML = "";
@@ -869,19 +868,18 @@ const div = document.createElement("div");
 div.className = "card p-4 flex justify-between items-center gap-3";
 div.innerHTML = `
 <div>
-<p class="font-display text-lg t-brass tracking-widest">${code}</p>
+<p class="font-display text-lg t-brass tracking-widest">${esc(code)}</p>
 <p class="text-xs t-faint">Creata ${fmtDate(rooms[code].createdAt)}</p>
 </div>
 <div class="flex gap-2">
-<button onclick="connectToGame('${code}', 'master')" class="btn btn-brass btn-sm">Entra</button>
-<button onclick="deleteRoom('${code}', '${uid}')" class="btn btn-refuse btn-sm">Elimina</button>
+<button onclick="connectToGame('${esc(code)}', 'master')" class="btn btn-brass btn-sm">Entra</button>
+<button onclick="deleteRoom('${esc(code)}', '${esc(uid)}')" class="btn btn-refuse btn-sm">Elimina</button>
 </div>
 `;
 list.appendChild(div);
 });
 });
 }
-
 window.createRoom = async () => {
 const user = fbAuth.currentUser;
 if (!user) return;
@@ -897,7 +895,6 @@ toast("Stanza creata!", "ok");
 toast("Errore: " + e.message, "err");
 }
 };
-
 window.deleteRoom = async (code, uid) => {
 if (!confirm("Eliminare stanza?")) return;
 try {
@@ -908,7 +905,6 @@ toast("Stanza eliminata", "info");
 toast("Errore: " + e.message, "err");
 }
 };
-
 window.deleteCurrentRoom = async () => {
 if (!confirm("Eliminare stanza?")) return;
 const user = fbAuth.currentUser;
@@ -917,14 +913,13 @@ await remove(ref(db, 'games/' + currentGameId));
 if (user) await remove(ref(db, 'users/' + user.uid + '/rooms/' + currentGameId));
 localStorage.removeItem('ms_slave_gameId');
 currentGameId = null;
-if (dbUnsubscribe) dbUnsubscribe();
+if (dbUnsubscribe) { dbUnsubscribe(); dbUnsubscribe = null; }
 toast("Stanza eliminata", "info");
-showRoomsList(user.uid);
+if (user) showRoomsList(user.uid); else showMasterAuth();
 } catch (e) {
 toast("Errore: " + e.message, "err");
 }
 };
-
 window.showMasterAuth = () => {
 $("auth-screen").classList.remove("hidden");
 $("slave-join-screen").classList.add("hidden");
@@ -934,7 +929,6 @@ $("admin-view").classList.add("hidden");
 $("chat-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
 };
-
 window.showSlaveJoin = () => {
 $("auth-screen").classList.add("hidden");
 $("slave-join-screen").classList.remove("hidden");
@@ -944,29 +938,35 @@ $("admin-view").classList.add("hidden");
 $("chat-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
 };
-
 window.joinRoom = async () => {
 const code = $("join-code").value.trim().toUpperCase();
-if (code.length !== 6) { $("join-error-text").textContent="Codice deve essere 6 caratteri"; $("join-error").classList.remove("hidden"); return; }
 $("join-error").classList.add("hidden");
+if (code.length !== 6) { $("join-error-text").textContent="Il codice deve essere di 6 caratteri"; $("join-error").classList.remove("hidden"); shake("join-card"); return; }
 $("join-code").disabled = true;
+$("join-submit-btn").disabled = true;
+try {
 const snap = await get(ref(db, 'games/' + code));
 if (snap.exists()) {
 connectToGame(code, 'slave');
 } else {
-$("join-error-text").textContent="Stanza non trovata";
+$("join-error-text").textContent="Stanza non trovata. Controlla il codice con il Master.";
 $("join-error").classList.remove("hidden");
+shake("join-card");
+}
+} catch (e) {
+$("join-error-text").textContent="Errore di connessione: " + (e.message || "riprova.");
+$("join-error").classList.remove("hidden");
+} finally {
 $("join-code").disabled = false;
+$("join-submit-btn").disabled = false;
 }
 };
-
 // RENDER
 function applyTheme() {
 document.documentElement.classList.toggle("dark", data.theme !== "light");
 document.querySelector('meta[name="theme-color"]').setAttribute("content", data.theme === "light" ? "#f4f1ec" : "#0a0a0b");
 document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("theme-active", b.dataset.themeBtn === data.theme));
 }
-
 function renderAll() {
 if (!data) return;
 updateRoleUI();
@@ -977,7 +977,6 @@ if ($("history-view") && !$("history-view").classList.contains("hidden")) render
 updateChatBadges();
 updatePauseUI();
 }
-
 function updateRoleUI() {
 const isMaster = currentUserRole === "master";
 document.querySelectorAll("[data-master-only]").forEach(el => el.classList.toggle("hidden", !isMaster));
@@ -991,7 +990,6 @@ $("room-code-badge").classList.remove("hidden");
 $("room-code-display").textContent = currentGameId;
 }
 }
-
 function getCurrentRank() {
 let c = data.ranks[0];
 for (let r of data.ranks) { if (data.points >= r.points) c = r; }
@@ -1001,7 +999,6 @@ function getNextRank() {
 const c = getCurrentRank();
 return [...data.ranks].sort((a,b)=>a.points-b.points).find(r => r.points > c.points) || null;
 }
-
 function renderMain() {
 const sn = $("slave-name-display"); sn.textContent = data.slaveName; sn.title = data.slaveName; sn.style.color = accountColor("slave");
 const mn = $("master-name-display"); mn.textContent = data.masterName; mn.title = data.masterName; mn.style.color = accountColor("master");
@@ -1042,7 +1039,6 @@ container.appendChild(div);
 });
 }
 }
-
 function renderOnboardingCard() {
 const stats = obStats(), locked = !data.unlocked;
 const pending = data.onboarding.filter(a => a.status === "pending");
@@ -1065,26 +1061,22 @@ actions = `<button onclick="completeOnboarding('${a.id}')" class="btn btn-ok btn
 return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip ${a.required ? "chip-brass" : ""}">${a.required ? "Obbligatoria" : "Facoltativa"}</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3">${actions}</div></div>`;
 }).join("");
 }
-
 function pushSystem(text) {
 if (data.chatSystem) {
 data.chat.push({ id: crypto.randomUUID(), sender: "system", text: String(text), date: Date.now(), kind: "text" });
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
 }
 }
-
 function applyPoints(delta) {
 const before = getCurrentRank();
 data.points += delta;
 const after = getCurrentRank();
 if (after.points > before.points) toast("Nuovo grado: " + after.name, "ok");
 }
-
 window.startSystemAction = (kind) => {
 if (currentUserRole !== "slave") { toast("Questa azione la completa la Schiava", "info"); return; }
 if (kind === "name") openNameModal(); else openPasswordModal("slave");
 };
-
 window.updateSlavePreview = () => {
 const name = ($("name-input").value.trim() || "Schiava");
 const col = validHex(slaveColorDraft) ? slaveColorDraft : accountColor("slave");
@@ -1095,10 +1087,8 @@ $("slave-hex").textContent = col.toUpperCase();
 markSwatches("slave-swatches", col);
 };
 window.pickSlaveColor = (c) => { slaveColorDraft = c; $("slave-color").value = c; window.updateSlavePreview(); };
-
 window.openNameModal = () => {
 if (currentUserRole !== "slave") { toast("Solo la Schiava", "info"); return; }
-const na = nameAction();
 slaveColorDraft = accountColor("slave");
 $("name-input").value = data.slaveName;
 $("slave-color").value = slaveColorDraft;
@@ -1110,7 +1100,6 @@ $("name-modal").classList.remove("hidden");
 setTimeout(() => { $("name-input").focus(); $("name-input").select(); }, 30);
 };
 window.closeNameModal = () => { $("name-modal").classList.add("hidden"); };
-
 window.confirmSlaveName = async () => {
 if (currentUserRole !== "slave") { window.closeNameModal(); return; }
 const val = $("name-input").value.trim();
@@ -1143,7 +1132,6 @@ await saveData();
 toast("Profilo aggiornato · −3 punti", "err");
 }
 };
-
 function completeOnboarding(id) {
 const a = data.onboarding.find(x => String(x.id) === String(id));
 if (!a || a.status !== "pending") return;
@@ -1159,7 +1147,6 @@ saveData();
 if (wasLocked) toast("+" + a.points + " punti · gioco sbloccato", "ok");
 else toast("+" + a.points + " punti · azione iniziale completata", "ok");
 }
-
 function refuseOnboarding(id) {
 const a = data.onboarding.find(x => String(x.id) === String(id));
 if (!a || a.status !== "pending") return;
@@ -1171,7 +1158,6 @@ pushSystem("✕ " + data.slaveName + " ha rifiutato «" + a.description + "» ·
 saveData();
 toast("Azione iniziale rifiutata · −2 punti", "err");
 }
-
 function toggleRequired(id) {
 const a = data.onboarding.find(x => String(x.id) === String(id));
 if (!a) return;
@@ -1179,7 +1165,6 @@ a.required = !a.required;
 saveData();
 toast(a.required ? "Ora è obbligatoria" : "Ora è facoltativa", "info");
 }
-
 function reopenOnboarding(id) {
 const a = data.onboarding.find(x => String(x.id) === String(id));
 if (!a) return;
@@ -1188,7 +1173,6 @@ if (a.kind === "name") data.nameSet = false;
 saveData();
 toast("Azione riportata in attesa", "info");
 }
-
 function restartOnboarding() {
 if (!confirm("Riavviare l'iniziazione?")) return;
 data.onboarding.forEach(a => a.status = "pending");
@@ -1198,7 +1182,6 @@ pushSystem("↺ Iniziazione riavviata.");
 saveData();
 toast("Iniziazione riavviata", "info");
 }
-
 function editOnboarding(id) {
 const a = data.onboarding.find(x => String(x.id) === String(id));
 if (!a) return;
@@ -1208,14 +1191,12 @@ $("new-ob-points").value = a.points;
 $("new-ob-required").checked = !!a.required;
 $("new-ob-desc").focus();
 }
-
 function resetOnboardingForm() {
 $("edit-ob-id").value = "";
 $("new-ob-desc").value = "";
 $("new-ob-points").value = "";
 $("new-ob-required").checked = false;
 }
-
 function saveOnboarding() {
 const id = $("edit-ob-id").value;
 const desc = $("new-ob-desc").value.trim();
@@ -1234,7 +1215,6 @@ resetOnboardingForm();
 saveData();
 toast("Azione iniziale salvata", "ok");
 }
-
 function deleteOnboarding(id) {
 const idx = data.onboarding.findIndex(x => String(x.id) === String(id));
 if (idx === -1) return;
@@ -1246,7 +1226,6 @@ data.onboarding.splice(Math.min(idx, data.onboarding.length), 0, removed);
 saveData();
 });
 }
-
 window.completeAction = async (id) => {
 const idx = data.pending.findIndex(a => a.id === id);
 if (idx === -1) return;
@@ -1260,7 +1239,6 @@ data.pending.splice(idx, 1);
 await saveData();
 toast("+" + total + " punti", "ok");
 };
-
 window.refuseAction = async (id) => {
 const idx = data.pending.findIndex(a => a.id === id);
 if (idx === -1) return;
@@ -1272,7 +1250,6 @@ data.pending.splice(idx, 1);
 await saveData();
 toast("−" + action.points + " punti", "err");
 };
-
 window.toggleToyUsed = async (actionId, toyId) => {
 const a = data.pending.find(x => x.id === actionId);
 if (!a) return;
@@ -1281,7 +1258,6 @@ const i = a.usedToys.indexOf(toyId);
 if (i >= 0) a.usedToys.splice(i, 1); else a.usedToys.push(toyId);
 await saveData();
 };
-
 // CHAT
 window.sendChatMessage = async () => {
 if (!currentUserRole) { toast("Accedi per scrivere", "err"); return; }
@@ -1300,7 +1276,6 @@ requestAnimationFrame(() => scrollChat(true));
 ta.focus();
 if (wasReply) toast("Risposta inviata", "ok");
 };
-
 function renderChat() {
 $("chat-title-names").textContent = data.masterName + " · " + data.slaveName;
 $("filter-master-label").textContent = data.masterName;
@@ -1355,7 +1330,6 @@ box.innerHTML = html + "</div>";
 box.scrollTop = chatSort === "desc" ? 0 : box.scrollHeight;
 renderReplyBar();
 }
-
 window.replyToMessage = (id) => {
 const m = data.chat.find(x => x.id === id);
 if (!m) return;
@@ -1368,7 +1342,7 @@ ta.selectionStart = ta.selectionEnd = ta.value.length;
 window.cancelReply = () => { replyTarget = null; renderReplyBar(); };
 function renderReplyBar() {
 const bar = $("reply-preview"), ta = $("chat-input");
-if (!replyTarget) { bar.classList.add("hidden"); bar.innerHTML = ""; ta.placeholder = "Scrivi messaggio…"; return; }
+if (!replyTarget) { bar.classList.add("hidden"); bar.innerHTML = ""; ta.placeholder = "Scrivi un messaggio…"; return; }
 const color = senderColor(replyTarget.sender);
 bar.innerHTML = `<div class="reply-bar" style="border-left-color:${color}"><div class="min-w-0 flex-1"><span class="quote-name" style="color:${color}">Risposta a ${esc(nameOf(replyTarget.sender))}</span><span class="quote-text">${esc(replyTarget.text)}</span></div><button onclick="cancelReply()" class="icon-btn icon-btn-xs">✕</button></div>`;
 bar.classList.remove("hidden");
@@ -1378,8 +1352,8 @@ window.jumpToMessage = (id) => {
 const el = document.querySelector(`[data-msg-id="${id}"]`);
 if (el) {
 el.scrollIntoView({ block: "center", behavior: "smooth" });
-el.querySelector(".bubble, .bubble-system").classList.add("msg-flash");
-setTimeout(() => el.querySelector(".bubble, .bubble-system").classList.remove("msg-flash"), 1600);
+const b = el.querySelector(".bubble, .bubble-system");
+if (b) { b.classList.add("msg-flash"); setTimeout(() => b.classList.remove("msg-flash"), 1600); }
 }
 };
 window.copyChatMessage = async (id) => {
@@ -1392,7 +1366,10 @@ if (idx === -1) return;
 if (replyTarget && replyTarget.id === id) cancelReply();
 const [removed] = data.chat.splice(idx, 1);
 await saveData();
-toast("Eliminato", "info");
+toast("Eliminato", "info", "Ripristina", () => {
+data.chat.splice(Math.min(idx, data.chat.length), 0, removed);
+saveData();
+});
 };
 window.setChatFilter = (f) => { chatFilter = f; renderChat(); };
 window.openChat = (from) => {
@@ -1452,7 +1429,6 @@ data.chatSystem = !!on;
 await saveData();
 toast(on ? "Attivi" : "Disattivati", "info");
 };
-
 // HISTORY
 window.openHistory = (from) => {
 if (!currentUserRole) return;
@@ -1556,7 +1532,6 @@ rows.push([fmtDateTime(h.date), h.status, h.category || "", h.description, h.poi
 download("ms-game-storico.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
 toast("Esportato", "ok");
 };
-
 // ADMIN
 window.openSettings = () => {
 if (currentUserRole !== "master") { toast("Solo il Master", "err"); return; }
@@ -1576,18 +1551,20 @@ $("admin-" + name).classList.remove("hidden");
 document.querySelectorAll(".admin-nav").forEach(b => b.classList.toggle("active", b.dataset.section === name));
 if (name === 'rooms' && fbAuth.currentUser) showRoomsList(fbAuth.currentUser.uid);
 };
-
 function renderAdmin() {
 $("admin-points").textContent = (data.points || 0).toLocaleString("it-IT");
 $("admin-rank").textContent = getCurrentRank().name;
 $("admin-pending-count").textContent = data.pending.length;
 $("admin-chat-count").textContent = data.chat.length;
+$("admin-lock-banner").classList.toggle("hidden", !!data.unlocked);
 renderOnboardingAdmin();
 renderAccountsAdmin();
 const sel = $("action-category");
+const prevCat = sel.value;
 sel.innerHTML = data.categories.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
+if ([...sel.options].some(o => o.value === prevCat)) sel.value = prevCat;
 sel.onchange = () => { const o = sel.selectedOptions[0]; if (o) $("action-points").value = o.dataset.points; };
-if (sel.options.length) sel.onchange();
+if (sel.options.length && document.activeElement !== $("action-points")) sel.onchange();
 const dsel = $("draw-category"), prevDraw = dsel.value;
 dsel.innerHTML = '<option value="">Tutte</option>' + data.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
 if ([...dsel.options].some(o => o.value === prevDraw)) dsel.value = prevDraw;
@@ -1633,7 +1610,7 @@ $("ranks-list").innerHTML = sortedRanks.map((r, i) => `
 setVal("set-telegram-link", data.shareTelegram);
 setVal("set-share-template", data.shareTemplate);
 $("set-chat-system").checked = data.chatSystem;
-$("share-tokens").innerHTML = SHARE_TOKENS.map(t => `<button type="button" onclick="insertAtCursor($('set-share-template'),'{${t}}')" class="chip chip-brass">{${t}}</button>`).join("");
+$("share-tokens").innerHTML = SHARE_TOKENS.map(t => `<button type="button" onclick="insertShareToken('${t}')" class="chip chip-brass">{${t}}</button>`).join("");
 $("friends-list").innerHTML = data.friends.map((f, i) => `
 <div class="flex justify-between items-center rounded-lg px-3 py-2" style="background:var(--input-bg)">
 <span>${esc(f)}</span>
@@ -1665,7 +1642,6 @@ ${toys.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${toys.map(t => `<span
 </div>`;
 }).join("") || "<p class='t-faint text-sm italic'>Nessuna azione</p>";
 }
-
 function renderOnboardingAdmin() {
 const stats = obStats();
 $("ob-admin-status").innerHTML = data.unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
@@ -1691,7 +1667,6 @@ ${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">
 </div>`;
 }).join("");
 }
-
 function renderAccountsAdmin() {
 const rows = [
 { role: "master", desc: "Vede le Impostazioni, assegna azioni, governa il gioco." },
@@ -1699,6 +1674,7 @@ const rows = [
 ];
 $("accounts-list").innerHTML = rows.map(r => {
 const acc = data.accounts[r.role], col = accountColor(r.role);
+const swatches = COLOR_PRESETS.map(c => `<button type="button" data-color="${c}" onclick="pickAccountColor('${r.role}','${c}')" class="swatch ${c.toLowerCase()===String(col).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join("");
 return `
 <div class="card p-5">
 <div class="flex items-center gap-4 flex-wrap mb-4">
@@ -1715,7 +1691,7 @@ ${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="
 <div class="flex items-center gap-3 flex-wrap mb-4">
 <input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" />
 <span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span>
-<div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatchHtml(c => `pickAccountColor('${r.role}','${c}')`, col)}</div>
+<div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatches}</div>
 </div>
 <div class="flex gap-3 flex-wrap">
 <button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>
@@ -1726,7 +1702,6 @@ ${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="
 }).join("");
 $("session-info").textContent = "Stai usando l'app come " + nameOf(currentUserRole) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
 }
-
 function previewAccountColor(role, color) {
 const c = validHex(color) ? color : accountColor(role);
 const ring = $("account-ring-" + role), ini = $("account-initial-" + role), nm = $("account-name-preview-" + role), hx = $("account-hex-" + role);
@@ -1781,7 +1756,6 @@ pushSystem("🔓 Il Master ha eliminato la password di " + nameOf(role) + ".");
 saveData();
 toast("Password eliminata", "info");
 }
-
 function hashPass(s) {
 let h = 0x811c9dc5, g = 0x01000193;
 const str = "ms-game::" + String(s);
@@ -1792,7 +1766,6 @@ g = (Math.imul(g ^ str.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
 }
 return ("00000000" + h.toString(16)).slice(-8) + ("00000000" + g.toString(16)).slice(-8);
 }
-
 window.openAccountModal = () => {
 if (!currentUserRole) return;
 const col = accountColor(currentUserRole);
@@ -1808,15 +1781,14 @@ $("account-modal").classList.remove("hidden");
 updateRoleUI();
 };
 window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
-
 let passTargetRole = null;
 function openPasswordModal(role) {
 passTargetRole = role || currentUserRole;
 if (!passTargetRole) return;
 closeAccountModal();
-const acc = data.accounts[passTargetRole], pa = passAction();
+const acc = data.accounts[passTargetRole];
 $("password-title").textContent = "Password di " + nameOf(passTargetRole);
-$("password-hint").textContent = !acc.set ? (passTargetRole === "slave" ? "Prima impostazione." : "Prima impostazione.") : "Scegli una nuova password (almeno 4 caratteri).";
+$("password-hint").textContent = !acc.set ? "Prima impostazione." : "Scegli una nuova password (almeno 4 caratteri).";
 $("new-pass").value = "";
 $("confirm-pass").value = "";
 $("password-modal").classList.remove("hidden");
@@ -1849,17 +1821,15 @@ saveData();
 toast("Password aggiornata", "ok");
 }
 }
-
 window.switchToSlave = () => {
 closeAccountModal();
 cancelReply();
 currentUserRole = null;
 view = "main";
-renderAll();
+if (data) renderAll();
 showSlaveJoin();
-toast("Entra come " + data.slaveName, "info");
+toast("Entra con il codice della stanza", "info");
 };
-
 // ACTIONS
 window.assignAction = async (prefix = "") => {
 if (!data.unlocked) { toast("Gioco sigillato", "err"); return false; }
@@ -1880,11 +1850,9 @@ await saveData();
 toast("Assegnata", "ok");
 return true;
 };
-
 window.submitManualAction = async () => {
 if (await assignAction("m-")) window.closeActionModal();
 };
-
 window.openActionModal = (tab = "draw") => {
 if (!data.unlocked) { toast("Gioco sigillato", "err"); return; }
 const asel = $("m-action-category");
@@ -1913,7 +1881,6 @@ $("m-tab-manual").classList.toggle("hidden", tab !== "manual");
 $("tab-draw").className = "btn btn-sm flex-1 " + (tab === "draw" ? "btn-brass" : "btn-ghost");
 $("tab-manual").className = "btn btn-sm flex-1 " + (tab === "manual" ? "btn-brass" : "btn-ghost");
 };
-
 window.startDraw = async (prefix = "") => {
 if (!data.unlocked) { toast("Gioco sigillato", "err"); return; }
 const catFilter = $(prefix + "draw-category").value;
@@ -1955,13 +1922,13 @@ $(prefix + "draw-btn").disabled = false;
 }
 }, 75);
 };
-
 window.confirmDraw = async (prefix = "") => {
 if (!data.unlocked) { toast("Gioco sigillato", "err"); return false; }
 const drawn = drawnActions[prefix];
 if (!drawn) return false;
+const expiryHours = parseInt($(prefix + "draw-expiry").value) || 0;
 const actionId = crypto.randomUUID();
-data.pending.unshift({ id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints, toys: drawn.toys, usedToys: [], documented: false, proofNote: "", createdAt: Date.now(), expiresAt: null });
+data.pending.unshift({ id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints, toys: drawn.toys, usedToys: [], documented: false, proofNote: "", createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null });
 pushSystem("▸ Azione sorteggiata: «" + drawn.desc + "» · " + drawn.cat.basePoints + " pt");
 drawnActions[prefix] = null;
 $(prefix + "draw-result").classList.add("hidden");
@@ -1969,11 +1936,9 @@ await saveData();
 toast("Assegnata", "ok");
 return true;
 };
-
 window.confirmDrawFromModal = async () => {
 if (await confirmDraw("m-")) window.closeActionModal();
 };
-
 window.deletePending = async (id) => {
 const idx = data.pending.findIndex(a => a.id === id);
 if (idx === -1) return;
@@ -1984,7 +1949,6 @@ data.pending.splice(Math.min(idx, data.pending.length), 0, removed);
 saveData();
 });
 };
-
 window.pauseGame = async () => {
 if (data.paused) return;
 data.paused = true;
@@ -2011,15 +1975,12 @@ $("pause-overlay").classList.toggle("hidden", !data.paused);
 if (data.paused && data.pausedAt) $("pause-since").textContent = "In pausa dalle " + fmtTime(data.pausedAt);
 document.querySelectorAll("[data-pause-btn]").forEach(b => b.classList.toggle("hidden", data.paused));
 }
-
 function toyOptions(sel, preserve) {
 const fresh = sel.options.length === 0;
 const prev = (preserve && !fresh) ? sel.value : "random";
 sel.innerHTML = '<option value="">Nessun toy</option><option value="random">Toy casuale</option>' + data.toys.map(t => `<option value="${t.id}">${esc(t.name)} (+${t.points})</option>`).join("");
 sel.value = [...sel.options].some(o => o.value === prev) ? prev : "random";
 }
-
-let selectedToys = { "": new Set(), "m-": new Set() };
 function renderToyPicker(prefix) {
 const box = $(prefix + "action-toys");
 if (!box) return;
@@ -2033,7 +1994,6 @@ const s = selectedToys[prefix];
 s.has(id) ? s.delete(id) : s.add(id);
 renderToyPicker(prefix);
 };
-
 // CATEGORIES
 function editCategory(id) {
 const c = data.categories.find(x => x.id === id);
@@ -2075,7 +2035,6 @@ data.categories.splice(Math.min(idx, data.categories.length), 0, removed);
 saveData();
 });
 }
-
 // TOYS
 function editToy(id) {
 const t = data.toys.find(x => x.id === id);
@@ -2116,7 +2075,6 @@ data.toys.splice(Math.min(idx, data.toys.length), 0, removed);
 saveData();
 });
 }
-
 // RANKS
 function editRank(level) {
 const r = data.ranks.find(x => x.level === level);
@@ -2157,7 +2115,6 @@ data.ranks.splice(Math.min(idx, data.ranks.length), 0, removed);
 saveData();
 });
 }
-
 // FRIENDS
 function editFriend(i) {
 $("edit-friend-index").value = i;
@@ -2183,7 +2140,6 @@ data.friends.splice(Math.min(i, data.friends.length), 0, removed);
 saveData();
 });
 }
-
 // SETTINGS
 window.setTheme = async (t) => {
 data.theme = t;
@@ -2208,10 +2164,9 @@ window.previewShare = () => {
 const sample = data.pending[0] || { description: "Azione di esempio", category: (data.categories[0] || {}).name || "Azione", points: 50, toys: data.toys.slice(0, 1), usedToys: data.toys.length ? [data.toys[0].id] : [], expiresAt: Date.now() + 3600000 };
 openShareSheet(buildActionShare(sample, { stato: "Anteprima" }), "Anteprima", "Template attuale");
 };
-
 window.insertTag = (prefix, tag) => { insertAtCursor($(prefix + "action-desc"), tag); };
 window.insertAtCursor = insertAtCursor;
-
+window.insertShareToken = (t) => { insertAtCursor($("set-share-template"), "{" + t + "}"); };
 // SHARE
 function fillShareTemplate(ctx) {
 const t = (data.shareTemplate || SHARE_TEMPLATE).replace(/\{(\w+)\}/g, (m, k) => (ctx[k] !== undefined && ctx[k] !== null) ? String(ctx[k]) : "");
@@ -2279,7 +2234,6 @@ const h = data.history.find(x => x.id === id);
 if (!h) return;
 openShareSheet("⛓ M&S Game\n" + h.description + "\n" + (h.pointsChange >= 0 ? "+" : "") + h.pointsChange + " punti\n" + fmtDateTime(h.date), "Condividi", h.description);
 };
-
 // PROOF
 let proofActionId = null;
 window.openProofModal = (id) => {
@@ -2320,7 +2274,6 @@ if (alsoComplete) await window.completeAction(id);
 else { await saveData(); toast("Prova pubblicata", "ok"); }
 if (alsoShare) openShareSheet(shareText, "Condividi la prova", desc);
 };
-
 window.exportData = () => {
 download("ms-game-backup.json", JSON.stringify(data, null, 2), "application/json");
 toast("Esportato", "ok");
@@ -2356,11 +2309,11 @@ historyQuery = ""; historyFilter = "all"; historySort = "recent";
 await saveData();
 toast("Resettato", "info");
 };
-
 // BIND EVENTS
 $("auth-pass").addEventListener("keydown", e => { if (e.key === "Enter") handleAuth(); });
+$("auth-email").addEventListener("keydown", e => { if (e.key === "Enter") $("auth-pass").focus(); });
 $("join-code").addEventListener("keydown", e => { if (e.key === "Enter") joinRoom(); });
-$("chat-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } });
+$("chat-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); sendChatMessage(); } });
 document.addEventListener("keydown", e => {
 if (e.key === "Escape") {
 if (!$("account-modal").classList.contains("hidden")) closeAccountModal();
@@ -2372,8 +2325,18 @@ if (!$("password-modal").classList.contains("hidden")) closePasswordModal();
 if (currentUserRole === "slave" && replyTarget) { cancelReply(); $("chat-input").focus(); }
 }
 });
-
 // Expose functions to global scope
+window.$ = $;
+window.autoGrow = autoGrow;
+window.renderChat = renderChat;
+window.renderHistory = renderHistory;
+window.scrollChat = scrollChat;
+window.completeOnboarding = completeOnboarding;
+window.refuseOnboarding = refuseOnboarding;
+window.setHistoryQuery = v => { historyQuery = v; renderHistory(); };
+window.setHistorySort = v => { historySort = v; renderHistory(); };
+window.setChatQuery = v => { chatQuery = v; renderChat(); };
+window.setChatSort = v => { chatSort = v; renderChat(); scrollChat(true); };
 window.connectToGame = connectToGame;
 window.showMasterAuth = showMasterAuth;
 window.showSlaveJoin = showSlaveJoin;
