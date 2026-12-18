@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>M&S Game</title>
+  <!-- Icona per browser e Android -->
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  
+  <!-- Icona specifica per iOS (iPhone/iPad) -->
+  <link rel="apple-touch-icon" href="icon.png" />
+  
+  <!-- Meta tag per comportamento da App nativa -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="M&S Game">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="M&S Game">
+  <meta name="theme-color" content="#0a0a0b">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        blood: { 400:'#e5383b', 500:'#c1121f', 600:'#9f0f1a', 700:'#7f0d16', 800:'#5a0a11', 900:'#3a070c', 950:'#20040a' },
+        brass: { 300:'#e6cf9a', 400:'#d4b878', 500:'#c9a962', 600:'#a8853f', 700:'#8a6d3b' }
+      }}}
+    }
+  </script>
+  <style>
+    :root {
+      --bg:#f4f1ec; --card:#ffffff; --card-soft:#faf8f4;
+      --line:rgba(28,25,23,.09); --line-strong:rgba(28,25,23,.16);
+      --text:#1c1917; --muted:#57534e; --faint:#8a857e;
+      --blood:#9f0f1a; --blood-bright:#c1121f; --blood-deep:#7f0d16;
+      --brass:#8a6d3b; --brass-soft:rgba(138,109,59,.35); --brass-bg:rgba(138,109,59,.08);
+      --glow:rgba(159,15,26,.10);
+      --input-bg:#f7f4ef; --track:rgba(28,25,23,.09);
+      --ok:#166534; --ok-bg:rgba(22,101,52,.08);
+      --safe:#2f6f5e; --tg:#2aabee; --wa:#25d366;
+      --header-bg:rgba(244,241,236,.86);
+      --card-shadow:0 16px 40px -20px rgba(28,25,23,.18);
+      --noise-opacity:.04;
+    }
+    html.dark {
+      --bg:#0a0a0b; --card:#141416; --card-soft:#1a1a1d;
+      --line:rgba(255,255,255,.06); --line-strong:rgba(255,255,255,.13);
+      --text:#ededf0; --muted:#a1a1aa; --faint:#7c7c85;
+      --blood:#c1121f; --blood-bright:#e5383b; --blood-deep:#8f0f1a;
+      --brass:#c9a962; --brass-soft:rgba(201,169,98,.30); --brass-bg:rgba(201,169,98,.08);
+      --glow:rgba(193,18,31,.16);
+      --input-bg:#0e0e10; --track:rgba(255,255,255,.07);
+      --ok:#4ade80; --ok-bg:rgba(34,197,94,.10);
+      --safe:#9ec9b8; --tg:#2aabee; --wa:#25d366;
+      --header-bg:rgba(10,10,11,.82);
+      --card-shadow:0 24px 60px -24px rgba(0,0,0,.6);
+      --noise-opacity:.06;
+    }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); transition:background .3s, color .3s; }
+    .font-display { font-family:'Cinzel',serif; }
+    .num { font-variant-numeric:tabular-nums; }
+    body::before { content:''; position:fixed; inset:0; z-index:90; pointer-events:none; opacity:var(--noise-opacity); background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"); }
+    .ambient { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(900px 480px at 50% -10%, var(--glow), transparent 70%); }
+    ::selection { background:var(--blood); color:#fff; }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-thumb { background:var(--line-strong); border-radius:99px; border:2px solid var(--bg); }
+    ::-webkit-scrollbar-thumb:hover { background:var(--brass-soft); }
+    ::-webkit-scrollbar-track { background:transparent; }
+    .pane-scroll::-webkit-scrollbar { width:8px; }
+    .pane-scroll::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--brass) 30%, transparent); border:2px solid transparent; background-clip:padding-box; }
+    .pane-scroll::-webkit-scrollbar-thumb:hover { background:var(--brass); background-clip:padding-box; }
+
+    .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:1.25rem; box-shadow:var(--card-shadow); }
+    .card-hero { box-shadow:var(--card-shadow), 0 0 70px -12px var(--glow); }
+    .surface { background:var(--card-soft); border:1px solid var(--line); }
+    .stitch::after { content:''; position:absolute; inset:7px; pointer-events:none; border:1px dashed var(--brass-soft); border-radius:calc(1.25rem - 5px); }
+    .app-header { background:var(--header-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+
+    .label { font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+    .t-muted{color:var(--muted)} .t-faint{color:var(--faint)} .t-blood{color:var(--blood-bright)} .t-brass{color:var(--brass)} .t-ok{color:var(--ok)}
+
+    .input { width:100%; background:var(--input-bg); border:1px solid var(--line-strong); border-radius:.75rem; padding:.75rem 1rem; color:var(--text); font-size:.9rem; transition:border-color .2s, box-shadow .2s; }
+    .input:focus { outline:none; border-color:var(--blood); box-shadow:0 0 0 3px var(--glow); }
+    .input::placeholder { color:var(--faint); }
+    select.input { appearance:none; padding-right:2.5rem; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat:no-repeat; background-position:right .9rem center; }
+
+    .color-input { width:3.1rem; height:2.7rem; padding:.22rem; border-radius:.7rem; border:1px solid var(--line-strong); background:var(--input-bg); cursor:pointer; flex-shrink:0; transition:border-color .15s, box-shadow .15s; }
+    .color-input:hover { border-color:var(--brass-soft); }
+    .color-input::-webkit-color-swatch-wrapper { padding:0; }
+    .color-input::-webkit-color-swatch { border:none; border-radius:.5rem; }
+    .color-input::-moz-color-swatch { border:none; border-radius:.5rem; }
+    .swatch { width:1.45rem; height:1.45rem; border-radius:999px; border:1px solid var(--line-strong); cursor:pointer; transition:transform .15s, box-shadow .15s; flex-shrink:0; }
+    .swatch:hover { transform:scale(1.14); }
+    .swatch-on { outline:2px solid var(--text); outline-offset:2px; transform:scale(1.06); }
+    .dot { width:.5rem; height:.5rem; border-radius:999px; display:inline-block; flex-shrink:0; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.8rem; font-weight:500; font-size:.875rem; padding:.7rem 1.25rem; transition:all .18s ease; cursor:pointer; border:1px solid transparent; }
+    .btn:active { transform:translateY(1px) scale(.99); }
+    .btn:disabled { opacity:.5; pointer-events:none; }
+    .btn-sm { padding:.5rem 1rem; font-size:.8rem; border-radius:.65rem; }
+    .btn-primary { background:linear-gradient(180deg,var(--blood-bright),var(--blood-deep)); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px -10px var(--glow); }
+    .btn-primary:hover { filter:brightness(1.1); }
+    .btn-ghost { border-color:var(--line-strong); color:var(--muted); background:transparent; }
+    .btn-ghost:hover { color:var(--text); border-color:var(--brass-soft); }
+    .btn-brass { border-color:var(--brass-soft); color:var(--brass); background:var(--brass-bg); }
+    .btn-brass:hover { filter:brightness(1.15); background:color-mix(in srgb, var(--brass) 14%, transparent); }
+    .btn-tg { border-color:color-mix(in srgb, var(--tg) 45%, transparent); color:var(--tg); background:color-mix(in srgb, var(--tg) 10%, transparent); }
+    .btn-tg:hover { background:color-mix(in srgb, var(--tg) 20%, transparent); }
+    .btn-wa { border-color:color-mix(in srgb, var(--wa) 45%, transparent); color:var(--wa); background:color-mix(in srgb, var(--wa) 10%, transparent); }
+    .btn-wa:hover { background:color-mix(in srgb, var(--wa) 20%, transparent); }
+    .btn-safe { border-color:color-mix(in srgb, var(--safe) 45%, transparent); color:var(--safe); background:transparent; }
+    .btn-safe:hover { background:color-mix(in srgb, var(--safe) 12%, transparent); }
+    .btn-ok { background:var(--ok-bg); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 35%, transparent); }
+    .btn-ok:hover { background:color-mix(in srgb, var(--ok) 18%, transparent); }
+    .btn-refuse { background:transparent; color:var(--blood-bright); border-color:color-mix(in srgb, var(--blood) 45%, transparent); }
+    .btn-refuse:hover { background:var(--glow); }
+    .link-btn { font-size:.8rem; color:var(--muted); transition:color .15s; }
+    .link-btn:hover { color:var(--text); }
+    .link-danger { font-size:.8rem; color:var(--blood-bright); }
+    .link-danger:hover { text-decoration:underline; }
+
+    .icon-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; width:2.3rem; height:2.3rem; border-radius:.7rem; border:1px solid var(--line-strong); color:var(--muted); background:transparent; transition:all .15s; flex-shrink:0; }
+    .icon-btn:hover { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
+    .icon-btn-xs { width:1.6rem; height:1.6rem; border-radius:.45rem; border-color:transparent; }
+    .name-edit-btn { color:var(--faint); border:1px solid var(--line-strong); border-radius:.5rem; padding:.28rem; line-height:0; transition:all .15s; background:transparent; }
+    .name-edit-btn:hover { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
+    .btn:focus-visible, .icon-btn:focus-visible, .chip:focus-visible, .link-btn:focus-visible, .link-danger:focus-visible, .name-edit-btn:focus-visible, .tile:focus-visible, .quote-block:focus-visible, .swatch:focus-visible, .color-input:focus-visible { outline:2px solid var(--brass); outline-offset:2px; }
+
+    .badge { position:absolute; top:-.3rem; right:-.3rem; min-width:1.05rem; height:1.05rem; padding:0 .25rem; border-radius:999px; background:var(--blood-bright); color:#fff; font-size:.6rem; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--bg); }
+    .chip { display:inline-flex; align-items:center; gap:.35rem; padding:.18rem .65rem; border-radius:999px; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; border:1px solid var(--line-strong); color:var(--muted); }
+    .chip-brass { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
+    .chip-blood { color:#fff; background:var(--blood); border-color:var(--blood); }
+    .chip-ok { color:var(--ok); background:var(--ok-bg); border-color:color-mix(in srgb, var(--ok) 35%, transparent); }
+    .chip-toy { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); transition:all .15s; }
+    button.chip { cursor:pointer; }
+    button.chip:hover { filter:brightness(1.2); }
+    button.chip-toy:hover { border-color:var(--brass); }
+    .chip-on { background:var(--brass); color:var(--bg); border-color:var(--brass); }
+    .chip-xs { padding:.1rem .45rem; font-size:.56rem; }
+
+    .tile { display:flex; align-items:center; gap:.85rem; width:100%; text-align:left; padding:.9rem 1rem; border-radius:1rem; border:1px solid var(--line-strong); background:var(--card-soft); transition:all .18s; cursor:pointer; }
+    .tile:hover { border-color:var(--brass-soft); transform:translateY(-1px); }
+    .tile-on { background:var(--brass-bg); box-shadow:0 10px 26px -14px var(--glow); }
+    .avatar-ring { width:2.6rem; height:2.6rem; border-radius:999px; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:2px solid var(--brass-soft); transition:border-color .2s; }
+
+    .progress-track { height:.6rem; background:var(--track); border-radius:999px; box-shadow:inset 0 1px 3px rgba(0,0,0,.3); overflow:hidden; }
+    .progress-fill { height:100%; position:relative; overflow:hidden; border-radius:999px; background:linear-gradient(90deg,var(--blood-deep),var(--blood-bright)); transition:width .7s cubic-bezier(.22,1,.36,1); }
+    .progress-fill::after { content:''; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%); animation:sheen 2.8s ease-in-out infinite; }
+    @keyframes sheen { to { transform:translateX(100%); } }
+
+    .action-card { border-left:2px solid var(--blood); transition:transform .2s, box-shadow .2s; }
+    .action-card:hover { transform:translateY(-2px); }
+    .ob-card { border-left:2px solid var(--brass); transition:transform .2s, box-shadow .2s; }
+    .ob-card:hover { transform:translateY(-2px); }
+    .led-card { transition:transform .2s, box-shadow .2s; }
+    .led-card:hover { transform:translateY(-2px); }
+    .expired-card { border-left-color:var(--blood-bright); background:linear-gradient(135deg,var(--card),color-mix(in srgb, var(--blood) 12%, var(--card))) !important; border-color:color-mix(in srgb, var(--blood) 45%, transparent) !important; }
+    .pulse { animation:blink 2s infinite; }
+    @keyframes blink { 50% { opacity:.55; } }
+    .gate-card { background:linear-gradient(160deg, color-mix(in srgb, var(--blood) 10%, var(--card)), var(--card) 65%); }
+    .gate-ring { animation:breathe 5s ease-in-out infinite; }
+
+    .admin-nav { display:flex; align-items:center; gap:.6rem; white-space:nowrap; color:var(--muted); font-size:.875rem; transition:all .15s; border-radius:.7rem; }
+    .admin-nav:hover { color:var(--text); background:var(--glow); }
+    .admin-nav.active { color:var(--text); background:linear-gradient(90deg,var(--glow),transparent); box-shadow:inset 2px 0 0 var(--blood); }
+    .theme-active { border-color:var(--brass) !important; color:var(--brass) !important; box-shadow:0 0 0 1px var(--brass-soft); }
+
+    .bubble { max-width:86%; border-radius:1rem; padding:.65rem .9rem; border:1px solid var(--line); transition:background .2s, border-color .2s; }
+    @media (min-width:640px){ .bubble { max-width:72%; } }
+    .bubble-mine { border-bottom-right-radius:.3rem; }
+    .bubble-other { border-bottom-left-radius:.3rem; }
+    .bubble-system { max-width:92%; text-align:center; font-size:.72rem; color:var(--muted); background:var(--card-soft); border:1px dashed var(--line-strong); border-radius:.8rem; padding:.45rem .85rem; }
+    .bubble-name { font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:.25rem; }
+    .bubble-text { font-size:.9rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+    .msg-actions { display:flex; gap:.15rem; opacity:.4; transition:opacity .15s; }
+    .bubble:hover .msg-actions, .bubble:focus-within .msg-actions, .bubble-system:hover .msg-actions, .bubble-system:focus-within .msg-actions, .led-card:hover .msg-actions, .led-card:focus-within .msg-actions { opacity:1; }
+    @media (hover:none){ .msg-actions { opacity:.85; } }
+    .proof-ref { border:1px dashed var(--brass-soft); border-radius:.6rem; padding:.4rem .6rem; margin-bottom:.5rem; background:color-mix(in srgb, var(--brass) 7%, transparent); }
+    .day-sep { display:flex; align-items:center; gap:.75rem; margin:1.1rem 0 .6rem; }
+    .day-sep::before, .day-sep::after { content:''; flex:1; height:1px; background:var(--line); }
+    .day-sep span { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+    .composer { border-top:1px solid var(--line); background:var(--header-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+    .chat-ta { resize:none; max-height:120px; overflow-y:auto; }
+    .msg-in { animation:msgIn .22s ease; }
+    @keyframes msgIn { from { opacity:0; transform:translateY(6px); } }
+
+    .reply-bar { display:flex; align-items:flex-start; gap:.6rem; padding:.5rem .7rem; border-radius:.7rem; background:var(--card-soft); border:1px solid var(--line); border-left:3px solid var(--brass); animation:msgIn .18s ease; }
+    .quote-block { display:block; width:100%; text-align:left; border:0; border-left:2px solid var(--brass); background:color-mix(in srgb, var(--brass) 9%, transparent); border-radius:.45rem; padding:.35rem .55rem; margin-bottom:.45rem; transition:background .15s; cursor:pointer; }
+    .quote-block:hover { background:color-mix(in srgb, var(--brass) 18%, transparent); }
+    .quote-static { cursor:default; opacity:.75; }
+    .quote-name { display:block; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--brass); margin-bottom:.1rem; }
+    .quote-text { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.75rem; line-height:1.4; color:var(--muted); word-break:break-word; }
+    .msg-flash { animation:msgFlash 1.5s ease; }
+    @keyframes msgFlash { 0%,100% { box-shadow:0 0 0 0 transparent; } 12%,55% { box-shadow:0 0 0 2px var(--brass), 0 0 28px -6px var(--brass); } }
+
+    .toast { display:flex; align-items:center; gap:.6rem; padding:.8rem 1.1rem; background:var(--card); border:1px solid var(--line-strong); border-radius:.9rem; box-shadow:var(--card-shadow); font-size:.85rem; animation:toastIn .25s ease; }
+    .toast-ok { border-left:3px solid var(--ok); }
+    .toast-err { border-left:3px solid var(--blood-bright); }
+    .toast-info { border-left:3px solid var(--brass); }
+    .toast.hide { opacity:0; transform:translateY(8px); transition:all .3s; }
+    .toast-action { font-size:.72rem; font-weight:600; color:var(--brass); border:1px solid var(--brass-soft); padding:.28rem .65rem; border-radius:.5rem; white-space:nowrap; transition:filter .15s; }
+    .toast-action:hover { filter:brightness(1.25); }
+    @keyframes toastIn { from { opacity:0; transform:translateY(12px) scale(.97); } }
+
+    .shake { animation:shake .4s; }
+    @keyframes shake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-3px)} 40%,60%{transform:translateX(3px)} }
+    .danger-card { background:color-mix(in srgb, var(--blood) 7%, var(--card)); border-color:color-mix(in srgb, var(--blood) 40%, transparent) !important; }
+    .breath { animation:breathe 4s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform:scale(1.07); opacity:.85; } }
+    .particle { position:absolute; top:-12px; animation:fall linear forwards; }
+    @keyframes fall { to { transform:translateY(105vh) rotate(540deg); opacity:.15; } }
+    .fade-in { animation:fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="ambient"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="fixed inset-0 z-[70] flex items-center justify-center" style="background:var(--bg)">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-12 h-12 border-4 border-t-blood-bright border-r-brass border-b-blood-bright border-l-brass rounded-full animate-spin"></div>
+      <p class="t-faint text-sm">Connessione in corso...</p>
+    </div>
+  </div>
+
+  <!-- MASTER AUTH SCREEN -->
+  <div id="master-auth-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
+    <div class="ambient"></div>
+    <div id="auth-card" class="card card-hero stitch p-7 max-w-md w-full relative z-10 fade-in">
+      <div class="flex justify-center mb-4"><svg width="52" height="52" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="27" r="15" stroke="var(--blood-bright)" stroke-width="5"/></svg></div>
+      <p class="label text-center mb-2">M&amp;S Game</p>
+      <h1 id="auth-title" class="font-display text-3xl t-blood text-center mb-2">Accesso Master</h1>
+      <p id="auth-subtitle" class="text-center t-faint text-sm mb-5">Accedi per gestire le stanze e il gioco.</p>
+      
+      <div id="auth-error" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)">
+        <p id="auth-error-text" class="text-xs t-blood font-medium"></p>
+      </div>
+
+      <label class="label block mb-2">Email</label>
+      <input id="auth-email" type="email" class="input mb-4" placeholder="master@esempio.com" />
+      <label class="label block mb-2">Password</label>
+      <input id="auth-pass" type="password" class="input mb-5" placeholder="La tua password" />
+      
+      <button id="auth-submit-btn" class="btn btn-primary w-full mb-3">Accedi</button>
+      <button id="auth-toggle-btn" class="btn btn-ghost w-full">Non hai un account? Registrati</button>
+      
+      <div class="mt-4 pt-4 text-center" style="border-top:1px solid var(--line)">
+        <button onclick="window.showSlaveJoin()" class="link-btn">Sei la Schiava? Entra con il codice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLAVE JOIN SCREEN -->
+  <div id="slave-join-screen" class="fixed inset-0 z-[60] flex items-center justify-center p-4 hidden" style="background:var(--bg)">
+    <div class="ambient"></div>
+    <div id="join-card" class="card card-hero stitch p-7 max-w-md w-full relative z-10 fade-in">
+      <div class="flex justify-center mb-4"><svg width="52" height="52" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="27" r="15" stroke="var(--brass)" stroke-width="5"/></svg></div>
+      <p class="label text-center mb-2">M&amp;S Game</p>
+      <h1 class="font-display text-3xl t-brass text-center mb-2">Entra nella stanza</h1>
+      <p class="text-center t-faint text-sm mb-5">Inserisci il codice di 6 caratteri fornito dal Master.</p>
+      
+      <div id="join-error" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)">
+        <p id="join-error-text" class="text-xs t-blood font-medium"></p>
+      </div>
+
+      <label class="label block mb-2">Codice Stanza</label>
+      <input id="join-code" type="text" class="input mb-5 text-center text-2xl tracking-widest font-display uppercase" placeholder="ABC123" maxlength="6" />
+      
+      <button onclick="window.joinRoom()" class="btn btn-brass w-full mb-3">Entra</button>
+      <button onclick="window.showMasterAuth()" class="btn btn-ghost w-full">Sei il Master? Accedi</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW (Shared by Master and Slave) -->
+  <div id="main-view" class="min-h-screen relative z-10 hidden">
+    <header class="app-header sticky top-0 z-40">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg>
+          <span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">M&amp;S Game</span>
+          <span id="room-code-badge" class="chip chip-brass chip-xs hidden">STANZA: <span id="room-code-display"></span></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.openHistory('main')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
+          <button onclick="window.openChat('main')" class="icon-btn" title="Chat interna" aria-label="Chat interna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+          <button data-pause-btn onclick="window.pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
+          <button data-master-only onclick="window.openSettings()" class="icon-btn" title="Impostazioni" aria-label="Impostazioni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
+          <button onclick="window.openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 pb-16">
+      <div class="card card-hero stitch overflow-hidden">
+        <div class="px-6 py-5" style="background:linear-gradient(90deg,var(--glow),transparent); border-bottom:1px solid var(--line)">
+          <div class="grid grid-cols-3 gap-3 items-start">
+            <div class="min-w-0"><p class="label mb-1">Schiava</p><div class="flex items-center gap-2 min-w-0"><p id="slave-name-display" class="font-display text-lg sm:text-2xl truncate">Schiava</p><button data-slave-only onclick="window.openNameModal()" class="name-edit-btn shrink-0" title="Cambia nome e colore" aria-label="Cambia nome e colore"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button></div></div>
+            <div class="text-center min-w-0"><p class="label mb-1">Schiava di</p><h1 id="master-name-display" class="font-display text-lg sm:text-2xl truncate">Master</h1></div>
+            <div class="text-right min-w-0"><p class="label mb-1">Grado</p><p id="rank-name" class="font-display text-base sm:text-xl truncate">Novizia</p><span id="rank-level" class="chip chip-brass mt-2">Liv. I</span></div>
+          </div>
+        </div>
+        <div class="px-6 py-6">
+          <div class="flex justify-between items-end mb-4"><div><p class="label mb-1">Punti attuali</p><p id="current-points" class="num text-6xl font-extralight tracking-tight">0</p></div><div class="text-right"><p class="label mb-1">Prossimo grado</p><p id="next-rank-points" class="num text-xl t-blood font-medium">500</p></div></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>
+          <p id="points-to-next" class="text-xs t-faint mt-2 text-right num">500 punti mancanti</p>
+        </div>
+      </div>
+
+      <div id="lock-gate" class="mt-6 hidden">
+        <div class="card card-hero stitch gate-card p-6 text-center">
+          <div class="flex justify-center mb-4"><div class="gate-ring w-16 h-16 rounded-full flex items-center justify-center" style="border:2px solid var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
+          <h2 class="font-display text-2xl t-brass mb-2">Il gioco è sigillato</h2>
+          <p class="t-muted text-sm mb-1">La Schiava deve completare l'azione iniziale per sbloccare sorteggi e azioni.</p>
+          <p class="t-faint text-xs mb-4">Azione obbligatoria: scegli il tuo nome e il colore del profilo.</p>
+          <div class="flex justify-center mb-4"><span id="gate-progress" class="chip chip-brass num"></span></div>
+          <button id="gate-name-btn" data-slave-only onclick="window.startSystemAction('name')" class="btn btn-primary w-full">Imposta nome e colore</button>
+          <button id="gate-switch-btn" data-master-only onclick="window.toast('La Schiava deve completare questa azione dal suo dispositivo','info')" class="btn btn-primary w-full">In attesa della Schiava...</button>
+        </div>
+      </div>
+
+      <div id="action-bar" class="mt-6 grid grid-cols-2 gap-3">
+        <button onclick="window.openActionModal('draw')" class="btn btn-brass"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
+        <button onclick="window.openActionModal('manual')" class="btn btn-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Crea azione</button>
+      </div>
+
+      <div id="onboarding-section" class="mt-12 hidden">
+        <div class="flex items-center gap-3 mb-2"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 id="ob-title" class="font-display t-blood text-lg tracking-wider">Iniziazione</h2><div class="flex-1 h-px" style="background:var(--line)"></div></div>
+        <p id="ob-sub" class="t-faint text-sm mb-3"></p>
+        <div id="ob-stats" class="flex flex-wrap gap-2 mb-5"></div>
+        <div id="onboarding-list-card" class="space-y-4"></div>
+      </div>
+
+      <div id="pending-section" class="mt-12">
+        <div class="flex items-center gap-3 mb-5"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 class="font-display t-blood text-lg tracking-wider">Azioni in sospeso</h2><span id="pending-count-chip" class="chip chip-brass num">0</span><div class="flex-1 h-px" style="background:var(--line)"></div></div>
+        <div id="pending-actions" class="space-y-4"></div>
+        <p id="no-pending" class="t-faint text-sm italic hidden">Nessuna azione in sospeso</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- CHAT VIEW -->
+  <div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
+    <header class="app-header shrink-0">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-3 min-w-0"><button onclick="window.closeChat()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Chat</p><p id="chat-title-names" class="text-xs t-faint truncate"></p></div></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.openHistory('chat')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
+          <button data-pause-btn onclick="window.pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
+          <button onclick="window.openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
+      <div class="max-w-3xl mx-auto space-y-2">
+        <div class="flex gap-2 items-center">
+          <input id="chat-search" class="input flex-1 min-w-0" placeholder="Cerca nei messaggi…" oninput="window.chatQuery=this.value; window.renderChat()" />
+          <select id="chat-sort" class="input" style="width:auto;min-width:7.5rem" onchange="window.chatSort=this.value; window.renderChat(); window.scrollChat(true)"><option value="asc">Cronologico</option><option value="desc">Inverso</option></select>
+          <button onclick="window.exportChat()" class="icon-btn" title="Esporta chat (.txt)" aria-label="Esporta chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
+          <button onclick="window.clearChat()" class="icon-btn" title="Svuota chat" aria-label="Svuota chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+        </div>
+        <div class="flex gap-2 items-center overflow-x-auto pb-1">
+          <button data-chat-filter="all" onclick="window.setChatFilter('all')" class="chip chip-on shrink-0">Tutti</button>
+          <button data-chat-filter="master" onclick="window.setChatFilter('master')" class="chip shrink-0"><span id="filter-master-dot" class="dot"></span><span id="filter-master-label">Master</span></button>
+          <button data-chat-filter="slave" onclick="window.setChatFilter('slave')" class="chip shrink-0"><span id="filter-slave-dot" class="dot"></span><span id="filter-slave-label">Schiava</span></button>
+          <button data-chat-filter="system" onclick="window.setChatFilter('system')" class="chip shrink-0">Sistema</button>
+          <span id="chat-count" class="text-xs t-faint ml-auto shrink-0 num whitespace-nowrap"></span>
+        </div>
+      </div>
+    </div>
+    <div id="chat-messages" class="pane-scroll flex-1 min-h-0 overflow-y-auto px-4 py-4"></div>
+    <div class="composer shrink-0 px-4 py-3">
+      <div class="max-w-3xl mx-auto">
+        <div id="reply-preview" class="hidden"></div>
+        <div class="flex items-center gap-2 mb-2"><span class="label shrink-0">Stai scrivendo come</span><span id="chat-author-chip" class="chip truncate"><span id="chat-author-name">Schiava</span></span></div>
+        <div class="flex gap-2 items-end"><textarea id="chat-input" rows="1" class="input chat-ta flex-1" placeholder="Scrivi un messaggio…" oninput="window.autoGrow(this)"></textarea><button id="chat-send" onclick="window.sendChatMessage()" class="btn btn-primary" style="height:2.9rem;padding:0 1rem" title="Invia" aria-label="Invia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg></button></div>
+        <p class="text-[10px] t-faint mt-1.5">Invio per inviare · Shift+Invio a capo · Usa ↩ su un messaggio per rispondere · Esc annulla la risposta</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div id="history-view" class="hidden h-[100dvh] flex flex-col relative z-10">
+    <header class="app-header shrink-0">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-3 min-w-0"><button onclick="window.closeHistory()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Storico</p><p id="history-sub" class="text-xs t-faint truncate"></p></div></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.openChat('history')" class="icon-btn" title="Chat interna" aria-label="Chat interna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+          <button data-pause-btn onclick="window.pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
+          <button onclick="window.openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
+      <div class="max-w-3xl mx-auto space-y-2">
+        <div class="flex gap-2 items-center">
+          <input id="history-search" class="input flex-1 min-w-0" placeholder="Cerca nello storico…" oninput="window.historyQuery=this.value; window.renderHistory()" />
+          <select id="history-sort" class="input" style="width:auto;min-width:8rem" onchange="window.historySort=this.value; window.renderHistory()"><option value="recent">Più recenti</option><option value="old">Più vecchie</option><option value="gain">Punti: alti → bassi</option><option value="loss">Punti: bassi → alti</option></select>
+          <button onclick="window.exportHistory()" class="icon-btn" title="Esporta storico (.csv)" aria-label="Esporta storico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
+        </div>
+        <div class="flex gap-2 items-center overflow-x-auto pb-1">
+          <button data-hist-filter="all" onclick="window.setHistoryFilter('all')" class="chip chip-on shrink-0">Tutte</button>
+          <button data-hist-filter="done" onclick="window.setHistoryFilter('done')" class="chip shrink-0">Completate</button>
+          <button data-hist-filter="refused" onclick="window.setHistoryFilter('refused')" class="chip shrink-0">Rifiutate</button>
+          <button data-hist-filter="onboarding" onclick="window.setHistoryFilter('onboarding')" class="chip shrink-0">Iniziali</button>
+          <button data-hist-filter="other" onclick="window.setHistoryFilter('other')" class="chip shrink-0">Modifiche</button>
+          <span id="history-count" class="text-xs t-faint ml-auto shrink-0 num whitespace-nowrap"></span>
+        </div>
+      </div>
+    </div>
+    <div id="history-scroll" class="pane-scroll flex-1 min-h-0 overflow-y-auto px-4 py-5">
+      <div class="max-w-3xl mx-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="card p-4"><p class="label mb-1">Guadagnati</p><p class="num text-2xl font-light t-ok" id="hist-gain">0</p></div>
+          <div class="card p-4"><p class="label mb-1">Persi</p><p class="num text-2xl font-light t-blood" id="hist-loss">0</p></div>
+          <div class="card p-4"><p class="label mb-1">Saldo</p><p class="num text-2xl font-light t-brass" id="hist-net">0</p></div>
+          <div class="card p-4"><p class="label mb-1">Completate</p><p class="num text-2xl font-light" id="hist-done">0</p></div>
+        </div>
+        <div id="history-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW (Master Only) -->
+  <div id="admin-view" class="hidden min-h-screen relative z-10">
+    <header class="app-header sticky top-0 z-40">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni Master</span></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="window.openHistory('settings')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
+          <button onclick="window.openChat('settings')" class="icon-btn" title="Chat interna" aria-label="Chat interna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+          <button data-pause-btn onclick="window.pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
+          <button onclick="window.closeSettings()" class="btn btn-ghost btn-sm">← <span class="hidden sm:inline">Torna alla</span> Card</button>
+          <button onclick="window.openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <nav class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-1 px-1">
+        <button data-section="dashboard" onclick="window.showAdminSection('dashboard')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+        <button data-section="rooms" onclick="window.showAdminSection('rooms')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Le mie stanze</button>
+        <button data-section="assign" onclick="window.showAdminSection('assign')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Assegna Azione</button>
+        <button data-section="draw" onclick="window.showAdminSection('draw')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
+        <button data-section="pending" onclick="window.showAdminSection('pending')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Azioni in sospeso</button>
+        <button data-section="categories" onclick="window.showAdminSection('categories')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="7.5" cy="7.5" r=".5"/></svg>Categorie</button>
+        <button data-section="toys" onclick="window.showAdminSection('toys')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>Toys</button>
+        <button data-section="ranks" onclick="window.showAdminSection('ranks')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg>Gradi</button>
+        <button data-section="names" onclick="window.showAdminSection('names')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Amiche</button>
+        <button data-section="settings" onclick="window.showAdminSection('settings')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Preferenze</button>
+        <button data-section="danger" onclick="window.showAdminSection('danger')" class="admin-nav w-auto lg:w-full text-left px-4 py-3 t-blood"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>Danger Zone</button>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <div id="admin-dashboard" class="admin-section">
+          <h2 class="font-display text-2xl t-blood mb-1">Dashboard</h2><p class="t-faint text-sm mb-6">Panoramica del percorso</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            <div class="card p-5"><p class="label mb-2">Punti attuali</p><p class="num text-3xl font-light" id="admin-points">0</p></div>
+            <div class="card p-5"><p class="label mb-2">Grado</p><p class="text-xl font-display" id="admin-rank">Novizia</p></div>
+            <div class="card p-5"><p class="label mb-2">In sospeso</p><p class="num text-3xl font-light t-brass" id="admin-pending-count">0</p></div>
+            <div class="card p-5"><p class="label mb-2">Messaggi</p><p class="num text-3xl font-light t-blood" id="admin-chat-count">0</p></div>
+          </div>
+          <div class="flex gap-3 flex-wrap"><button onclick="window.showAdminSection('assign')" class="btn btn-primary">+ Assegna nuova azione</button><button onclick="window.showAdminSection('draw')" class="btn btn-brass">Sorteggia casuale</button><button onclick="window.openHistory('settings')" class="btn btn-ghost">Apri lo storico</button><button onclick="window.openChat('settings')" class="btn btn-ghost">Apri la chat</button></div>
+        </div>
+
+        <div id="admin-rooms" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-1">Le mie stanze</h2>
+          <p class="t-faint text-sm mb-6">Crea e gestisci le stanze di gioco. Ogni stanza ha un codice di 6 caratteri che puoi condividere con la Schiava.</p>
+          <div class="flex gap-3 mb-6">
+            <button onclick="window.createRoom()" class="btn btn-primary">+ Crea nuova stanza</button>
+          </div>
+          <div id="rooms-list" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-assign" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-1">Assegna Azione</h2><p class="t-faint text-sm mb-6">Crea un nuovo compito</p>
+          <div class="card p-6 space-y-5">
+            <div><div class="flex items-center justify-between mb-2"><label class="label">Descrizione</label><div class="flex gap-2"><button type="button" onclick="window.insertTag('','{amica}')" class="chip chip-brass">{amica}</button><button type="button" onclick="window.insertTag('','{toy}')" class="chip chip-toy">{toy}</button></div></div><textarea id="action-desc" rows="3" class="input"></textarea><p class="text-xs t-faint mt-2"><span class="t-brass">{amica}</span> inserisce un nome casuale dalle Amiche; <span class="t-brass">{toy}</span> un toy casuale.</p></div>
+            <div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="action-category" class="input"></select></div><div><label class="label block mb-2">Punti</label><input type="number" id="action-points" inputmode="numeric" class="input num" /></div></div>
+            <div><label class="label block mb-2">Toys collegati (opzionale)</label><div id="action-toys" class="flex flex-wrap gap-2"></div></div>
+            <div><label class="label block mb-2">Scadenza</label><select id="action-expiry" class="input"><option value="0">Nessuna scadenza</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div>
+            <button onclick="window.assignAction()" class="btn btn-primary w-full">Assegna Azione</button>
+          </div>
+        </div>
+
+        <div id="admin-draw" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-1">Sorteggia Azione</h2><p class="t-faint text-sm mb-6">Pesca un compito casuale dalle categorie</p>
+          <div class="card p-6 space-y-5">
+            <div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="draw-category" class="input"></select></div><div><label class="label block mb-2">Scadenza</label><select id="draw-expiry" class="input"><option value="0">Nessuna scadenza</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div></div>
+            <div><label class="label block mb-2">Toy</label><select id="draw-toy" class="input"></select></div>
+            <div class="rounded-xl px-4 py-6 text-center" style="background:var(--input-bg); border:1px dashed var(--brass-soft)"><p class="label mb-2">Categoria sorteggiata</p><p id="draw-reel" class="font-display text-xl t-brass min-h-[1.75rem]">—</p></div>
+            <button id="draw-btn" onclick="window.startDraw()" class="btn btn-brass w-full">Sorteggia</button>
+            <div id="draw-result" class="hidden surface rounded-xl p-5"><div class="flex justify-between items-start gap-3 mb-2"><span class="chip" id="draw-cat"></span><span class="t-brass font-semibold num text-sm whitespace-nowrap"><span id="draw-points"></span> pt</span></div><p id="draw-desc" class="text-[15px] mb-3"></p><div id="draw-toys" class="hidden flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3"><button onclick="window.confirmDraw()" class="btn btn-primary btn-sm flex-1">Assegna alla Schiava</button><button onclick="window.startDraw()" class="btn btn-ghost btn-sm flex-1">Rilancia</button></div></div>
+          </div>
+        </div>
+
+        <div id="admin-pending" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Azioni in sospeso</h2><div id="admin-pending-list" class="space-y-3"></div></div>
+
+        <div id="admin-categories" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-1">Categorie</h2><p class="t-faint text-sm mb-6">Template e punti base delle azioni</p><div id="categories-list" class="space-y-3 mb-6"></div>
+          <div class="card p-5"><h3 class="label mb-3">Nuova / Modifica categoria</h3><input type="hidden" id="edit-cat-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-cat-name" placeholder="Nome categoria" class="input flex-1" /><input id="new-cat-points" type="number" placeholder="Punti base" class="input num" style="width:auto;min-width:7rem" /></div><input id="new-cat-template" placeholder="Template descrizione (opzionale) — usa {amica} e {toy}" class="input mt-3" /><div class="flex gap-3 mt-3"><button onclick="window.saveCategory()" class="btn btn-primary btn-sm">Salva</button><button onclick="window.resetCategoryForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+        </div>
+
+        <div id="admin-toys" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-1">Toys</h2><p class="t-faint text-sm mb-6">Giochi e strumenti: i loro punti si sommano all’azione quando li flagghi come usati.</p><div id="toys-list" class="space-y-3 mb-6"></div>
+          <div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica toy</h3><input type="hidden" id="edit-toy-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-toy-name" placeholder="Nome toy" class="input flex-1" /><input id="new-toy-points" type="number" placeholder="Punti bonus" class="input num" style="width:auto;min-width:8rem" /><button onclick="window.saveToy()" class="btn btn-primary btn-sm">Salva</button><button onclick="window.resetToyForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+        </div>
+
+        <div id="admin-ranks" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-6">Gradi della Schiava</h2><div id="ranks-list" class="space-y-3 mb-6"></div>
+          <div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica grado</h3><input type="hidden" id="edit-rank-level" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-rank-name" placeholder="Nome grado" class="input flex-1" /><input id="new-rank-points" type="number" placeholder="Punti necessari" class="input num" style="width:auto;min-width:9rem" /><button onclick="window.saveRank()" class="btn btn-primary btn-sm">Salva</button><button onclick="window.resetRankForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+        </div>
+
+        <div id="admin-names" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-6">Amiche</h2>
+          <div class="card p-5">
+            <h3 class="label mb-3">Nomi delle amiche</h3>
+            <div id="friends-list" class="space-y-2 mb-4"></div>
+            <div class="flex gap-3"><input type="hidden" id="edit-friend-index" value="" /><input id="new-friend" placeholder="Nome amica" class="input flex-1" /><button onclick="window.saveFriend()" class="btn btn-primary btn-sm">Salva</button><button onclick="window.resetFriendForm()" class="btn btn-ghost btn-sm">Annulla</button></div>
+            <p class="text-xs t-faint mt-3">Usati dal tag <span class="t-brass">{amica}</span> nelle assegnazioni e nel sorteggio.</p>
+          </div>
+        </div>
+
+        <div id="admin-settings" class="admin-section hidden">
+          <h2 class="font-display text-2xl t-blood mb-6">Preferenze</h2>
+          <div class="space-y-6">
+            <div class="card p-5"><h3 class="font-medium mb-3">Tema</h3><div class="flex gap-3"><button data-theme-btn="dark" onclick="window.setTheme('dark')" class="btn btn-ghost btn-sm">Dark</button><button data-theme-btn="light" onclick="window.setTheme('light')" class="btn btn-ghost btn-sm">Light</button></div></div>
+            <div class="card p-5"><h3 class="font-medium mb-1">Chat interna</h3><p class="text-xs t-faint mb-3">Pubblica automaticamente in chat gli eventi di gioco.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="window.toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema in chat</span></label></div>
+            <div class="card p-5"><h3 class="font-medium mb-1">Condivisione esterna</h3><p class="text-xs t-faint mb-3">Link del gruppo Telegram.</p><input id="set-telegram-link" placeholder="https://t.me/+abcdef…" class="input mb-4" /><label class="label block mb-2">Template messaggio</label><textarea id="set-share-template" rows="8" class="input mb-2" style="font-size:.8rem;line-height:1.55"></textarea><div id="share-tokens" class="flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3 flex-wrap"><button onclick="window.saveShareSettings()" class="btn btn-primary btn-sm">Salva</button><button onclick="window.previewShare()" class="btn btn-brass btn-sm">Anteprima</button><button onclick="window.resetShareTemplate()" class="btn btn-ghost btn-sm">Ripristina template</button></div></div>
+          </div>
+        </div>
+
+        <div id="admin-danger" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Danger Zone</h2><div class="card danger-card p-6"><p class="t-muted mb-4">Cancella <strong>tutti</strong> i dati della stanza corrente in modo irreversibile.</p><button onclick="window.deleteCurrentRoom()" class="btn btn-primary">Elimina questa stanza</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT MODAL -->
+  <div id="account-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) window.closeAccountModal()">
+    <div class="card stitch max-w-sm w-full overflow-hidden">
+      <div class="p-6">
+        <div class="flex items-center gap-4 mb-5"><span id="account-ring" class="avatar-ring" style="width:3.2rem;height:3.2rem"><span id="account-avatar" class="font-display text-xl">M</span></span><div class="min-w-0"><p id="account-name" class="font-display text-xl truncate">Master</p><p id="account-role" class="text-xs t-faint">Amministratore</p></div></div>
+        <div id="account-pass-status" class="surface rounded-xl px-4 py-3 mb-4 text-xs"></div>
+        <div class="space-y-3">
+          <button data-master-only onclick="window.openSettings()" class="btn btn-brass btn-sm w-full">Apri le Impostazioni</button>
+          <button data-slave-only onclick="window.closeAccountModal(); window.openNameModal()" class="btn btn-ghost btn-sm w-full">Cambia nome e colore</button>
+          <button onclick="window.doLogout()" class="btn btn-refuse btn-sm w-full">Esci dall’account</button>
+        </div>
+        <button onclick="window.closeAccountModal()" class="w-full mt-4 t-faint text-sm hover:opacity-70">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAME MODAL -->
+  <div id="name-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) window.closeNameModal()">
+    <div id="name-card" class="card stitch max-w-sm w-full overflow-hidden">
+      <div class="p-6 max-h-[90vh] overflow-y-auto">
+        <h2 class="font-display text-xl t-blood mb-1">Nome e colore</h2>
+        <p id="name-hint" class="text-xs t-faint mb-3"></p>
+        <div id="name-cost-warning" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)"><p class="text-xs t-blood font-medium">Cambiare nome o colore dopo la prima impostazione obbligatoria costa 3 punti dal totale.</p></div>
+        <div class="flex items-center gap-3 mb-4">
+          <span id="slave-ring" class="avatar-ring" style="width:3rem;height:3rem"><span id="slave-initial" class="font-display text-lg">S</span></span>
+          <p id="slave-name-preview" class="font-display text-xl truncate">Schiava</p>
+        </div>
+        <label class="label block mb-2">Il tuo nome</label>
+        <input id="name-input" class="input mb-4" placeholder="Il tuo nome" maxlength="40" oninput="window.updateSlavePreview()" />
+        <label class="label block mb-2">Il tuo colore</label>
+        <div class="flex items-center gap-3 flex-wrap mb-5">
+          <input type="color" id="slave-color" class="color-input" oninput="window.pickSlaveColor(this.value)" />
+          <span id="slave-hex" class="chip num">#C9A962</span>
+          <div id="slave-swatches" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="flex gap-3"><button onclick="window.confirmSlaveName()" class="btn btn-primary btn-sm flex-1">Conferma</button><button onclick="window.closeNameModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROOF MODAL -->
+  <div id="proof-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) window.closeProofModal()">
+    <div id="proof-card" class="card stitch max-w-md w-full overflow-hidden">
+      <div class="p-6 max-h-[88vh] overflow-y-auto">
+        <div class="flex justify-between items-start gap-3 mb-4"><div><h2 class="font-display text-xl t-blood mb-1">Documenta azione</h2><p class="text-xs t-faint">La prova resta in chat con data, ora e autore.</p></div><button onclick="window.closeProofModal()" class="link-btn text-xl leading-none px-1" aria-label="Chiudi">×</button></div>
+        <div id="proof-action" class="surface rounded-xl p-4 mb-4"></div>
+        <label class="label block mb-2">Nota</label><textarea id="proof-note" rows="4" class="input mb-3" placeholder="Come e quando hai completato l’azione…"></textarea>
+        <label class="flex items-start gap-3 mb-4 cursor-pointer"><input type="checkbox" id="proof-complete" class="mt-1 w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm t-muted">Segna anche l’azione come completata (i punti vengono assegnati subito)</span></label>
+        <div class="flex flex-col sm:flex-row gap-3"><button onclick="window.publishProof(false)" class="btn btn-primary btn-sm flex-1">Pubblica in chat</button><button onclick="window.publishProof(true)" class="btn btn-brass btn-sm flex-1">Pubblica + Condividi</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div id="share-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) window.closeShareModal()">
+    <div class="card stitch max-w-md w-full overflow-hidden">
+      <div class="p-6 max-h-[88vh] overflow-y-auto">
+        <div class="flex justify-between items-start gap-3 mb-4"><div class="min-w-0"><h2 id="share-title" class="font-display text-xl t-blood mb-1">Condividi fuori</h2><p id="share-sub" class="text-xs t-faint truncate"></p></div><button onclick="window.closeShareModal()" class="link-btn text-xl leading-none px-1" aria-label="Chiudi">×</button></div>
+        <label class="label block mb-2">Messaggio (modificabile)</label><textarea id="share-text" rows="9" class="input mb-3" style="font-size:.82rem;line-height:1.5"></textarea>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <button id="share-native" onclick="window.shareNative()" class="btn btn-primary btn-sm col-span-2 hidden"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 14v6h14v-6"/></svg>Condividi…</button>
+          <button onclick="window.shareTelegram()" class="btn btn-tg btn-sm">Telegram</button>
+          <button onclick="window.shareWhatsApp()" class="btn btn-wa btn-sm">WhatsApp</button>
+          <button onclick="window.copyShareText()" class="btn btn-ghost btn-sm col-span-2">Copia testo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION MODAL -->
+  <div id="action-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) window.closeActionModal()">
+    <div class="card stitch max-w-md w-full overflow-hidden">
+      <div class="p-6 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-5"><h2 class="font-display text-xl t-blood">Nuova azione</h2><button onclick="window.closeActionModal()" class="link-btn text-xl leading-none px-1" aria-label="Chiudi">×</button></div>
+        <div class="flex gap-2 mb-5">
+          <button id="tab-draw" onclick="window.showActionTab('draw')" class="btn btn-sm flex-1 btn-brass">Sorteggia</button>
+          <button id="tab-manual" onclick="window.showActionTab('manual')" class="btn btn-sm flex-1 btn-ghost">Manuale</button>
+        </div>
+        <div id="m-tab-draw" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3"><div><label class="label block mb-2">Categoria</label><select id="m-draw-category" class="input"></select></div><div><label class="label block mb-2">Scadenza</label><select id="m-draw-expiry" class="input"><option value="0">Nessuna scadenza</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div></div>
+          <div><label class="label block mb-2">Toy</label><select id="m-draw-toy" class="input"></select></div>
+          <div class="rounded-xl px-4 py-5 text-center" style="background:var(--input-bg); border:1px dashed var(--brass-soft)"><p class="label mb-2">Categoria sorteggiata</p><p id="m-draw-reel" class="font-display text-lg t-brass min-h-[1.5rem]">—</p></div>
+          <button id="m-draw-btn" onclick="window.startDraw('m-')" class="btn btn-brass w-full">Sorteggia</button>
+          <div id="m-draw-result" class="hidden surface rounded-xl p-4"><div class="flex justify-between items-start gap-3 mb-2"><span class="chip" id="m-draw-cat"></span><span class="t-brass font-semibold num text-sm whitespace-nowrap"><span id="m-draw-points"></span> pt</span></div><p id="m-draw-desc" class="text-[15px] mb-3"></p><div id="m-draw-toys" class="hidden flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3"><button onclick="window.confirmDrawFromModal()" class="btn btn-primary btn-sm flex-1">Assegna</button><button onclick="window.startDraw('m-')" class="btn btn-ghost btn-sm flex-1">Rilancia</button></div></div>
+        </div>
+        <div id="m-tab-manual" class="hidden space-y-4">
+          <div><div class="flex items-center justify-between mb-2"><label class="label">Descrizione</label><div class="flex gap-2"><button type="button" onclick="window.insertTag('m-','{amica}')" class="chip chip-brass">{amica}</button><button type="button" onclick="window.insertTag('m-','{toy}')" class="chip chip-toy">{toy}</button></div></div><textarea id="m-action-desc" rows="3" class="input"></textarea></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="label block mb-2">Categoria</label><select id="m-action-category" class="input"></select></div><div><label class="label block mb-2">Punti</label><input type="number" id="m-action-points" inputmode="numeric" class="input num" /></div></div>
+          <div><label class="label block mb-2">Toys collegati (opzionale)</label><div id="m-action-toys" class="flex flex-wrap gap-2"></div></div>
+          <div><label class="label block mb-2">Scadenza</label><select id="m-action-expiry" class="input"><option value="0">Nessuna scadenza</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div>
+          <button onclick="window.submitManualAction()" class="btn btn-primary w-full">Assegna Azione</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFEWORD -->
+  <div id="pause-overlay" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4" style="background:rgba(7,12,10,.96)">
+    <div class="text-center max-w-sm w-full">
+      <div class="breath mx-auto mb-8 w-24 h-24 rounded-full flex items-center justify-center" style="border:2px solid rgba(158,201,184,.5)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ec9b8" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></div>
+      <p class="label mb-2" style="color:#7fa89a">Safeword</p><h2 class="font-display text-3xl mb-3" style="color:#cfe6dc">Gioco in pausa</h2>
+      <p class="text-sm mb-1" style="color:#9db8ad">Tutto è sospeso: azioni, punti e scadenze sono congelati.</p><p class="text-sm mb-6" style="color:#9db8ad">Prendetevi il tempo che serve.</p>
+      <p id="pause-since" class="text-xs mb-8 num" style="color:#7fa89a"></p>
+      <button onclick="window.resumeGame()" class="btn w-full" style="border:1px solid rgba(158,201,184,.5); color:#cfe6dc; background:rgba(158,201,184,.08)">Riprendi il gioco</button>
+    </div>
+  </div>
+
+  <div id="toasts" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] space-y-2 w-[calc(100%-2rem)] max-w-sm"></div>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getDatabase, ref, set, update, onValue, push, remove, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBudoKHGcu91unZX6x_17JuU2gjG3YsB2U",
+      databaseURL: "https://mands-game-default-rtdb.europe-west1.firebasedatabase.app/",
+      projectId: "mands-game"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // --- STATE ---
+    let currentGameId = null;
+    let currentUserRole = null; // 'master' or 'slave'
+    let data = null;
+    let dbUnsubscribe = null;
+    let chatQuery="", chatFilter="all", chatSort="asc", replyTarget=null;
+    let historyQuery="", historyFilter="all", historySort="recent";
+    let selectedToys = {"": new Set(), "m-": new Set()};
+    let slaveColorDraft = "#c9a962";
+    let drawTimers={}, drawnActions={};
+
+    const DEFAULT_COLORS = { master:"#c1121f", slave:"#c9a962" };
+    const COLOR_PRESETS = ["#c1121f","#e5383b","#7f0d16","#ff3d81","#c9a962","#e6cf9a","#ff9f1c","#8a6d3b","#4ade80","#2f6f5e","#9ec9b8","#2aabee","#7c5cff","#a1a1aa"];
+    const SHARE_TEMPLATE = `⛓ {gioco} · {stato}\n{schiava} — schiava di {master}\n\n{azione}\nCategoria: {categoria} · {punti} pt{toy}{nota}\n{scadenza}\n{data}`;
+    const SHARE_TOKENS = ["gioco","schiava","master","stato","azione","categoria","punti","bonus","toy","scadenza","nota","data"];
+
+    const defaultData = {
+      config: {
+        masterName:"Master", slaveName:"Schiava", theme:"dark", shareTelegram:"", shareTemplate:SHARE_TEMPLATE, chatSystem:true,
+        ranks:{ "1":{level:1,name:"Novizia",points:0}, "2":{level:2,name:"Schiava principiante",points:500}, "3":{level:3,name:"Schiava in addestramento",points:1300}, "4":{level:4,name:"Schiava ubbidiente",points:2500}, "5":{level:5,name:"Schiava dedicata",points:4200}, "6":{level:6,name:"Schiava esperta",points:6200}, "7":{level:7,name:"Schiava personale",points:8200}, "8":{level:8,name:"Schiava totale",points:10000} },
+        categories:{"1":{id:1,name:"Messaggio / Testo soft",basePoints:15,template:"Invia un messaggio soft"}, "2":{id:2,name:"Messaggio / Testo esplicito",basePoints:35,template:"Invia un messaggio esplicito"}, "3":{id:3,name:"Fantasia con amica",basePoints:50,template:"Scrivi una fantasia con {amica}"}, "4":{id:4,name:"Azione in casa (soft)",basePoints:30,template:"Esegui un'azione soft"}, "5":{id:5,name:"Azione in casa (media)",basePoints:50,template:"Esegui un'azione media"}, "6":{id:6,name:"Azione in casa (intensa)",basePoints:85,template:"Esegui un'azione intensa con {toy}"}, "7":{id:7,name:"Esibizionismo leggero",basePoints:65,template:"Prova di esibizionismo leggero"}, "8":{id:8,name:"Esibizionismo medio",basePoints:110,template:"Prova di esibizionismo medio"}, "9":{id:9,name:"Esibizionismo spinto",basePoints:170,template:"Prova di esibizionismo spinto"}, "10":{id:10,name:"Iniziativa spontanea",basePoints:60,template:"Prendi un'iniziativa a sorpresa"}, "11":{id:11,name:"Obbedienza verbale",basePoints:45,template:"Prova di obbedienza verbale"}, "12":{id:12,name:"Compito speciale",basePoints:100,template:"Compito speciale con {toy}"}},
+        toys:{"1":{id:1,name:"Collare",points:20}, "2":{id:2,name:"Mascherina",points:25}, "3":{id:3,name:"Manette",points:30}, "4":{id:4,name:"Corda",points:45}, "5":{id:5,name:"Paddle",points:40}, "6":{id:6,name:"Frustino",points:50}, "7":{id:7,name:"Mollette",points:55}, "8":{id:8,name:"Plug piccolo",points:45}, "9":{id:9,name:"Vibratore",points:60}, "10":{id:10,name:"Bacchetta",points:75}},
+        friends:{},
+        onboarding:{"name":{id:"name",kind:"name",description:"Imposta il tuo nome da schiava e il colore del profilo",points:10,status:"pending",required:true}}
+      },
+      state: { points:0, unlocked:false, nameSet:false, paused:false, pausedAt:null },
+      accounts: { master: { pass:"", set:false, color:DEFAULT_COLORS.master }, slave: { pass:"", set:false, color:DEFAULT_COLORS.slave } },
+      pending: {},
+      history: {},
+      chat: {}
+    };
+
+    // --- HELPERS ---
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const pick = a => { const keys=Object.keys(a); return keys.length ? a[keys[Math.floor(Math.random()*keys.length)]] : null; };
+    const validHex = h => /^#[0-9a-f]{6}$/i.test(String(h||""));
+    const accountColor = role => { const a=data?.accounts?.[role]; return (a&&validHex(a.color))?a.color:(DEFAULT_COLORS[role]||"#c9a962"); };
+    const onColor = h => { const m=/^#([0-9a-f]{6})$/i.exec(String(h||"")); if(!m)return"#fff"; const n=parseInt(m[1],16); const L=(0.2126*((n>>16)&255)+0.7152*((n>>8)&255)+0.0722*(n&255))/255; return L>0.62?"#12100f":"#ffffff"; };
+    const tint = (c,pct,base) => `color-mix(in srgb, ${c} ${pct}%, ${base})`;
+    const nameOf = r => r === "master" ? data.config.masterName : r === "slave" ? data.config.slaveName : "Sistema";
+    const initialOf = r => (nameOf(r) || "?").trim().charAt(0).toUpperCase();
+    const senderColor = s => (s === "master" || s === "slave") ? accountColor(s) : "var(--faint)";
+    const fmtDate = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+    const fmtDateTime = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    const fmtTime = ts => new Date(ts).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+    
+    function generateRoomCode() { return Math.random().toString(36).substring(2, 8).toUpperCase(); }
+    function swatchHtml(handler, current){ return COLOR_PRESETS.map(c=>`<button type="button" data-color="${c}" onclick="${handler}('${c}')" class="swatch ${c.toLowerCase()===String(current).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join(""); }
+    function markSwatches(id,color){ const box=$(id); if(!box)return; [...box.children].forEach(b=>b.classList.toggle("swatch-on", b.dataset.color===String(color).toLowerCase())); }
+    
+    function showToast(msg, type="info", actionLabel=null, actionFn=null){
+      const icons={ ok:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>', err:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blood-bright)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>', info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>' };
+      const div=document.createElement("div"); div.className="toast toast-"+type; div.innerHTML=icons[type]+'<span class="flex-1"></span>'; div.querySelector("span").textContent=msg;
+      if(actionLabel&&actionFn){ const b=document.createElement("button"); b.className="toast-action"; b.textContent=actionLabel; b.onclick=()=>{actionFn();div.classList.add("hide");setTimeout(()=>div.remove(),300);}; div.appendChild(b); }
+      $("toasts").appendChild(div); setTimeout(()=>div.classList.add("hide"),actionLabel?5200:2600); setTimeout(()=>div.remove(),actionLabel?5600:3000);
+    }
+    function shake(id){ const el=$(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    function autoGrow(el){ el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,120)+"px"; }
+    async function copyText(t){ try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;} }catch(e){} try{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e){return false;} }
+    function download(name,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
+
+    // --- DB SYNC ---
+    function connectToGame(gameId, role) {
+      currentGameId = gameId;
+      currentUserRole = role;
+      if (role === 'slave') localStorage.setItem('ms_slave_gameId', gameId);
+      
+      $("loading-screen").classList.remove("hidden");
+      $("master-auth-screen").classList.add("hidden");
+      $("slave-join-screen").classList.add("hidden");
+      
+      if (dbUnsubscribe) dbUnsubscribe();
+      
+      const gameRef = ref(db, 'games/' + gameId);
+      dbUnsubscribe = onValue(gameRef, (snapshot) => {
+        $("loading-screen").classList.add("hidden");
+        if (!snapshot.exists()) {
+          if (role === 'slave') {
+            localStorage.removeItem('ms_slave_gameId');
+            showToast("La stanza non esiste o è stata eliminata", "err");
+            window.showSlaveJoin();
+          }
+          return;
+        }
+        data = snapshot.val();
+        // Ensure structure integrity
+        if (!data.config) data.config = defaultData.config;
+        if (!data.state) data.state = defaultData.state;
+        if (!data.accounts) data.accounts = defaultData.accounts;
+        if (!data.pending) data.pending = {};
+        if (!data.history) data.history = {};
+        if (!data.chat) data.chat = {};
+        
+        applyTheme();
+        renderAll();
+      }, (error) => {
+        $("loading-screen").classList.add("hidden");
+        showToast("Errore di connessione: " + error.message, "err");
+      });
+    }
+
+    async function saveData(partialUpdate) {
+      if (!currentGameId) return;
+      try {
+        await update(ref(db, 'games/' + currentGameId), partialUpdate);
+      } catch (e) {
+        showToast("Errore di salvataggio: " + e.message, "err");
+      }
+    }
+
+    // --- AUTH & ROUTING ---
+    let isRegistering = false;
+    window.toggleAuthMode = () => {
+      isRegistering = !isRegistering;
+      $("auth-title").textContent = isRegistering ? "Registrazione Master" : "Accesso Master";
+      $("auth-subtitle").textContent = isRegistering ? "Crea il tuo account per gestire le stanze." : "Accedi per gestire le stanze e il gioco.";
+      $("auth-submit-btn").textContent = isRegistering ? "Registrati" : "Accedi";
+      $("auth-toggle-btn").textContent = isRegistering ? "Hai già un account? Accedi" : "Non hai un account? Registrati";
+      $("auth-error").classList.add("hidden");
+    };
+
+    window.handleAuth = async () => {
+      const email = $("auth-email").value.trim();
+      const pass = $("auth-pass").value;
+      if (!email || !pass) { $("auth-error-text").textContent="Compila tutti i campi"; $("auth-error").classList.remove("hidden"); return; }
+      $("auth-submit-btn").disabled = true;
+      try {
+        let userCredential;
+        if (isRegistering) {
+          userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          userCredential = await signInWithEmailAndPassword(auth, email, pass);
+        }
+        // Auth state listener will handle the rest
+      } catch (error) {
+        $("auth-error-text").textContent = error.message.replace("Firebase:", "").trim();
+        $("auth-error").classList.remove("hidden");
+      } finally {
+        $("auth-submit-btn").disabled = false;
+      }
+    };
+
+    window.doLogout = async () => {
+      if (currentUserRole === 'slave') {
+        localStorage.removeItem('ms_slave_gameId');
+      }
+      await signOut(auth);
+      currentGameId = null;
+      currentUserRole = null;
+      if (dbUnsubscribe) dbUnsubscribe();
+      window.showMasterAuth();
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Master logged in
+        connectToMasterDashboard(user.uid);
+      } else {
+        // Check for slave auto-join
+        const savedGameId = localStorage.getItem('ms_slave_gameId');
+        if (savedGameId) {
+          connectToGame(savedGameId, 'slave');
+        } else {
+          window.showMasterAuth();
+        }
+      }
+    });
+
+    async function connectToMasterDashboard(uid) {
+      $("loading-screen").classList.remove("hidden");
+      $("master-auth-screen").classList.add("hidden");
+      $("slave-join-screen").classList.add("hidden");
+      
+      // We don't connect to a specific game yet, we show the rooms dashboard
+      // But we need a "current game" to render the UI if they select one.
+      // For now, we show the rooms list.
+      currentUserRole = 'master';
+      $("loading-screen").classList.add("hidden");
+      window.showAdminSection('rooms');
+      renderRoomsList(uid);
+    }
+
+    window.showMasterAuth = () => {
+      $("master-auth-screen").classList.remove("hidden");
+      $("slave-join-screen").classList.add("hidden");
+      $("main-view").classList.add("hidden");
+      $("admin-view").classList.add("hidden");
+      $("chat-view").classList.add("hidden");
+      $("history-view").classList.add("hidden");
+    };
+
+    window.showSlaveJoin = () => {
+      $("master-auth-screen").classList.add("hidden");
+      $("slave-join-screen").classList.remove("hidden");
+      $("main-view").classList.add("hidden");
+      $("admin-view").classList.add("hidden");
+      $("chat-view").classList.add("hidden");
+      $("history-view").classList.add("hidden");
+    };
+
+    window.joinRoom = async () => {
+      const code = $("join-code").value.trim().toUpperCase();
+      if (code.length !== 6) { $("join-error-text").textContent="Il codice deve essere di 6 caratteri"; $("join-error").classList.remove("hidden"); return; }
+      
+      $("join-error").classList.add("hidden");
+      $("join-code").disabled = true;
+      
+      // Verify room exists
+      const snap = await get(ref(db, 'games/' + code));
+      if (snap.exists()) {
+        connectToGame(code, 'slave');
+      } else {
+        $("join-error-text").textContent="Codice stanza non trovato";
+        $("join-error").classList.remove("hidden");
+        $("join-code").disabled = false;
+      }
+    };
+
+    window.createRoom = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+      const code = generateRoomCode();
+      const newRoomData = {
+        ...defaultData,
+        config: { ...defaultData.config, masterUid: user.uid, createdAt: Date.now() }
+      };
+      try {
+        await set(ref(db, 'games/' + code), newRoomData);
+        await update(ref(db, 'users/' + user.uid + '/rooms/' + code), { createdAt: Date.now() });
+        connectToGame(code, 'master');
+        showToast("Stanza creata con successo!", "ok");
+      } catch (e) {
+        showToast("Errore nella creazione: " + e.message, "err");
+      }
+    };
+
+    window.deleteCurrentRoom = async () => {
+      if (!confirm("Sei sicuro? Tutti i dati di questa stanza verranno cancellati per sempre.")) return;
+      const user = auth.currentUser;
+      try {
+        await remove(ref(db, 'games/' + currentGameId));
+        if (user) await remove(ref(db, 'users/' + user.uid + '/rooms/' + currentGameId));
+        localStorage.removeItem('ms_slave_gameId');
+        currentGameId = null;
+        if (dbUnsubscribe) dbUnsubscribe();
+        showToast("Stanza eliminata", "info");
+        connectToMasterDashboard(user.uid);
+      } catch (e) {
+        showToast("Errore: " + e.message, "err");
+      }
+    };
+
+    function renderRoomsList(uid) {
+      $("main-view").classList.add("hidden");
+      $("admin-view").classList.remove("hidden");
+      window.showAdminSection('rooms');
+      
+      const roomsRef = ref(db, 'users/' + uid + '/rooms');
+      onValue(roomsRef, (snapshot) => {
+        const rooms = snapshot.val() || {};
+        const list = $("rooms-list");
+        list.innerHTML = "";
+        if (Object.keys(rooms).length === 0) {
+          list.innerHTML = "<p class='t-faint text-sm italic'>Nessuna stanza creata. Clicca su 'Crea nuova stanza' per iniziare.</p>";
+          return;
+        }
+        Object.keys(rooms).forEach(code => {
+          const div = document.createElement("div");
+          div.className = "card p-4 flex justify-between items-center gap-3";
+          div.innerHTML = `
+            <div>
+              <p class="font-display text-lg t-brass tracking-widest">${code}</p>
+              <p class="text-xs t-faint">Creata il ${fmtDate(rooms[code].createdAt)}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="window.connectToGame('${code}', 'master')" class="btn btn-brass btn-sm">Entra</button>
+              <button onclick="window.deleteRoom('${code}', '${uid}')" class="btn btn-refuse btn-sm">Elimina</button>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+      });
+    }
+
+    window.deleteRoom = async (code, uid) => {
+      if (!confirm("Eliminare questa stanza?")) return;
+      try {
+        await remove(ref(db, 'games/' + code));
+        await remove(ref(db, 'users/' + uid + '/rooms/' + code));
+        showToast("Stanza eliminata", "info");
+      } catch (e) {
+        showToast("Errore: " + e.message, "err");
+      }
+    };
+
+    // Expose connectToGame to window for the room list button
+    window.connectToGame = connectToGame;
+
+    // --- RENDER UI ---
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", data.config.theme !== "light");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", data.config.theme === "light" ? "#f4f1ec" : "#0a0a0b");
+      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("theme-active", b.dataset.themeBtn === data.config.theme));
+    }
+
+    function renderAll() {
+      if (!data) return;
+      updateRoleUI();
+      renderMain();
+      if ($("admin-view") && !$("admin-view").classList.contains("hidden")) renderAdmin();
+      if ($("chat-view") && !$("chat-view").classList.contains("hidden")) renderChat();
+      if ($("history-view") && !$("history-view").classList.contains("hidden")) renderHistory();
+      updateChatBadges();
+      updatePauseUI();
+    }
+
+    function updateRoleUI() {
+      const isMaster = currentUserRole === "master";
+      document.querySelectorAll("[data-master-only]").forEach(el => el.classList.toggle("hidden", !isMaster));
+      document.querySelectorAll("[data-slave-only]").forEach(el => el.classList.toggle("hidden", isMaster));
+      document.querySelectorAll("[data-account-initial]").forEach(el => { 
+        el.textContent = currentUserRole ? initialOf(currentUserRole) : "?"; 
+        el.style.color = currentUserRole ? accountColor(currentUserRole) : "var(--faint)"; 
+      });
+      
+      if (currentGameId) {
+        $("room-code-badge").classList.remove("hidden");
+        $("room-code-display").textContent = currentGameId;
+      }
+    }
+
+    function getCurrentRank() {
+      let c = {level:1, name:"Novizia", points:0};
+      const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
+      for (let r of ranks) { if (data.state.points >= r.points) c = r; }
+      return c;
+    }
+    function getNextRank() {
+      const c = getCurrentRank();
+      const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
+      return ranks.find(r => r.points > c.points) || null;
+    }
+
+    function renderMain() {
+      const sn = $("slave-name-display"); sn.textContent = data.config.slaveName; sn.title = data.config.slaveName; sn.style.color = accountColor("slave");
+      const mn = $("master-name-display"); mn.textContent = data.config.masterName; mn.title = data.config.masterName; mn.style.color = accountColor("master");
+      $("current-points").textContent = data.state.points.toLocaleString("it-IT");
+      
+      const rank = getCurrentRank(), next = getNextRank();
+      const ranks = Object.values(data.config.ranks).sort((a,b) => a.points - b.points);
+      const rn = $("rank-name"); rn.textContent = rank.name; rn.title = rank.name; 
+      $("rank-level").textContent = "Liv. " + romanize(ranks.findIndex(r => r.level === rank.level) + 1);
+      
+      if (next) {
+        $("next-rank-points").textContent = next.points.toLocaleString("it-IT");
+        const p = ((data.state.points - rank.points) / (next.points - rank.points)) * 100;
+        $("progress-bar").style.width = Math.min(100, Math.max(0, p)) + "%";
+        $("points-to-next").textContent = (next.points - data.state.points).toLocaleString("it-IT") + " punti mancanti";
+      } else {
+        $("next-rank-points").textContent = "MAX";
+        $("progress-bar").style.width = "100%";
+        $("points-to-next").textContent = "Grado massimo raggiunto";
+      }
+
+      renderOnboardingCard();
+      $("pending-count-chip").textContent = Object.keys(data.pending).length;
+      
+      const container = $("pending-actions");
+      container.innerHTML = "";
+      const now = data.state.paused && data.state.pausedAt ? data.state.pausedAt : Date.now();
+      const pendingList = Object.values(data.pending);
+      
+      if (pendingList.length === 0) {
+        $("no-pending").classList.remove("hidden");
+      } else {
+        $("no-pending").classList.add("hidden");
+        pendingList.forEach(action => {
+          const expired = action.expiresAt && now > action.expiresAt;
+          const toys = action.toys || [], used = action.usedToys || [];
+          const bonus = toyBonus(action), total = action.points + bonus;
+          const div = document.createElement("div");
+          div.className = `card action-card p-5 ${expired ? "expired-card" : ""}`;
+          const clock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+          const meta = expired ? `<span class="chip chip-blood pulse">Scaduta</span>` : action.expiresAt ? `<span class="inline-flex items-center gap-1.5 text-xs t-faint num">${clock} scade tra ${timeLeft(action.expiresAt - now)}</span>` : `<span class="text-xs t-faint">nessuna scadenza</span>`;
+          const toysHtml = toys.length ? `<div class="mb-4"><p class="label mb-2">Toys usati — tocca per flaggare</p><div class="flex flex-wrap gap-2">${toys.map(t => { const on = used.includes(t.id); return `<button type="button" onclick="window.toggleToyUsed('${action.id}',${t.id})" class="chip chip-toy ${on ? "chip-on" : ""}">${on ? CHECK : ""}${esc(t.name)} <span class="num">+${t.points}</span></button>`; }).join("")}</div></div>` : "";
+          div.innerHTML = `<div class="flex justify-between items-start gap-3 mb-3"><span class="chip">${esc(action.category)}</span><div class="text-right shrink-0"><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${total} pt</span>${bonus ? `<p class="text-[10px] t-faint num">base ${action.points} · toy +${bonus}</p>` : ""}</div></div><p class="mb-3 text-[15px] leading-relaxed">${esc(action.description)}</p><div class="mb-4 flex items-center gap-2 flex-wrap">${meta}${action.documented ? `<span class="chip chip-ok" title="${esc(action.proofNote)}">✓ Documentata</span>` : ""}</div>${toysHtml}<div class="flex gap-3">${!expired ? `<button onclick="window.completeAction('${action.id}')" class="btn btn-ok btn-sm flex-1">Completata</button>` : ""}<button onclick="window.refuseAction('${action.id}')" class="btn btn-refuse btn-sm flex-1">Rifiutata</button></div><div class="flex gap-2 mt-3 pt-3" style="border-top:1px solid var(--line)"><button onclick="window.openProofModal('${action.id}')" class="btn btn-ghost btn-sm flex-1">${action.documented ? "Aggiungi prova" : "Documenta"}</button><button onclick="window.shareActionById('${action.id}')" class="btn btn-brass btn-sm flex-1">Condividi</button></div>`;
+          container.appendChild(div);
+        });
+      }
+    }
+
+    function renderOnboardingCard() {
+      const pending = Object.values(data.config.onboarding).filter(a => a.status === "pending");
+      $("lock-gate").classList.toggle("hidden", data.state.unlocked);
+      $("action-bar").classList.toggle("hidden", data.state.unlocked);
+      $("pending-section").classList.toggle("hidden", data.state.unlocked);
+      $("onboarding-section").classList.toggle("hidden", pending.length === 0 || data.state.unlocked);
+      
+      if (!data.state.unlocked && pending.length > 0) {
+        $("ob-title").textContent = "Iniziazione";
+        $("ob-sub").textContent = "Completa l'azione per sbloccare tutto il gioco.";
+        $("gate-progress").textContent = "0 di 1 completate";
+        $("onboarding-list-card").innerHTML = pending.map(a => {
+          return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip chip-brass">Obbligatoria</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3"><button onclick="window.startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">Completa</button></div></div>`;
+        }).join("");
+      }
+    }
+
+    function romanize(n) {
+      const map = [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+      let s = ''; for (const [v,sym] of map) { while (n >= v) { s += sym; n -= v; } }
+      return s || 'I';
+    }
+    function timeLeft(ms) {
+      const m = Math.max(1, Math.ceil(ms / 60000));
+      if (m < 60) return m + " min";
+      return Math.floor(m / 60) + " h " + (m % 60) + " min";
+    }
+    function toyBonus(a) { return (a.toys || []).filter(t => (a.usedToys || []).includes(t.id)).reduce((s, t) => s + t.points, 0); }
+
+    // --- ACTIONS ---
+    window.startSystemAction = (kind) => {
+      if (currentUserRole !== "slave") { showToast("Questa azione la completa la Schiava dal suo dispositivo", "info"); return; }
+      if (kind === "name") window.openNameModal();
+    };
+
+    window.updateSlavePreview = () => {
+      const name = ($("name-input").value.trim() || "Schiava");
+      const col = validHex(slaveColorDraft) ? slaveColorDraft : accountColor("slave");
+      $("slave-name-preview").textContent = name; $("slave-name-preview").style.color = col;
+      $("slave-initial").textContent = name.charAt(0).toUpperCase(); $("slave-initial").style.color = col;
+      $("slave-ring").style.borderColor = tint(col, 55, "transparent");
+      $("slave-hex").textContent = col.toUpperCase();
+      markSwatches("slave-swatches", col);
+    };
+    window.pickSlaveColor = (c) => { slaveColorDraft = c; $("slave-color").value = c; window.updateSlavePreview(); };
+
+    window.openNameModal = () => {
+      if (currentUserRole !== "slave") return;
+      slaveColorDraft = accountColor("slave");
+      $("name-input").value = data.config.slaveName;
+      $("slave-color").value = slaveColorDraft;
+      $("slave-swatches").innerHTML = swatchHtml("window.pickSlaveColor", slaveColorDraft);
+      $("name-hint").textContent = !data.state.nameSet ? "Prima impostazione: scegli nome e colore." : "Puoi cambiare nome, colore o entrambi. Lascia tutto invariato per non perdere punti.";
+      $("name-cost-warning").classList.toggle("hidden", data.state.nameSet);
+      window.updateSlavePreview();
+      $("name-modal").classList.remove("hidden");
+      setTimeout(() => { $("name-input").focus(); $("name-input").select(); }, 30);
+    };
+    window.closeNameModal = () => { $("name-modal").classList.add("hidden"); };
+
+    window.confirmSlaveName = async () => {
+      if (currentUserRole !== "slave") return;
+      const val = $("name-input").value.trim();
+      const col = validHex(slaveColorDraft) ? slaveColorDraft : accountColor("slave");
+      if (!val) { showToast("Inserisci un nome", "err"); shake("name-card"); return; }
+      
+      const first = !data.state.nameSet;
+      const nameChanged = val !== data.config.slaveName;
+      const colorChanged = col.toLowerCase() !== accountColor("slave").toLowerCase();
+      
+      if (!first && !nameChanged && !colorChanged) { window.closeNameModal(); showToast("Nessuna modifica · nessun punto perso", "info"); return; }
+      
+      const prev = data.config.slaveName, prevCol = accountColor("slave");
+      
+      // Update local data optimistically
+      data.config.slaveName = val;
+      data.accounts.slave.color = col;
+      
+      const updates = {
+        'config/slaveName': val,
+        'accounts/slave/color': col
+      };
+      
+      if (first) {
+        updates['config/onboarding/name/status'] = "completed";
+        updates['state/nameSet'] = true;
+        updates['state/points'] = (data.state.points || 0) + 10;
+        updates[`history/${crypto.randomUUID()}`] = { id:crypto.randomUUID(), description:"Impostazione nome e colore", category:"Azione iniziale", pointsChange:10, status:"Completata", date:Date.now(), originalPoints:10, basePoints:10, toyBonus:0, toyNames:[], toyIds:[] };
+      } else {
+        updates['state/points'] = (data.state.points || 0) - 3;
+        updates[`history/${crypto.randomUUID()}`] = { id:crypto.randomUUID(), description:`Cambio profilo: ${prev} → ${val} · ${prevCol.toUpperCase()} → ${col.toUpperCase()}`, pointsChange:-3, status:"Modifica", category:"Profilo", date:Date.now(), originalPoints:3, basePoints:0, toyBonus:0, toyNames:[], toyIds:[] };
+      }
+      
+      window.closeNameModal();
+      await saveData(updates);
+      showToast(first ? "Profilo impostato!" : "Profilo aggiornato", first ? "ok" : "err");
+    };
+
+    window.completeAction = async (id) => {
+      const action = data.pending[id];
+      if (!action) return;
+      const bonus = toyBonus(action), total = action.points + bonus;
+      const usedToys = (action.toys || []).filter(t => (action.usedToys || []).includes(t.id));
+      
+      const updates = {
+        [`pending/${id}`]: null,
+        'state/points': (data.state.points || 0) + total,
+        [`history/${crypto.randomUUID()}`]: { id:crypto.randomUUID(), description:action.description, category:action.category, pointsChange:total, status:"Completata", date:Date.now(), originalPoints:total, basePoints:action.points, toyBonus:bonus, toyNames:usedToys.map(t=>t.name), toyIds:usedToys.map(t=>t.id) }
+      };
+      
+      await saveData(updates);
+      showToast("+" + total + " punti", "ok");
+    };
+
+    window.refuseAction = async (id) => {
+      const action = data.pending[id];
+      if (!action) return;
+      const updates = {
+        [`pending/${id}`]: null,
+        'state/points': (data.state.points || 0) - action.points,
+        [`history/${crypto.randomUUID()}`]: { id:crypto.randomUUID(), description:action.description, category:action.category, pointsChange:-action.points, status:"Rifiutata", date:Date.now(), originalPoints:action.points, basePoints:action.points, toyBonus:0, toyNames:[], toyIds:[] }
+      };
+      await saveData(updates);
+      showToast("−" + action.points + " punti", "err");
+    };
+
+    window.toggleToyUsed = async (actionId, toyId) => {
+      const action = data.pending[actionId];
+      if (!action) return;
+      action.usedToys = action.usedToys || [];
+      const i = action.usedToys.indexOf(toyId);
+      if (i >= 0) action.usedToys.splice(i, 1); else action.usedToys.push(toyId);
+      await saveData({ [`pending/${actionId}/usedToys`]: action.usedToys });
+    };
+
+    // --- CHAT ---
+    window.sendChatMessage = async () => {
+      const ta = $("chat-input"), text = ta.value.trim();
+      if (!text) { showToast("Scrivi un messaggio", "err"); return; }
+      const extra = replyTarget ? { replyToId:replyTarget.id, replyTo:{sender:replyTarget.sender, text:replyTarget.text} } : {};
+      const msgId = push(ref(db, 'games/' + currentGameId + '/chat')).key;
+      
+      await saveData({
+        [`chat/${msgId}`]: { id:msgId, sender:currentUserRole, text:text, date:Date.now(), kind:"text", ...extra }
+      });
+      
+      const wasReply = !!replyTarget;
+      replyTarget = null;
+      renderReplyBar();
+      ta.value = ""; autoGrow(ta);
+      data.chatSeen[currentUserRole] = Date.now();
+      await saveData({ [`chatSeen/${currentUserRole}`]: Date.now() }); // Simplified, ideally update state
+      
+      if (wasReply) showToast("Risposta inviata", "ok");
+    };
+
+    function renderChat() {
+      $("chat-title-names").textContent = data.config.masterName + " · " + data.config.slaveName;
+      $("filter-master-label").textContent = data.config.masterName;
+      $("filter-slave-label").textContent = data.config.slaveName;
+      $("filter-master-dot").style.background = accountColor("master");
+      $("filter-slave-dot").style.background = accountColor("slave");
+      $("chat-author-name").textContent = nameOf(currentUserRole);
+      const ac = accountColor(currentUserRole);
+      $("chat-author-chip").style.cssText = `background:${ac};color:${onColor(ac)};border-color:${ac}`;
+      
+      document.querySelectorAll("[data-chat-filter]").forEach(b => b.classList.toggle("chip-on", b.dataset.chatFilter === chatFilter));
+      if (document.activeElement !== $("chat-search")) $("chat-search").value = chatQuery;
+      $("chat-sort").value = chatSort;
+
+      const counts = {}, firstReply = {};
+      Object.values(data.chat).forEach(m => {
+        if (m.replyToId) {
+          counts[m.replyToId] = (counts[m.replyToId] || 0) + 1;
+          if (!firstReply[m.replyToId]) firstReply[m.replyToId] = m.id;
+        }
+      });
+
+      const q = chatQuery.trim().toLowerCase();
+      let list = Object.values(data.chat).filter(m => {
+        if (chatFilter !== "all" && m.sender !== chatFilter) return false;
+        if (q && !(m.text || "").toLowerCase().includes(q) && !(m.replyTo && m.replyTo.text.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (chatSort === "desc") list = list.slice().reverse();
+      $("chat-count").textContent = list.length + (list.length === 1 ? " messaggio" : " messaggi");
+      
+      const box = $("chat-messages");
+      if (!list.length) {
+        box.innerHTML = `<div class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center text-center py-16"><p class="font-display text-lg t-brass mb-1">Nessun messaggio</p></div>`;
+        renderReplyBar(); return;
+      }
+
+      let html = '<div class="max-w-3xl mx-auto">', lastDay = "";
+      list.forEach(m => {
+        const key = new Date(m.date).toDateString();
+        if (key !== lastDay) { lastDay = key; html += `<div class="day-sep"><span>${esc(new Date(m.date).toLocaleDateString("it-IT", {day:"2-digit",month:"long",year:"numeric"}))}</span></div>`; }
+        
+        const rc = counts[m.id] || 0;
+        const repliesChip = rc ? `<button onclick="window.jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs">↩ ${rc}</button>` : "";
+        
+        if (m.sender === "system") {
+          html += `<div class="flex justify-center my-1 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble-system">${esc(m.text)}<div class="flex items-center justify-center gap-2 mt-1"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}</div></div></div>`;
+        } else {
+          const mine = m.sender === currentUserRole, col = senderColor(m.sender);
+          const style = `background:${tint(col, 12, "var(--card)")};border-color:${tint(col, 38, "transparent")}`;
+          const quote = m.replyTo ? `<button type="button" class="quote-block" style="border-left-color:${col};background:${tint(col,9,"transparent")}" onclick="window.jumpToMessage('${m.replyToId}')"><span class="quote-name" style="color:${col}">${esc(nameOf(m.replyTo.sender))}</span><span class="quote-text">${esc(m.replyTo.text)}</span></button>` : "";
+          html += `<div class="flex ${mine ? "justify-end" : "justify-start"} mb-2 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble ${mine ? "bubble-mine" : "bubble-other"}" style="${style}"><p class="bubble-name" style="color:${col}">${esc(nameOf(m.sender))}${mine ? " · tu" : ""}</p>${quote}<p class="bubble-text">${esc(m.text)}</p><div class="flex items-center gap-2 mt-1.5 ${mine ? "justify-end" : ""}"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}<span class="msg-actions"><button onclick="window.replyToMessage('${m.id}')" class="icon-btn icon-btn-xs">↩</button><button onclick="window.copyChatMessage('${m.id}')" class="icon-btn icon-btn-xs">📋</button><button onclick="window.deleteChatMessage('${m.id}')" class="icon-btn icon-btn-xs">🗑</button></span></div></div></div>`;
+        }
+      });
+      box.innerHTML = html + "</div>";
+      box.scrollTop = chatSort === "desc" ? 0 : box.scrollHeight;
+      renderReplyBar();
+    }
+
+    window.replyToMessage = (id) => {
+      const m = Object.values(data.chat).find(x => x.id === id);
+      if (!m) return;
+      replyTarget = { id: m.id, sender: m.sender, text: m.text };
+      renderReplyBar();
+      const ta = $("chat-input"); ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length;
+    };
+    window.cancelReply = () => { replyTarget = null; renderReplyBar(); };
+    function renderReplyBar() {
+      const bar = $("reply-preview"), ta = $("chat-input");
+      if (!replyTarget) { bar.classList.add("hidden"); bar.innerHTML = ""; ta.placeholder = "Scrivi un messaggio…"; return; }
+      const color = senderColor(replyTarget.sender);
+      bar.innerHTML = `<div class="reply-bar" style="border-left-color:${color}"><div class="min-w-0 flex-1"><span class="quote-name" style="color:${color}">Risposta a ${esc(nameOf(replyTarget.sender))}</span><span class="quote-text">${esc(replyTarget.text)}</span></div><button onclick="window.cancelReply()" class="icon-btn icon-btn-xs">✕</button></div>`;
+      bar.classList.remove("hidden"); ta.placeholder = "Rispondi a " + nameOf(replyTarget.sender) + "…";
+    }
+    window.jumpToMessage = (id) => {
+      const el = document.querySelector(`[data-msg-id="${id}"]`);
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        el.querySelector(".bubble, .bubble-system").classList.add("msg-flash");
+        setTimeout(() => el.querySelector(".bubble, .bubble-system").classList.remove("msg-flash"), 1600);
+      }
+    };
+    window.copyChatMessage = async (id) => {
+      const m = Object.values(data.chat).find(x => x.id === id);
+      if (m) { const ok = await copyText(m.text); showToast(ok ? "Copiato" : "Errore", ok ? "ok" : "err"); }
+    };
+    window.deleteChatMessage = async (id) => {
+      await saveData({ [`chat/${id}`]: null });
+      showToast("Messaggio eliminato", "info");
+    };
+    window.setChatFilter = (f) => { chatFilter = f; renderChat(); };
+    window.openChat = (from) => { chatReturnTo = from || "main"; $("main-view").classList.add("hidden"); $("admin-view").classList.add("hidden"); $("history-view").classList.add("hidden"); $("chat-view").classList.remove("hidden"); renderChat(); $("chat-input").focus(); };
+    window.closeChat = () => { $("chat-view").classList.add("hidden"); $("main-view").classList.remove("hidden"); renderMain(); };
+    function updateChatBadges() { /* Simplified for RTDB */ }
+
+    // --- ADMIN / SETTINGS ---
+    window.openSettings = () => {
+      if (currentUserRole !== "master") return;
+      $("main-view").classList.add("hidden");
+      $("admin-view").classList.remove("hidden");
+      window.showAdminSection('dashboard');
+      renderAdmin();
+    };
+    window.closeSettings = () => {
+      $("admin-view").classList.add("hidden");
+      $("main-view").classList.remove("hidden");
+      renderMain();
+    };
+    window.showAdminSection = (name) => {
+      document.querySelectorAll(".admin-section").forEach(el => el.classList.add("hidden"));
+      $("admin-" + name).classList.remove("hidden");
+      document.querySelectorAll(".admin-nav").forEach(b => b.classList.toggle("active", b.dataset.section === name));
+      if (name === 'rooms' && auth.currentUser) renderRoomsList(auth.currentUser.uid);
+    };
+
+    function renderAdmin() {
+      $("admin-points").textContent = (data.state.points || 0).toLocaleString("it-IT");
+      $("admin-rank").textContent = getCurrentRank().name;
+      $("admin-pending-count").textContent = Object.keys(data.pending).length;
+      $("admin-chat-count").textContent = Object.keys(data.chat).length;
+      
+      // Populate selects
+      const cats = Object.values(data.config.categories);
+      $("action-category").innerHTML = cats.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
+      $("action-category").onchange = () => { const o = $("action-category").selectedOptions[0]; if (o) $("action-points").value = o.dataset.points; };
+      if ($("action-category").options.length) $("action-category").onchange();
+
+      $("m-action-category").innerHTML = cats.map(c => `<option value="${c.id}" data-points="${c.basePoints}">${esc(c.name)}</option>`).join("");
+      $("m-action-category").onchange = () => { const o = $("m-action-category").selectedOptions[0]; if (o) $("m-action-points").value = o.dataset.points; };
+      if ($("m-action-category").options.length) $("m-action-category").onchange();
+
+      $("draw-category").innerHTML = '<option value="">Tutte le categorie</option>' + cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+      $("m-draw-category").innerHTML = '<option value="">Tutte le categorie</option>' + cats.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+      
+      renderToyPicker("");
+      renderToyPicker("m-");
+      
+      $("set-chat-system").checked = data.config.chatSystem;
+      $("set-telegram-link").value = data.config.shareTelegram || "";
+      $("set-share-template").value = data.config.shareTemplate || SHARE_TEMPLATE;
+      $("share-tokens").innerHTML = SHARE_TOKENS.map(t => `<button type="button" onclick="window.insertAtCursor($('set-share-template'),'{${t}}')" class="chip chip-brass">{${t}}</button>`).join("");
+
+      // Pending list
+      const pendingList = Object.values(data.pending);
+      $("admin-pending-list").innerHTML = pendingList.length ? pendingList.map(a => `
+        <div class="card p-4 flex justify-between items-start gap-3">
+          <div class="min-w-0"><p class="text-[15px]">${esc(a.description)}</p><p class="t-brass text-sm mt-1 num font-medium">${a.points} pt</p></div>
+          <button onclick="window.deletePending('${a.id}')" class="link-danger shrink-0">Elimina</button>
+        </div>`).join("") : "<p class='t-faint text-sm italic'>Nessuna azione in sospeso</p>";
+    }
+
+    function renderToyPicker(prefix) {
+      const box = $(prefix + "action-toys");
+      if (!box) return;
+      const toys = Object.values(data.config.toys);
+      box.innerHTML = toys.length ? toys.map(t => {
+        const on = selectedToys[prefix].has(t.id);
+        return `<button type="button" onclick="window.toggleToySelect('${prefix}',${t.id})" class="chip chip-toy ${on ? "chip-on" : ""}">${on ? "✓" : ""}${esc(t.name)} <span class="num">+${t.points}</span></button>`;
+      }).join("") : '<span class="text-xs t-faint italic">Nessun toy configurato</span>';
+    }
+    window.toggleToySelect = (prefix, id) => {
+      const s = selectedToys[prefix];
+      s.has(id) ? s.delete(id) : s.add(id);
+      renderToyPicker(prefix);
+    };
+
+    window.assignAction = async () => {
+      const desc = $("action-desc").value.trim();
+      const catId = $("action-category").value;
+      const points = parseInt($("action-points").value) || 0;
+      const expiryHours = parseInt($("action-expiry").value);
+      if (!desc) { showToast("Inserisci una descrizione", "err"); return; }
+      
+      const cat = Object.values(data.config.categories).find(c => c.id == catId);
+      const manual = Object.values(data.config.toys).filter(t => selectedToys[""].has(t.id));
+      
+      const actionId = crypto.randomUUID();
+      const updates = {
+        [`pending/${actionId}`]: {
+          id: actionId, description: desc, category: cat ? cat.name : "Sconosciuta", points,
+          toys: manual, usedToys: [], documented: false, proofNote: "",
+          createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null
+        }
+      };
+      
+      $("action-desc").value = "";
+      selectedToys[""].clear();
+      renderToyPicker("");
+      await saveData(updates);
+      showToast("Azione assegnata", "ok");
+    };
+
+    window.submitManualAction = async () => {
+      const desc = $("m-action-desc").value.trim();
+      const catId = $("m-action-category").value;
+      const points = parseInt($("m-action-points").value) || 0;
+      const expiryHours = parseInt($("m-action-expiry").value);
+      if (!desc) { showToast("Inserisci una descrizione", "err"); return; }
+      
+      const cat = Object.values(data.config.categories).find(c => c.id == catId);
+      const manual = Object.values(data.config.toys).filter(t => selectedToys["m-"].has(t.id));
+      const actionId = crypto.randomUUID();
+      
+      await saveData({
+        [`pending/${actionId}`]: {
+          id: actionId, description: desc, category: cat ? cat.name : "Sconosciuta", points,
+          toys: manual, usedToys: [], documented: false, proofNote: "",
+          createdAt: Date.now(), expiresAt: expiryHours > 0 ? Date.now() + expiryHours * 3600 * 1000 : null
+        }
+      });
+      $("m-action-desc").value = "";
+      selectedToys["m-"].clear();
+      renderToyPicker("m-");
+      window.closeActionModal();
+      showToast("Azione assegnata", "ok");
+    };
+
+    window.openActionModal = (tab) => {
+      $("action-modal").classList.remove("hidden");
+      window.showActionTab(tab);
+    };
+    window.closeActionModal = () => { $("action-modal").classList.add("hidden"); };
+    window.showActionTab = (tab) => {
+      $("m-tab-draw").classList.toggle("hidden", tab !== "draw");
+      $("m-tab-manual").classList.toggle("hidden", tab !== "manual");
+      $("tab-draw").className = "btn btn-sm flex-1 " + (tab === "draw" ? "btn-brass" : "btn-ghost");
+      $("tab-manual").className = "btn btn-sm flex-1 " + (tab === "manual" ? "btn-brass" : "btn-ghost");
+    };
+
+    window.startDraw = async (prefix = "") => {
+      const catFilter = $(prefix + "draw-category").value;
+      const all = catFilter ? Object.values(data.config.categories).filter(c => c.id == catFilter) : Object.values(data.config.categories);
+      if (!all.length) return;
+      
+      const cat = all[Math.floor(Math.random() * all.length)];
+      let desc = cat.template || cat.name;
+      const choice = $(prefix + "draw-toy").value;
+      let toys = [];
+      
+      if (choice === "random") {
+        const t = pick(data.config.toys);
+        if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
+      } else if (choice) {
+        const t = Object.values(data.config.toys).find(x => x.id == choice);
+        if (t) { toys = [t]; desc = desc.replace("{toy}", t.name); }
+      }
+      
+      // Simple friend replacement if {amica} exists
+      const friends = Object.values(data.config.friends);
+      if (desc.includes("{amica}") && friends.length) {
+        desc = desc.replace("{amica}", friends[Math.floor(Math.random() * friends.length)]);
+      }
+
+      drawnActions[prefix] = { cat, desc, toys };
+      $(prefix + "draw-result").classList.add("hidden");
+      $(prefix + "draw-btn").disabled = true;
+
+      // Animation
+      let ticks = 0;
+      clearInterval(drawTimers[prefix]);
+      drawTimers[prefix] = setInterval(() => {
+        $(prefix + "draw-reel").textContent = all[Math.floor(Math.random() * all.length)].name;
+        if (++ticks >= 14) {
+          clearInterval(drawTimers[prefix]);
+          $(prefix + "draw-reel").textContent = cat.name;
+          $(prefix + "draw-cat").textContent = cat.name;
+          $(prefix + "draw-desc").textContent = desc;
+          $(prefix + "draw-points").textContent = cat.basePoints;
+          const tbox = $(prefix + "draw-toys");
+          tbox.innerHTML = toys.map(t => `<span class="chip chip-toy">${esc(t.name)} +${t.points}</span>`).join("");
+          tbox.classList.toggle("hidden", !toys.length);
+          $(prefix + "draw-result").classList.remove("hidden");
+          $(prefix + "draw-btn").disabled = false;
+        }
+      }, 75);
+    };
+
+    window.confirmDraw = async () => {
+      const drawn = drawnActions[""];
+      if (!drawn) return;
+      const actionId = crypto.randomUUID();
+      await saveData({
+        [`pending/${actionId}`]: {
+          id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints,
+          toys: drawn.toys, usedToys: [], documented: false, proofNote: "",
+          createdAt: Date.now(), expiresAt: null
+        }
+      });
+      drawnActions[""] = null;
+      $("draw-result").classList.add("hidden");
+      showToast("Azione sorteggiata e assegnata", "ok");
+    };
+
+    window.confirmDrawFromModal = async () => {
+      const drawn = drawnActions["m-"];
+      if (!drawn) return;
+      const actionId = crypto.randomUUID();
+      await saveData({
+        [`pending/${actionId}`]: {
+          id: actionId, description: drawn.desc, category: drawn.cat.name, points: drawn.cat.basePoints,
+          toys: drawn.toys, usedToys: [], documented: false, proofNote: "",
+          createdAt: Date.now(), expiresAt: null
+        }
+      });
+      drawnActions["m-"] = null;
+      window.closeActionModal();
+      showToast("Azione sorteggiata e assegnata", "ok");
+    };
+
+    window.deletePending = async (id) => {
+      await saveData({ [`pending/${id}`]: null });
+      showToast("Azione eliminata", "info");
+    };
+
+    window.pauseGame = async () => {
+      if (data.state.paused) return;
+      await saveData({ 'state/paused': true, 'state/pausedAt': Date.now() });
+      showToast("Gioco in pausa", "info");
+    };
+    window.resumeGame = async () => {
+      if (!data.state.paused) return;
+      const delta = Date.now() - (data.state.pausedAt || Date.now());
+      const updates = { 'state/paused': false, 'state/pausedAt': null };
+      Object.values(data.pending).forEach(a => {
+        if (a.expiresAt) updates[`pending/${a.id}/expiresAt`] = a.expiresAt + delta;
+      });
+      await saveData(updates);
+      showToast("Gioco ripreso", "ok");
+    };
+    function updatePauseUI() {
+      $("pause-overlay").classList.toggle("hidden", !data.state.paused);
+      if (data.state.paused && data.state.pausedAt) $("pause-since").textContent = "In pausa dalle " + fmtTime(data.state.pausedAt);
+      document.querySelectorAll("[data-pause-btn]").forEach(b => b.classList.toggle("hidden", data.state.paused));
+    }
+
+    window.openAccountModal = () => {
+      const col = accountColor(currentUserRole);
+      $("account-ring").style.borderColor = tint(col, 55, "transparent");
+      $("account-avatar").style.color = col;
+      $("account-avatar").textContent = initialOf(currentUserRole);
+      $("account-name").textContent = nameOf(currentUserRole);
+      $("account-name").style.color = col;
+      $("account-role").textContent = currentUserRole === "master" ? "Amministratore" : "Schiava";
+      $("account-modal").classList.remove("hidden");
+    };
+    window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
+
+    window.openHistory = (from) => {
+      historyReturnTo = from || "main";
+      $("main-view").classList.add("hidden");
+      $("admin-view").classList.add("hidden");
+      $("chat-view").classList.add("hidden");
+      $("history-view").classList.remove("hidden");
+      renderHistory();
+    };
+    window.closeHistory = () => {
+      $("history-view").classList.add("hidden");
+      $(historyReturnTo === "settings" && currentUserRole === "master" ? "admin-view" : "main-view").classList.remove("hidden");
+      renderAll();
+    };
+    function renderHistory() {
+      $("history-sub").textContent = data.config.slaveName + " · " + (data.state.points || 0).toLocaleString("it-IT") + " punti totali";
+      const histList = Object.values(data.history).sort((a,b) => b.date - a.date);
+      $("hist-done").textContent = histList.filter(h => h.status === "Completata").length;
+      
+      const q = historyQuery.trim().toLowerCase();
+      let list = histList.filter(h => {
+        if (historyFilter !== "all") {
+          if (historyFilter === "done" && h.status !== "Completata") return false;
+          if (historyFilter === "refused" && h.status !== "Rifiutata") return false;
+          if (historyFilter === "onboarding" && h.category !== "Azione iniziale") return false;
+          if (historyFilter === "other" && (h.status === "Completata" || h.status === "Rifiutata")) return false;
+        }
+        if (q && !(h.description || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (historySort === "gain") list.sort((a,b) => b.pointsChange - a.pointsChange);
+      else if (historySort === "loss") list.sort((a,b) => a.pointsChange - b.pointsChange);
+      else if (historySort === "old") list.reverse();
+
+      $("history-count").textContent = list.length + (list.length === 1 ? " voce" : " voci");
+      const box = $("history-list");
+      if (!list.length) { box.innerHTML = "<p class='t-faint text-sm italic text-center py-8'>Nessuna voce</p>"; return; }
+      
+      box.innerHTML = list.map(h => {
+        const positive = h.pointsChange >= 0, accent = positive ? "var(--ok)" : "var(--blood-bright)";
+        return `<div class="card led-card p-4 flex justify-between items-start gap-3" style="border-left:2px solid ${accent}">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap mb-1.5">
+              <span class="chip ${h.status === 'Completata' ? 'chip-ok' : (h.status === 'Rifiutata' ? 'chip-blood' : 'chip-brass')}">${esc(h.status)}</span>
+              ${h.category ? `<span class="chip">${esc(h.category)}</span>` : ""}
+              <span class="text-xs t-faint num">${fmtDateTime(h.date)}</span>
+            </div>
+            <p class="text-[15px] leading-relaxed">${esc(h.description)}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="num text-lg font-semibold ${positive ? "t-ok" : "t-blood"}">${positive ? "+" : ""}${h.pointsChange}</p>
+            <div class="msg-actions justify-end mt-1">
+              <button onclick="window.cancelHistory('${h.id}')" class="icon-btn icon-btn-xs" title="Annulla">↩</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    window.setHistoryFilter = (f) => { historyFilter = f; renderHistory(); };
+    window.cancelHistory = async (id) => {
+      const h = data.history[id];
+      if (!h) return;
+      await saveData({
+        [`history/${id}`]: null,
+        'state/points': (data.state.points || 0) - h.pointsChange
+      });
+      showToast("Voce annullata", "info");
+    };
+    window.exportHistory = () => {
+      const histList = Object.values(data.history).sort((a,b) => a.date - b.date);
+      if (!histList.length) return showToast("Nessuna voce da esportare", "err");
+      const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+      const rows = [["Data", "Stato", "Categoria", "Descrizione", "Punti"].map(q).join(";")];
+      histList.forEach(h => rows.push([fmtDateTime(h.date), h.status, h.category || "", h.description, h.pointsChange].map(q).join(";")));
+      download("ms-game-storico.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8");
+      showToast("Storico esportato", "ok");
+    };
+
+    window.setTheme = async (t) => {
+      await saveData({ 'config/theme': t });
+    };
+    window.toggleChatSystem = async (on) => {
+      await saveData({ 'config/chatSystem': on });
+    };
+    window.saveShareSettings = async () => {
+      let link = $("set-telegram-link").value.trim();
+      if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+      await saveData({ 'config/shareTelegram': link, 'config/shareTemplate': $("set-share-template").value });
+      showToast("Preferenze salvate", "ok");
+    };
+    window.resetShareTemplate = async () => {
+      await saveData({ 'config/shareTemplate': SHARE_TEMPLATE });
+      $("set-share-template").value = SHARE_TEMPLATE;
+      showToast("Template ripristinato", "info");
+    };
+    window.previewShare = () => { showToast("Funzione di anteprima", "info"); };
+
+    window.insertAtCursor = (el, str) => {
+      const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
+      el.value = el.value.slice(0, s) + str + el.value.slice(e);
+      el.focus(); el.selectionStart = el.selectionEnd = s + str.length;
+    };
+    window.insertTag = (prefix, tag) => { window.insertAtCursor($(prefix + "action-desc"), tag); };
+
+    // Bind UI events
+    $("auth-submit-btn").addEventListener("click", window.handleAuth);
+    $("auth-toggle-btn").addEventListener("click", window.toggleAuthMode);
+    $("auth-pass").addEventListener("keydown", e => { if (e.key === "Enter") window.handleAuth(); });
+    $("join-code").addEventListener("keydown", e => { if (e.key === "Enter") window.joinRoom(); });
+    $("chat-input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); window.sendChatMessage(); } });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (!$("account-modal").classList.contains("hidden")) window.closeAccountModal();
+        if (!$("name-modal").classList.contains("hidden")) window.closeNameModal();
+        if (!$("action-modal").classList.contains("hidden")) window.closeActionModal();
+        if (!$("share-modal").classList.contains("hidden")) window.closeShareModal();
+        if (!$("proof-modal").classList.contains("hidden")) window.closeProofModal();
+        if (currentUserRole === "slave" && replyTarget) { window.cancelReply(); $("chat-input").focus(); }
+      }
+    });
+
+    // Initial load
+    $("loading-screen").classList.remove("hidden");
+  </script>
+</body>
+</html>
