@@ -190,11 +190,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 .fade-in { animation:fadeIn .35s ease; }
 @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
-@media screen and (max-width: 768px) {
-  .input, select.input, textarea, .chat-ta {
-    font-size: 16px !important;
-  }
-}
 </style>
 </head>
 <body class="min-h-screen">
@@ -252,15 +247,11 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- CARD -->
 <div id="main-view" class="min-h-screen relative z-10 hidden">
 <header class="app-header sticky top-0 z-40">
 <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0">
-<svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg>
-<span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">M&S Game</span>
-<span id="room-code-badge" class="chip chip-brass chip-xs hidden">STANZA: <span id="room-code-display"></span></span>
-</div>
+<div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">M&S Game</span><span id="room-code-badge" class="chip chip-brass chip-xs hidden">STANZA: <span id="room-code-display"></span></span></div>
 <div class="flex items-center gap-2 shrink-0">
 <button onclick="openHistory('main')" class="icon-btn" title="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
 <button onclick="openChat('main')" class="icon-btn" title="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
@@ -270,7 +261,6 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 </header>
-
 <main class="max-w-3xl mx-auto px-4 py-8 pb-16">
 <div class="card card-hero stitch overflow-hidden">
 <div class="px-6 py-5" style="background:var(--glow); border-bottom:1px solid var(--line)">
@@ -286,30 +276,27 @@ button.chip-toy:hover { border-color:var(--brass); }
 <p id="points-to-next" class="text-xs t-faint mt-2 text-right num">500 punti mancanti</p>
 </div>
 </div>
-
 <div id="lock-gate" class="mt-6 hidden">
 <div class="card card-hero stitch gate-card p-6 text-center">
 <div class="flex justify-center mb-4"><div class="gate-ring w-16 h-16 rounded-full flex items-center justify-center" style="border:2px solid var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
 <h2 class="font-display text-2xl t-brass mb-2">Il gioco è sigillato</h2>
-<p class="t-muted text-sm mb-1">La Schiava deve completare l'azione iniziale.</p>
+<p class="t-muted text-sm mb-1">La Schiava deve completare almeno una azione iniziale.</p>
+<p class="t-faint text-xs mb-4">Le azioni obbligatorie sono nome, colore e password.</p>
 <div class="flex justify-center mb-4"><span id="gate-progress" class="chip chip-brass num"></span></div>
 <button id="gate-name-btn" data-slave-only onclick="startSystemAction('name')" class="btn btn-primary w-full">Imposta nome e colore</button>
-<button id="gate-switch-btn" data-master-only onclick="toast('In attesa della Schiava...','info')" class="btn btn-primary w-full">In attesa della Schiava...</button>
+<button id="gate-switch-btn" data-master-only onclick="switchToSlave()" class="btn btn-primary w-full">Passa all'account della Schiava</button>
 </div>
 </div>
-
 <div id="action-bar" class="mt-6 grid grid-cols-2 gap-3">
 <button onclick="openActionModal('draw')" class="btn btn-brass"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
 <button onclick="openActionModal('manual')" class="btn btn-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Crea azione</button>
 </div>
-
 <div id="onboarding-section" class="mt-12 hidden">
 <div class="flex items-center gap-3 mb-2"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 id="ob-title" class="font-display t-blood text-lg tracking-wider">Iniziazione</h2><div class="flex-1 h-px" style="background:var(--line)"></div></div>
 <p id="ob-sub" class="t-faint text-sm mb-3"></p>
 <div id="ob-stats" class="flex flex-wrap gap-2 mb-5"></div>
 <div id="onboarding-list-card" class="space-y-4"></div>
 </div>
-
 <div id="pending-section" class="mt-12">
 <div class="flex items-center gap-3 mb-5"><svg width="12" height="12" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="7"/></svg><h2 class="font-display t-blood text-lg tracking-wider">Azioni in sospeso</h2><span id="pending-count-chip" class="chip chip-brass num">0</span><div class="flex-1 h-px" style="background:var(--line)"></div></div>
 <div id="pending-actions" class="space-y-4"></div>
@@ -318,47 +305,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </main>
 </div>
 
-<!-- CHAT VIEW -->
-<div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
-<header class="app-header shrink-0">
-<div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0"><button onclick="closeChat()" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Chat</p><p id="chat-title-names" class="text-xs t-faint truncate"></p></div></div>
-<div class="flex items-center gap-2 shrink-0">
-<button onclick="openHistory('chat')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
-<button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
-<button onclick="openAccountModal()" class="icon-btn"><span data-account-initial class="font-display text-sm">M</span></button>
-</div>
-</div>
-</header>
-<div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
-<div class="max-w-3xl mx-auto space-y-2">
-<div class="flex gap-2 items-center">
-<input id="chat-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="chatQuery=this.value; renderChat()" />
-<select id="chat-sort" class="input" style="width:auto;min-width:7.5rem" onchange="chatSort=this.value; renderChat(); scrollChat(true)"><option value="asc">Cronologico</option><option value="desc">Inverso</option></select>
-<button onclick="exportChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
-<button onclick="clearChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
-</div>
-<div class="flex gap-2 items-center overflow-x-auto pb-1">
-<button data-chat-filter="all" onclick="setChatFilter('all')" class="chip chip-on shrink-0">Tutti</button>
-<button data-chat-filter="master" onclick="setChatFilter('master')" class="chip shrink-0"><span id="filter-master-dot" class="dot"></span><span id="filter-master-label">Master</span></button>
-<button data-chat-filter="slave" onclick="setChatFilter('slave')" class="chip shrink-0"><span id="filter-slave-dot" class="dot"></span><span id="filter-slave-label">Schiava</span></button>
-<button data-chat-filter="system" onclick="setChatFilter('system')" class="chip shrink-0">Sistema</button>
-<span id="chat-count" class="text-xs t-faint ml-auto shrink-0 num whitespace-nowrap"></span>
-</div>
-</div>
-</div>
-<div id="chat-messages" class="pane-scroll flex-1 min-h-0 overflow-y-auto px-4 py-4"></div>
-<div class="composer shrink-0 px-4 py-3">
-<div class="max-w-3xl mx-auto">
-<div id="reply-preview" class="hidden"></div>
-<div class="flex items-center gap-2 mb-2"><span class="label shrink-0">Stai scrivendo come</span><span id="chat-author-chip" class="chip truncate"><span id="chat-author-name">Schiava</span></span></div>
-<div class="flex gap-2 items-end"><textarea id="chat-input" rows="1" class="input chat-ta flex-1" placeholder="Scrivi un messaggio…" oninput="autoGrow(this)"></textarea><button id="chat-send" onclick="sendChatMessage()" class="btn btn-primary" style="height:2.9rem;padding:0 1rem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg></button></div>
-<p class="text-[10px] t-faint mt-1.5">Invio per inviare · Shift+Invio a capo</p>
-</div>
-</div>
-</div>
-
-<!-- HISTORY VIEW -->
+<!-- STORICO -->
 <div id="history-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0">
 <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
@@ -400,154 +347,77 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 
-<!-- ADMIN VIEW -->
-<div id="admin-view" class="hidden min-h-screen relative z-10">
-<header class="app-header sticky top-0 z-40">
-<div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni</span></div>
+<!-- CHAT -->
+<div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
+<header class="app-header shrink-0">
+<div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+<div class="flex items-center gap-3 min-w-0"><button onclick="closeChat()" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Chat</p><p id="chat-title-names" class="text-xs t-faint truncate"></p></div></div>
 <div class="flex items-center gap-2 shrink-0">
-<button onclick="openHistory('settings')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
-<button onclick="openChat('settings')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+<button onclick="openHistory('chat')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
-<button onclick="closeSettings()" class="btn btn-ghost btn-sm">← Card</button>
 <button onclick="openAccountModal()" class="icon-btn"><span data-account-initial class="font-display text-sm">M</span></button>
 </div>
 </div>
 </header>
-
-<div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
-<nav class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-1 px-1">
-<button data-section="dashboard" onclick="showAdminSection('dashboard')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
-<button data-section="rooms" onclick="showAdminSection('rooms')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Le mie stanze</button>
-<button data-section="onboarding" onclick="showAdminSection('onboarding')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>Azioni iniziali</button>
-<button data-section="assign" onclick="showAdminSection('assign')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Assegna Azione</button>
-<button data-section="draw" onclick="showAdminSection('draw')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
-<button data-section="pending" onclick="showAdminSection('pending')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Azioni in sospeso</button>
-<button data-section="categories" onclick="showAdminSection('categories')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="7.5" cy="7.5" r=".5"/></svg>Categorie</button>
-<button data-section="toys" onclick="showAdminSection('toys')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>Toys</button>
-<button data-section="ranks" onclick="showAdminSection('ranks')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg>Gradi</button>
-<button data-section="names" onclick="showAdminSection('names')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Amiche</button>
-<button data-section="accounts" onclick="showAdminSection('accounts')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Account</button>
-<button data-section="settings" onclick="showAdminSection('settings')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Preferenze</button>
-<button data-section="danger" onclick="showAdminSection('danger')" class="admin-nav w-auto lg:w-full text-left px-4 py-3 t-blood"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>Danger Zone</button>
-</nav>
-
-<div class="lg:col-span-3">
-<div id="admin-dashboard" class="admin-section">
-<h2 class="font-display text-2xl t-blood mb-1">Dashboard</h2><p class="t-faint text-sm mb-6">Panoramica</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-<div class="card p-5"><p class="label mb-2">Punti</p><p class="num text-3xl font-light" id="admin-points">0</p></div>
-<div class="card p-5"><p class="label mb-2">Grado</p><p class="text-xl font-display" id="admin-rank">Novizia</p></div>
-<div class="card p-5"><p class="label mb-2">In sospeso</p><p class="num text-3xl font-light t-brass" id="admin-pending-count">0</p></div>
-<div class="card p-5"><p class="label mb-2">Messaggi</p><p class="num text-3xl font-light t-blood" id="admin-chat-count">0</p></div>
+<div class="shrink-0 px-4 py-3" style="border-bottom:1px solid var(--line)">
+<div class="max-w-3xl mx-auto space-y-2">
+<div class="flex gap-2 items-center">
+<input id="chat-search" class="input flex-1 min-w-0" placeholder="Cerca…" oninput="chatQuery=this.value; renderChat()" />
+<select id="chat-sort" class="input" style="width:auto;min-width:7.5rem" onchange="chatSort=this.value; renderChat(); scrollChat(true)"><option value="asc">Cronologico</option><option value="desc">Inverso</option></select>
+<button onclick="exportChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M4 20h16"/></svg></button>
+<button onclick="clearChat()" class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
 </div>
-<div class="flex gap-3 flex-wrap"><button onclick="showAdminSection('assign')" class="btn btn-primary">+ Assegna</button><button onclick="showAdminSection('draw')" class="btn btn-brass">Sorteggia</button><button onclick="openHistory('settings')" class="btn btn-ghost">Storico</button><button onclick="openChat('settings')" class="btn btn-ghost">Chat</button></div>
-</div>
-
-<div id="admin-rooms" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Le mie stanze</h2>
-<p class="t-faint text-sm mb-6">Gestisci le stanze.</p>
-<div class="flex gap-3 mb-6"><button onclick="createRoom()" class="btn btn-primary">+ Crea nuova stanza</button></div>
-<div id="rooms-list-admin" class="space-y-3"></div>
-</div>
-
-<div id="admin-onboarding" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Azioni iniziali</h2>
-<p class="t-faint text-sm mb-6">Le prime azioni soft.</p>
-<div id="ob-admin-status" class="card p-4 mb-6 flex items-center justify-between gap-3 flex-wrap"></div>
-<div id="onboarding-list" class="space-y-3 mb-6"></div>
-<div class="card p-5">
-<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">5/5</span></div>
-<input type="hidden" id="edit-ob-id" value="" />
-<div class="flex flex-col sm:flex-row gap-3"><input id="new-ob-desc" placeholder="Descrizione" class="input flex-1" /><input id="new-ob-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div>
-<label class="flex items-center gap-3 mt-3 cursor-pointer"><input type="checkbox" id="new-ob-required" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm t-muted">Obbligatoria</span></label>
-<div class="flex gap-3 mt-3"><button onclick="saveOnboarding()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetOnboardingForm()" class="btn btn-ghost btn-sm">Annulla</button></div>
-</div>
-<div class="card p-5 mt-6"><h3 class="label mb-2">Riavvia iniziazione</h3><p class="text-xs t-faint mb-3">Riporta tutte le azioni in attesa.</p><button onclick="restartOnboarding()" class="btn btn-ghost btn-sm">Riavvia</button></div>
-</div>
-
-<div id="admin-assign" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Assegna Azione</h2><p class="t-faint text-sm mb-6">Crea un compito</p>
-<div class="card p-6 space-y-5">
-<div><div class="flex items-center justify-between mb-2"><label class="label">Descrizione</label><div class="flex gap-2"><button type="button" onclick="insertTag('','{amica}')" class="chip chip-brass">{amica}</button><button type="button" onclick="insertTag('','{toy}')" class="chip chip-toy">{toy}</button></div></div><textarea id="action-desc" rows="3" class="input"></textarea></div>
-<div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="action-category" class="input"></select></div><div><label class="label block mb-2">Punti</label><input type="number" id="action-points" inputmode="numeric" class="input num" /></div></div>
-<div><label class="label block mb-2">Toys</label><div id="action-toys" class="flex flex-wrap gap-2"></div></div>
-<div><label class="label block mb-2">Scadenza</label><select id="action-expiry" class="input"><option value="0">Nessuna</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div>
-<button onclick="assignAction()" class="btn btn-primary w-full">Assegna</button>
+<div class="flex gap-2 items-center overflow-x-auto pb-1">
+<button data-chat-filter="all" onclick="setChatFilter('all')" class="chip chip-on shrink-0">Tutti</button>
+<button data-chat-filter="master" onclick="setChatFilter('master')" class="chip shrink-0"><span id="filter-master-dot" class="dot"></span><span id="filter-master-label">Master</span></button>
+<button data-chat-filter="slave" onclick="setChatFilter('slave')" class="chip shrink-0"><span id="filter-slave-dot" class="dot"></span><span id="filter-slave-label">Schiava</span></button>
+<button data-chat-filter="system" onclick="setChatFilter('system')" class="chip shrink-0">Sistema</button>
+<span id="chat-count" class="text-xs t-faint ml-auto shrink-0 num whitespace-nowrap"></span>
 </div>
 </div>
-
-<div id="admin-draw" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Sorteggia</h2><p class="t-faint text-sm mb-6">Pesca casuale</p>
-<div class="card p-6 space-y-5">
-<div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="draw-category" class="input"></select></div><div><label class="label block mb-2">Scadenza</label><select id="draw-expiry" class="input"><option value="0">Nessuna</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div></div>
-<div><label class="label block mb-2">Toy</label><select id="draw-toy" class="input"></select></div>
-<div class="rounded-xl px-4 py-6 text-center" style="background:var(--input-bg); border:1px dashed var(--brass-soft)"><p class="label mb-2">Categoria</p><p id="draw-reel" class="font-display text-xl t-brass min-h-[1.75rem]">—</p></div>
-<button id="draw-btn" onclick="startDraw()" class="btn btn-brass w-full">Sorteggia</button>
-<div id="draw-result" class="hidden surface rounded-xl p-5"><div class="flex justify-between items-start gap-3 mb-2"><span class="chip" id="draw-cat"></span><span class="t-brass font-semibold num text-sm whitespace-nowrap"><span id="draw-points"></span> pt</span></div><p id="draw-desc" class="text-[15px] mb-3"></p><div id="draw-toys" class="hidden flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3"><button onclick="confirmDraw()" class="btn btn-primary btn-sm flex-1">Assegna</button><button onclick="startDraw()" class="btn btn-ghost btn-sm flex-1">Rilancia</button></div></div>
 </div>
-</div>
-
-<div id="admin-pending" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Azioni in sospeso</h2><div id="admin-pending-list" class="space-y-3"></div></div>
-
-<div id="admin-categories" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Categorie</h2><p class="t-faint text-sm mb-6">Template e punti</p><div id="categories-list" class="space-y-3 mb-6"></div>
-<div class="card p-5"><h3 class="label mb-3">Nuova / Modifica</h3><input type="hidden" id="edit-cat-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-cat-name" placeholder="Nome" class="input flex-1" /><input id="new-cat-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div><input id="new-cat-template" placeholder="Template" class="input mt-3" /><div class="flex gap-3 mt-3"><button onclick="saveCategory()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetCategoryForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
-</div>
-
-<div id="admin-toys" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Toys</h2><p class="t-faint text-sm mb-6">Giochi</p><div id="toys-list" class="space-y-3 mb-6"></div>
-<div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-toy-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-toy-name" placeholder="Nome" class="input flex-1" /><input id="new-toy-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:8rem" /><button onclick="saveToy()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetToyForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
-</div>
-
-<div id="admin-ranks" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-6">Gradi</h2><div id="ranks-list" class="space-y-3 mb-6"></div>
-<div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-rank-level" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-rank-name" placeholder="Nome" class="input flex-1" /><input id="new-rank-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:9rem" /><button onclick="saveRank()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetRankForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
-</div>
-
-<div id="admin-names" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-6">Amiche</h2>
-<div class="card p-5"><h3 class="label mb-3">Nomi</h3><div id="friends-list" class="space-y-2 mb-4"></div><div class="flex gap-3"><input type="hidden" id="edit-friend-index" value="" /><input id="new-friend" placeholder="Nome" class="input flex-1" /><button onclick="saveFriend()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetFriendForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
-</div>
-
-<div id="admin-accounts" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-1">Account</h2>
-<p class="t-faint text-sm mb-6">Gestisci profili.</p>
-<div id="accounts-list" class="space-y-4 mb-6"></div>
-<div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
-</div>
-
-<div id="admin-settings" class="admin-section hidden">
-<h2 class="font-display text-2xl t-blood mb-6">Preferenze</h2>
-<div class="space-y-6">
-<div class="card p-5"><h3 class="font-medium mb-3">Tema</h3><div class="flex gap-3"><button data-theme-btn="dark" onclick="setTheme('dark')" class="btn btn-ghost btn-sm">Dark</button><button data-theme-btn="light" onclick="setTheme('light')" class="btn btn-ghost btn-sm">Light</button></div></div>
-<div class="card p-5"><h3 class="font-medium mb-1">Chat</h3><p class="text-xs t-faint mb-3">Eventi in chat.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema</span></label></div>
-<div class="card p-5"><h3 class="font-medium mb-1">Condivisione</h3><p class="text-xs t-faint mb-3">Telegram.</p><input id="set-telegram-link" placeholder="https://t.me/..." class="input mb-4" /><label class="label block mb-2">Template</label><textarea id="set-share-template" rows="8" class="input mb-2" style="font-size:.8rem;line-height:1.55"></textarea><div id="share-tokens" class="flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3 flex-wrap"><button onclick="saveShareSettings()" class="btn btn-primary btn-sm">Salva</button><button onclick="previewShare()" class="btn btn-brass btn-sm">Anteprima</button><button onclick="resetShareTemplate()" class="btn btn-ghost btn-sm">Ripristina</button></div></div>
-<div class="card p-5"><h3 class="font-medium mb-3">Esporta / Importa</h3><div class="flex gap-3 flex-wrap"><button onclick="exportData()" class="btn btn-ghost btn-sm">↓ Esporta</button><label class="btn btn-ghost btn-sm cursor-pointer">↑ Importa<input type="file" accept=".json" class="hidden" onchange="importData(event)" /></label><button onclick="exportChat()" class="btn btn-ghost btn-sm">↓ Chat</button><button onclick="exportHistory()" class="btn btn-ghost btn-sm">↓ Storico</button></div></div>
-</div>
-</div>
-
-<div id="admin-danger" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Danger Zone</h2><div class="card danger-card p-6"><p class="t-muted mb-4">Cancella stanza.</p><button onclick="deleteCurrentRoom()" class="btn btn-primary">Elimina stanza</button></div></div>
+<div id="chat-messages" class="pane-scroll flex-1 min-h-0 overflow-y-auto px-4 py-4"></div>
+<div class="composer shrink-0 px-4 py-3">
+<div class="max-w-3xl mx-auto">
+<div id="reply-preview" class="hidden"></div>
+<div class="flex items-center gap-2 mb-2"><span class="label shrink-0">Stai scrivendo come</span><span id="chat-author-chip" class="chip truncate"><span id="chat-author-name">Schiava</span></span></div>
+<div class="flex gap-2 items-end"><textarea id="chat-input" rows="1" class="input chat-ta flex-1" placeholder="Scrivi un messaggio…" oninput="autoGrow(this)"></textarea><button id="chat-send" onclick="sendChatMessage()" class="btn btn-primary" style="height:2.9rem;padding:0 1rem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg></button></div>
+<p class="text-[10px] t-faint mt-1.5">Invio per inviare · Shift+Invio a capo · Usa ↩ per rispondere</p>
 </div>
 </div>
 </div>
 
-<!-- MODALS -->
+<!-- ACCOUNT MODAL -->
 <div id="account-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountModal()">
 <div class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6">
 <div class="flex items-center gap-4 mb-5"><span id="account-ring" class="avatar-ring" style="width:3.2rem;height:3.2rem"><span id="account-avatar" class="font-display text-xl">M</span></span><div class="min-w-0"><p id="account-name" class="font-display text-xl truncate">Master</p><p id="account-role" class="text-xs t-faint">Amministratore</p></div></div>
 <div id="account-pass-status" class="surface rounded-xl px-4 py-3 mb-4 text-xs"></div>
 <div class="space-y-3">
-<button data-master-only onclick="closeAccountModal(); openSettings()" class="btn btn-brass btn-sm w-full">Impostazioni</button>
-<button data-slave-only onclick="closeAccountModal(); openNameModal()" class="btn btn-ghost btn-sm w-full">Cambia nome</button>
-<button onclick="doLogout()" class="btn btn-refuse btn-sm w-full">Esci</button>
+<button id="account-pass-btn" onclick="openPasswordModal()" class="btn btn-brass btn-sm w-full">Cambia la mia password</button>
+<button data-slave-only onclick="closeAccountModal(); openNameModal()" class="btn btn-ghost btn-sm w-full">Cambia nome e colore</button>
+<button data-master-only onclick="closeAccountModal(); openSettings()" class="btn btn-ghost btn-sm w-full">Apri le Impostazioni</button>
+<button onclick="doLogout()" class="btn btn-refuse btn-sm w-full">Esci dall'account</button>
 </div>
 <button onclick="closeAccountModal()" class="w-full mt-4 t-faint text-sm hover:opacity-70">Chiudi</button>
 </div>
 </div>
 </div>
 
+<!-- PASSWORD MODAL -->
+<div id="password-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closePasswordModal()">
+<div id="password-card" class="card stitch max-w-sm w-full overflow-hidden">
+<div class="p-6">
+<h2 id="password-title" class="font-display text-xl t-blood mb-1">Password</h2>
+<p id="password-hint" class="text-xs t-faint mb-4"></p>
+<label class="label block mb-2">Nuova password</label><input id="new-pass" type="password" class="input mb-3" placeholder="Almeno 4 caratteri" />
+<label class="label block mb-2">Conferma password</label><input id="confirm-pass" type="password" class="input mb-4" placeholder="Ripeti la password" />
+<div class="flex gap-3"><button onclick="savePassword()" class="btn btn-primary btn-sm flex-1">Salva</button><button onclick="closePasswordModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
+</div>
+</div>
+</div>
+
+<!-- NOME + COLORE -->
 <div id="name-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeNameModal()">
 <div id="name-card" class="card stitch max-w-sm w-full overflow-hidden">
 <div class="p-6 max-h-[90vh] overflow-y-auto">
@@ -555,14 +425,15 @@ button.chip-toy:hover { border-color:var(--brass); }
 <p id="name-hint" class="text-xs t-faint mb-3"></p>
 <div id="name-cost-warning" class="hidden surface rounded-xl px-4 py-3 mb-4" style="border-color:color-mix(in srgb, var(--blood) 35%, transparent)"><p class="text-xs t-blood font-medium">Cambiare dopo la prima volta costa 3 punti.</p></div>
 <div class="flex items-center gap-3 mb-4"><span id="slave-ring" class="avatar-ring" style="width:3rem;height:3rem"><span id="slave-initial" class="font-display text-lg">S</span></span><p id="slave-name-preview" class="font-display text-xl truncate">Schiava</p></div>
-<label class="label block mb-2">Nome</label><input id="name-input" class="input mb-4" placeholder="Il tuo nome" maxlength="40" oninput="updateSlavePreview()" />
-<label class="label block mb-2">Colore</label>
+<label class="label block mb-2">Il tuo nome</label><input id="name-input" class="input mb-4" placeholder="Il tuo nome" maxlength="40" oninput="updateSlavePreview()" />
+<label class="label block mb-2">Il tuo colore</label>
 <div class="flex items-center gap-3 flex-wrap mb-5"><input type="color" id="slave-color" class="color-input" oninput="pickSlaveColor(this.value)" /><span id="slave-hex" class="chip num">#C9A962</span><div id="slave-swatches" class="flex flex-wrap gap-1.5"></div></div>
 <div class="flex gap-3"><button onclick="confirmSlaveName()" class="btn btn-primary btn-sm flex-1">Conferma</button><button onclick="closeNameModal()" class="btn btn-ghost btn-sm flex-1">Annulla</button></div>
 </div>
 </div>
 </div>
 
+<!-- PROOF MODAL -->
 <div id="proof-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeProofModal()">
 <div id="proof-card" class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[88vh] overflow-y-auto">
@@ -575,6 +446,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 
+<!-- SHARE MODAL -->
 <div id="share-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[88vh] overflow-y-auto">
@@ -590,6 +462,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 
+<!-- ACTION MODAL -->
 <div id="action-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeActionModal()">
 <div class="card stitch max-w-md w-full overflow-hidden">
 <div class="p-6 max-h-[85vh] overflow-y-auto">
@@ -613,6 +486,124 @@ button.chip-toy:hover { border-color:var(--brass); }
 </div>
 </div>
 
+<!-- IMPOSTAZIONI -->
+<div id="admin-view" class="hidden min-h-screen relative z-10">
+<header class="app-header sticky top-0 z-40">
+<div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+<div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni</span></div>
+<div class="flex items-center gap-2 shrink-0">
+<button onclick="openHistory('settings')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
+<button onclick="openChat('settings')" class="icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+<button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
+<button onclick="closeSettings()" class="btn btn-ghost btn-sm">← Card</button>
+<button onclick="openAccountModal()" class="icon-btn"><span data-account-initial class="font-display text-sm">M</span></button>
+</div>
+</div>
+</header>
+<div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+<nav class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-1 px-1">
+<button data-section="dashboard" onclick="showAdminSection('dashboard')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+<button data-section="rooms" onclick="showAdminSection('rooms')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Le mie stanze</button>
+<button data-section="onboarding" onclick="showAdminSection('onboarding')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>Azioni iniziali</button>
+<button data-section="assign" onclick="showAdminSection('assign')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Assegna Azione</button>
+<button data-section="draw" onclick="showAdminSection('draw')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>Sorteggia</button>
+<button data-section="pending" onclick="showAdminSection('pending')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Azioni in sospeso</button>
+<button data-section="categories" onclick="showAdminSection('categories')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="7.5" cy="7.5" r=".5"/></svg>Categorie</button>
+<button data-section="toys" onclick="showAdminSection('toys')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>Toys</button>
+<button data-section="ranks" onclick="showAdminSection('ranks')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg>Gradi</button>
+<button data-section="names" onclick="showAdminSection('names')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Amiche</button>
+<button data-section="accounts" onclick="showAdminSection('accounts')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>Account</button>
+<button data-section="settings" onclick="showAdminSection('settings')" class="admin-nav w-auto lg:w-full text-left px-4 py-3"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Preferenze</button>
+<button data-section="danger" onclick="showAdminSection('danger')" class="admin-nav w-auto lg:w-full text-left px-4 py-3 t-blood"><svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>Danger Zone</button>
+</nav>
+<div class="lg:col-span-3">
+<div id="admin-dashboard" class="admin-section">
+<h2 class="font-display text-2xl t-blood mb-1">Dashboard</h2><p class="t-faint text-sm mb-6">Panoramica</p>
+<div id="admin-lock-banner" class="hidden card p-4 mb-6 flex items-center justify-between gap-3 flex-wrap" style="border-color:var(--brass-soft)"><p class="text-sm t-brass">Gioco sigillato.</p><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+<div class="card p-5"><p class="label mb-2">Punti</p><p class="num text-3xl font-light" id="admin-points">0</p></div>
+<div class="card p-5"><p class="label mb-2">Grado</p><p class="text-xl font-display" id="admin-rank">Novizia</p></div>
+<div class="card p-5"><p class="label mb-2">In sospeso</p><p class="num text-3xl font-light t-brass" id="admin-pending-count">0</p></div>
+<div class="card p-5"><p class="label mb-2">Messaggi</p><p class="num text-3xl font-light t-blood" id="admin-chat-count">0</p></div>
+</div>
+<div class="flex gap-3 flex-wrap"><button onclick="showAdminSection('assign')" class="btn btn-primary">+ Assegna</button><button onclick="showAdminSection('draw')" class="btn btn-brass">Sorteggia</button><button onclick="openHistory('settings')" class="btn btn-ghost">Storico</button><button onclick="openChat('settings')" class="btn btn-ghost">Chat</button></div>
+</div>
+<div id="admin-rooms" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Le mie stanze</h2><p class="t-faint text-sm mb-6">Gestisci le stanze.</p>
+<div class="flex gap-3 mb-6"><button onclick="createRoom()" class="btn btn-primary">+ Crea nuova stanza</button></div>
+<div id="rooms-list-admin" class="space-y-3"></div>
+</div>
+<div id="admin-onboarding" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Azioni iniziali</h2><p class="t-faint text-sm mb-6">Le prime azioni soft.</p>
+<div id="ob-admin-status" class="card p-4 mb-6 flex items-center justify-between gap-3 flex-wrap"></div>
+<div id="onboarding-list" class="space-y-3 mb-6"></div>
+<div class="card p-5">
+<div class="flex items-center justify-between mb-3 gap-3"><h3 class="label">Nuova / Modifica</h3><span id="ob-count" class="chip chip-brass num">5/5</span></div>
+<input type="hidden" id="edit-ob-id" value="" />
+<div class="flex flex-col sm:flex-row gap-3"><input id="new-ob-desc" placeholder="Descrizione" class="input flex-1" /><input id="new-ob-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div>
+<label class="flex items-center gap-3 mt-3 cursor-pointer"><input type="checkbox" id="new-ob-required" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm t-muted">Obbligatoria</span></label>
+<div class="flex gap-3 mt-3"><button onclick="saveOnboarding()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetOnboardingForm()" class="btn btn-ghost btn-sm">Annulla</button></div>
+</div>
+<div class="card p-5 mt-6"><h3 class="label mb-2">Riavvia iniziazione</h3><p class="text-xs t-faint mb-3">Riporta tutte le azioni in attesa.</p><button onclick="restartOnboarding()" class="btn btn-ghost btn-sm">Riavvia</button></div>
+</div>
+<div id="admin-assign" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Assegna Azione</h2><p class="t-faint text-sm mb-6">Crea un compito</p>
+<div class="card p-6 space-y-5">
+<div><div class="flex items-center justify-between mb-2"><label class="label">Descrizione</label><div class="flex gap-2"><button type="button" onclick="insertTag('','{amica}')" class="chip chip-brass">{amica}</button><button type="button" onclick="insertTag('','{toy}')" class="chip chip-toy">{toy}</button></div></div><textarea id="action-desc" rows="3" class="input"></textarea></div>
+<div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="action-category" class="input"></select></div><div><label class="label block mb-2">Punti</label><input type="number" id="action-points" inputmode="numeric" class="input num" /></div></div>
+<div><label class="label block mb-2">Toys</label><div id="action-toys" class="flex flex-wrap gap-2"></div></div>
+<div><label class="label block mb-2">Scadenza</label><select id="action-expiry" class="input"><option value="0">Nessuna</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div>
+<button onclick="assignAction()" class="btn btn-primary w-full">Assegna</button>
+</div>
+</div>
+<div id="admin-draw" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Sorteggia</h2><p class="t-faint text-sm mb-6">Pesca casuale</p>
+<div class="card p-6 space-y-5">
+<div class="grid grid-cols-2 gap-4"><div><label class="label block mb-2">Categoria</label><select id="draw-category" class="input"></select></div><div><label class="label block mb-2">Scadenza</label><select id="draw-expiry" class="input"><option value="0">Nessuna</option><option value="1">1 ora</option><option value="3">3 ore</option><option value="6">6 ore</option><option value="12">12 ore</option><option value="24">24 ore</option><option value="48">48 ore</option></select></div></div>
+<div><label class="label block mb-2">Toy</label><select id="draw-toy" class="input"></select></div>
+<div class="rounded-xl px-4 py-6 text-center" style="background:var(--input-bg); border:1px dashed var(--brass-soft)"><p class="label mb-2">Categoria</p><p id="draw-reel" class="font-display text-xl t-brass min-h-[1.75rem]">—</p></div>
+<button id="draw-btn" onclick="startDraw()" class="btn btn-brass w-full">Sorteggia</button>
+<div id="draw-result" class="hidden surface rounded-xl p-5"><div class="flex justify-between items-start gap-3 mb-2"><span class="chip" id="draw-cat"></span><span class="t-brass font-semibold num text-sm whitespace-nowrap"><span id="draw-points"></span> pt</span></div><p id="draw-desc" class="text-[15px] mb-3"></p><div id="draw-toys" class="hidden flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3"><button onclick="confirmDraw()" class="btn btn-primary btn-sm flex-1">Assegna</button><button onclick="startDraw()" class="btn btn-ghost btn-sm flex-1">Rilancia</button></div></div>
+</div>
+</div>
+<div id="admin-pending" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Azioni in sospeso</h2><div id="admin-pending-list" class="space-y-3"></div></div>
+<div id="admin-categories" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Categorie</h2><p class="t-faint text-sm mb-6">Template e punti</p><div id="categories-list" class="space-y-3 mb-6"></div>
+<div class="card p-5"><h3 class="label mb-3">Nuova / Modifica</h3><input type="hidden" id="edit-cat-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-cat-name" placeholder="Nome" class="input flex-1" /><input id="new-cat-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:7rem" /></div><input id="new-cat-template" placeholder="Template" class="input mt-3" /><div class="flex gap-3 mt-3"><button onclick="saveCategory()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetCategoryForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+</div>
+<div id="admin-toys" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Toys</h2><p class="t-faint text-sm mb-6">Giochi</p><div id="toys-list" class="space-y-3 mb-6"></div>
+<div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-toy-id" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-toy-name" placeholder="Nome" class="input flex-1" /><input id="new-toy-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:8rem" /><button onclick="saveToy()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetToyForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+</div>
+<div id="admin-ranks" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-6">Gradi</h2><div id="ranks-list" class="space-y-3 mb-6"></div>
+<div class="card p-5"><h3 class="label mb-3">Nuovo / Modifica</h3><input type="hidden" id="edit-rank-level" value="" /><div class="flex flex-col sm:flex-row gap-3"><input id="new-rank-name" placeholder="Nome" class="input flex-1" /><input id="new-rank-points" type="number" placeholder="Punti" class="input num" style="width:auto;min-width:9rem" /><button onclick="saveRank()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetRankForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+</div>
+<div id="admin-names" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-6">Amiche</h2>
+<div class="card p-5"><h3 class="label mb-3">Nomi</h3><div id="friends-list" class="space-y-2 mb-4"></div><div class="flex gap-3"><input type="hidden" id="edit-friend-index" value="" /><input id="new-friend" placeholder="Nome" class="input flex-1" /><button onclick="saveFriend()" class="btn btn-primary btn-sm">Salva</button><button onclick="resetFriendForm()" class="btn btn-ghost btn-sm">Annulla</button></div></div>
+</div>
+<div id="admin-accounts" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-1">Account</h2>
+<p class="t-faint text-sm mb-6">Due profili. Qui il Master cambia nomi, colori e password. Se il Master modifica il profilo della Schiava, lei non perde punti; se lo cambia lei dopo la prima impostazione, costa 3 punti.</p>
+<div id="accounts-list" class="space-y-4 mb-6"></div>
+<div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
+</div>
+<div id="admin-settings" class="admin-section hidden">
+<h2 class="font-display text-2xl t-blood mb-6">Preferenze</h2>
+<div class="space-y-6">
+<div class="card p-5"><h3 class="font-medium mb-3">Tema</h3><div class="flex gap-3"><button data-theme-btn="dark" onclick="setTheme('dark')" class="btn btn-ghost btn-sm">Dark</button><button data-theme-btn="light" onclick="setTheme('light')" class="btn btn-ghost btn-sm">Light</button></div></div>
+<div class="card p-5"><h3 class="font-medium mb-1">Chat</h3><p class="text-xs t-faint mb-3">Eventi in chat.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema</span></label></div>
+<div class="card p-5"><h3 class="font-medium mb-1">Condivisione</h3><p class="text-xs t-faint mb-3">Telegram.</p><input id="set-telegram-link" placeholder="https://t.me/..." class="input mb-4" /><label class="label block mb-2">Template</label><textarea id="set-share-template" rows="8" class="input mb-2" style="font-size:.8rem;line-height:1.55"></textarea><div id="share-tokens" class="flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3 flex-wrap"><button onclick="saveShareSettings()" class="btn btn-primary btn-sm">Salva</button><button onclick="previewShare()" class="btn btn-brass btn-sm">Anteprima</button><button onclick="resetShareTemplate()" class="btn btn-ghost btn-sm">Ripristina</button></div></div>
+<div class="card p-5"><h3 class="font-medium mb-3">Esporta / Importa</h3><div class="flex gap-3 flex-wrap"><button onclick="exportData()" class="btn btn-ghost btn-sm">↓ Esporta</button><label class="btn btn-ghost btn-sm cursor-pointer">↑ Importa<input type="file" accept=".json" class="hidden" onchange="importData(event)" /></label><button onclick="exportChat()" class="btn btn-ghost btn-sm">↓ Chat</button><button onclick="exportHistory()" class="btn btn-ghost btn-sm">↓ Storico</button></div></div>
+</div>
+</div>
+<div id="admin-danger" class="admin-section hidden"><h2 class="font-display text-2xl t-blood mb-6">Danger Zone</h2><div class="card danger-card p-6"><p class="t-muted mb-4">Cancella stanza.</p><button onclick="deleteCurrentRoom()" class="btn btn-primary">Elimina stanza</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- SAFEWORD -->
 <div id="pause-overlay" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4" style="background:rgba(7,12,10,.96)">
 <div class="text-center max-w-sm w-full">
 <div class="breath mx-auto mb-8 w-24 h-24 rounded-full flex items-center justify-center" style="border:2px solid rgba(158,201,184,.5)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9ec9b8" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></div>
@@ -629,7 +620,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getDatabase, ref, set, update, onValue, push, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+import { getDatabase, ref, set, update, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
 const firebaseConfig = {
 apiKey: "AIzaSyBudoKHGcu91unZX6x_17JuU2gjG3YsB2U",
@@ -642,25 +633,13 @@ appId: "1:204588296675:web:4fbe3f9fa11c51952f58d6"
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const fbAuth = getAuth(app);
 const db = getDatabase(app);
 
-// STATE
-let currentGameId = null;
-let currentUserRole = null;
-let data = null;
-let dbUnsubscribe = null;
-let chatQuery="", chatFilter="all", chatSort="asc", replyTarget=null;
-let historyQuery="", historyFilter="all", historySort="recent";
-let selectedToys = {"": new Set(), "m-": new Set()};
-let slaveColorDraft = "#c9a962";
-let drawTimers={}, drawnActions={};
-let isRegistering = false;
-
-const DEFAULT_COLORS = { master:"#c1121f", slave:"#c9a962" };
-const COLOR_PRESETS = ["#c1121f","#e5383b","#7f0d16","#ff3d81","#c9a962","#e6cf9a","#ff9f1c","#8a6d3b","#4ade80","#2f6f5e","#9ec9b8","#2aabee","#7c5cff","#a1a1aa"];
 const SHARE_TEMPLATE = `⛓ {gioco} · {stato}\n{schiava} — schiava di {master}\n\n{azione}\nCategoria: {categoria} · {punti} pt{toy}{nota}\n{scadenza}\n{data}`;
 const SHARE_TOKENS = ["gioco","schiava","master","stato","azione","categoria","punti","bonus","toy","scadenza","nota","data"];
+const DEFAULT_COLORS = { master:"#c1121f", slave:"#c9a962" };
+const COLOR_PRESETS = ["#c1121f","#e5383b","#7f0d16","#ff3d81","#c9a962","#e6cf9a","#ff9f1c","#8a6d3b","#4ade80","#2f6f5e","#9ec9b8","#2aabee","#7c5cff","#a1a1aa"];
 
 const defaultData = {
 masterName:"Master", slaveName:"Schiava",
@@ -678,25 +657,25 @@ onboarding:[
 { id:103, kind:"task", description:"Metti in ordine una stanza della casa", points:8, status:"pending", required:false }
 ],
 toys:[
-{ id:1, name:"Collare", points:20 }, { id:2, name:"Mascherina", points:25 },
-{ id:3, name:"Manette", points:30 }, { id:4, name:"Corda", points:45 },
-{ id:5, name:"Paddle", points:40 }, { id:6, name:"Frustino", points:50 },
+{ id:1, name:"Collare", points:20 }, { id:2, name:"Mascherina / Blindfold", points:25 },
+{ id:3, name:"Manette", points:30 }, { id:4, name:"Corda (shibari soft)", points:45 },
+{ id:5, name:"Paddle", points:40 }, { id:6, name:"Frustino / Crop", points:50 },
 { id:7, name:"Mollette", points:55 }, { id:8, name:"Plug piccolo", points:45 },
-{ id:9, name:"Vibratore", points:60 }, { id:10, name:"Bacchetta", points:75 }
+{ id:9, name:"Vibratore", points:60 }, { id:10, name:"Bacchetta / Wand", points:75 }
 ],
 categories:[
-{ id:1, name:"Messaggio / Testo soft", basePoints:15, template:"Invia un messaggio soft" },
-{ id:2, name:"Messaggio / Testo esplicito", basePoints:35, template:"Invia un messaggio esplicito" },
-{ id:3, name:"Fantasia con amica", basePoints:50, template:"Scrivi una fantasia con {amica}" },
-{ id:4, name:"Azione in casa (soft)", basePoints:30, template:"Esegui un'azione soft" },
-{ id:5, name:"Azione in casa (media)", basePoints:50, template:"Esegui un'azione media" },
-{ id:6, name:"Azione in casa (intensa)", basePoints:85, template:"Esegui un'azione intensa con {toy}" },
+{ id:1, name:"Messaggio / Testo soft", basePoints:15, template:"Invia un messaggio soft al Master" },
+{ id:2, name:"Messaggio / Testo esplicito", basePoints:35, template:"Invia un messaggio esplicito al Master" },
+{ id:3, name:"Fantasia con nome di un'amica", basePoints:50, template:"Scrivi una fantasia con {amica}" },
+{ id:4, name:"Azione in casa (soft)", basePoints:30, template:"Esegui un'azione soft in casa" },
+{ id:5, name:"Azione in casa (media)", basePoints:50, template:"Esegui un'azione media in casa" },
+{ id:6, name:"Azione in casa (intensa)", basePoints:85, template:"Esegui un'azione intensa in casa con {toy}" },
 { id:7, name:"Esibizionismo leggero", basePoints:65, template:"Prova di esibizionismo leggero" },
 { id:8, name:"Esibizionismo medio", basePoints:110, template:"Prova di esibizionismo medio" },
 { id:9, name:"Esibizionismo spinto", basePoints:170, template:"Prova di esibizionismo spinto" },
-{ id:10, name:"Iniziativa spontanea", basePoints:60, template:"Prendi un'iniziativa a sorpresa" },
-{ id:11, name:"Obbedienza verbale", basePoints:45, template:"Prova di obbedienza verbale" },
-{ id:12, name:"Compito speciale", basePoints:100, template:"Compito speciale con {toy}"}
+{ id:10, name:"Iniziativa spontanea", basePoints:60, template:"Prendi un'iniziativa spontanea a sorpresa" },
+{ id:11, name:"Umiliazione / Obbedienza verbale", basePoints:45, template:"Prova di obbedienza verbale" },
+{ id:12, name:"Compito speciale / Personalizzato", basePoints:100, template:"Compito speciale con {toy}: il Master deciderà i dettagli" }
 ],
 ranks:[
 { level:1, name:"Novizia", points:0 }, { level:2, name:"Schiava principiante", points:500 },
@@ -706,6 +685,19 @@ ranks:[
 ],
 pending:[], history:[]
 };
+
+// STATE
+let currentGameId = null;
+let currentUserRole = null;
+let data = null;
+let dbUnsubscribe = null;
+let chatQuery="", chatFilter="all", chatSort="asc", chatReturnTo="main", replyTarget=null;
+let historyQuery="", historyFilter="all", historySort="recent", historyReturnTo="main";
+let selectedToys = {"": new Set(), "m-": new Set()};
+let slaveColorDraft = DEFAULT_COLORS.slave;
+let drawTimers={}, drawnActions={};
+let isRegistering = false;
+let view = "main";
 
 // HELPERS
 const $ = id => document.getElementById(id);
@@ -718,13 +710,28 @@ const tint = (c,pct,base) => `color-mix(in srgb, ${c} ${pct}%, ${base})`;
 const nameOf = r => r === "master" ? data.masterName : r === "slave" ? data.slaveName : "Sistema";
 const initialOf = r => (nameOf(r) || "?").trim().charAt(0).toUpperCase();
 const senderColor = s => (s === "master" || s === "slave") ? accountColor(s) : "var(--faint)";
+const nameAction = () => data.onboarding.find(a => a.kind === "name");
+const passAction = () => data.onboarding.find(a => a.kind === "password");
 const fmtDate = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
 const fmtDateTime = ts => new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const fmtTime = ts => new Date(ts).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+function dayLabel(ts){ const d=new Date(ts),t=new Date(),y=new Date(Date.now()-86400000); if(d.toDateString()===t.toDateString())return"Oggi"; if(d.toDateString()===y.toDateString())return"Ieri"; return d.toLocaleDateString("it-IT",{day:"2-digit",month:"long",year:"numeric"}); }
 
 function generateRoomCode() { return Math.random().toString(36).substring(2, 8).toUpperCase(); }
 function swatchHtml(handler, current){ return COLOR_PRESETS.map(c=>`<button type="button" data-color="${c}" onclick="${handler}('${c}')" class="swatch ${c.toLowerCase()===String(current).toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join(""); }
 function markSwatches(id,color){ const box=$(id); if(!box)return; [...box.children].forEach(b=>b.classList.toggle("swatch-on", b.dataset.color===String(color).toLowerCase())); }
+function obStats(){ return { total:data.onboarding.length, completed:data.onboarding.filter(a=>a.status==="completed").length, refused:data.onboarding.filter(a=>a.status==="refused").length, pending:data.onboarding.filter(a=>a.status==="pending").length }; }
+function resolveTags(text){ const toys=[]; const out=String(text).replace(/\{amica\}/gi,()=>pick(data.friends)||"{amica}").replace(/\{toy\}/gi,()=>{const t=pick(data.toys); if(!t)return"{toy}"; if(!toys.some(x=>x.id===t.id))toys.push({id:t.id,name:t.name,points:t.points}); return t.name;}); return {text:out,toys}; }
+function mergeToys(...lists){ const out=[]; lists.flat().forEach(t=>{if(t&&!out.some(x=>x.id===t.id))out.push({id:t.id,name:t.name,points:t.points});}); return out; }
+function toyBonus(a){ return (a.toys||[]).filter(t=>(a.usedToys||[]).includes(t.id)).reduce((s,t)=>s+t.points,0); }
+function romanize(n){ const map=[[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for(const [v,sym] of map){while(n>=v){s+=sym;n-=v;}} return s||'I'; }
+function timeLeft(ms){ const m=Math.max(1,Math.ceil(ms/60000)); if(m<60)return m+" min"; return Math.floor(m/60)+" h "+(m%60)+" min"; }
+function setVal(id,v){ const el=$(id); if(el&&document.activeElement!==el)el.value=v; }
+function insertAtCursor(el,str){ const s=el.selectionStart??el.value.length,e=el.selectionEnd??s; el.value=el.value.slice(0,s)+str+el.value.slice(e); el.focus(); el.selectionStart=el.selectionEnd=s+str.length; }
+function autoGrow(el){ el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,120)+"px"; }
+async function copyText(t){ try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;} }catch(e){} try{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e){return false;} }
+function openExternal(url){ const w=window.open(url,"_blank"); if(w){try{w.opener=null;}catch(e){} return true;} return false; }
+function download(name,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
 
 function toast(msg, type="info", actionLabel=null, actionFn=null){
 const icons={ ok:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>', err:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blood-bright)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>', info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>' };
@@ -733,18 +740,12 @@ if(actionLabel&&actionFn){ const b=document.createElement("button"); b.className
 $("toasts").appendChild(div); setTimeout(()=>div.classList.add("hide"),actionLabel?5200:2600); setTimeout(()=>div.remove(),actionLabel?5600:3000);
 }
 function shake(id){ const el=$(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
-function autoGrow(el){ el.style.height="auto"; el.style.height=Math.min(el.scrollHeight,120)+"px"; }
-async function copyText(t){ try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;} }catch(e){} try{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e){return false;} }
-function download(name,content,mime){ const blob=new Blob([content],{type:mime}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
 
 // DB SYNC
 async function saveData() {
 if (!currentGameId || !data) return;
-try {
-await set(ref(db, 'games/' + currentGameId), data);
-} catch (e) {
-toast("Errore salvataggio: " + e.message, "err");
-}
+try { await set(ref(db, 'games/' + currentGameId), data); }
+catch (e) { toast("Errore salvataggio: " + e.message, "err"); }
 }
 
 function connectToGame(gameId, role) {
@@ -770,6 +771,23 @@ showSlaveJoin();
 return;
 }
 data = snapshot.val();
+// Migrate data structure
+if (!Array.isArray(data.onboarding)) data.onboarding = defaultData.onboarding;
+if (!Array.isArray(data.toys)) data.toys = defaultData.toys;
+if (!Array.isArray(data.categories)) data.categories = defaultData.categories;
+if (!Array.isArray(data.ranks)) data.ranks = defaultData.ranks;
+if (!Array.isArray(data.pending)) data.pending = [];
+if (!Array.isArray(data.history)) data.history = [];
+if (!Array.isArray(data.friends)) data.friends = [];
+if (!Array.isArray(data.chat)) data.chat = [];
+if (!data.accounts) data.accounts = defaultData.accounts;
+if (!data.accounts.master) data.accounts.master = {pass:"",set:false,color:DEFAULT_COLORS.master};
+if (!data.accounts.slave) data.accounts.slave = {pass:"",set:false,color:DEFAULT_COLORS.slave};
+if (typeof data.unlocked !== "boolean") data.unlocked = false;
+if (typeof data.nameSet !== "boolean") data.nameSet = false;
+if (typeof data.paused !== "boolean") data.paused = false;
+if (typeof data.chatSystem !== "boolean") data.chatSystem = true;
+
 applyTheme();
 renderAll();
 }, (error) => {
@@ -794,9 +812,9 @@ if (!email || !pass) { $("auth-error-text").textContent="Compila campi"; $("auth
 $("auth-submit-btn").disabled = true;
 try {
 if (isRegistering) {
-await createUserWithEmailAndPassword(auth, email, pass);
+await createUserWithEmailAndPassword(fbAuth, email, pass);
 } else {
-await signInWithEmailAndPassword(auth, email, pass);
+await signInWithEmailAndPassword(fbAuth, email, pass);
 }
 } catch (error) {
 $("auth-error-text").textContent = error.message.replace("Firebase:", "").trim();
@@ -808,14 +826,14 @@ $("auth-submit-btn").disabled = false;
 
 window.doLogout = async () => {
 if (currentUserRole === 'slave') localStorage.removeItem('ms_slave_gameId');
-await signOut(auth);
+await signOut(fbAuth);
 currentGameId = null;
 currentUserRole = null;
 if (dbUnsubscribe) dbUnsubscribe();
 showMasterAuth();
 };
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(fbAuth, (user) => {
 if (user) {
 showRoomsList(user.uid);
 } else {
@@ -865,10 +883,11 @@ list.appendChild(div);
 }
 
 window.createRoom = async () => {
-const user = auth.currentUser;
+const user = fbAuth.currentUser;
 if (!user) return;
 const code = generateRoomCode();
-const newRoomData = { ...defaultData, createdAt: Date.now() };
+const newRoomData = JSON.parse(JSON.stringify(defaultData));
+newRoomData.createdAt = Date.now();
 try {
 await set(ref(db, 'games/' + code), newRoomData);
 await update(ref(db, 'users/' + user.uid + '/rooms/' + code), { createdAt: Date.now() });
@@ -892,7 +911,7 @@ toast("Errore: " + e.message, "err");
 
 window.deleteCurrentRoom = async () => {
 if (!confirm("Eliminare stanza?")) return;
-const user = auth.currentUser;
+const user = fbAuth.currentUser;
 try {
 await remove(ref(db, 'games/' + currentGameId));
 if (user) await remove(ref(db, 'users/' + user.uid + '/rooms/' + currentGameId));
@@ -1025,36 +1044,45 @@ container.appendChild(div);
 }
 
 function renderOnboardingCard() {
+const stats = obStats(), locked = !data.unlocked;
 const pending = data.onboarding.filter(a => a.status === "pending");
-$("lock-gate").classList.toggle("hidden", data.unlocked);
-$("action-bar").classList.toggle("hidden", !data.unlocked);
-$("pending-section").classList.toggle("hidden", !data.unlocked);
-$("onboarding-section").classList.toggle("hidden", pending.length === 0 || data.unlocked);
-if (!data.unlocked && pending.length > 0) {
-$("ob-title").textContent = "Iniziazione";
-$("ob-sub").textContent = "Completa l'azione.";
-$("gate-progress").textContent = "0 di 1";
+$("lock-gate").classList.toggle("hidden", !locked);
+$("action-bar").classList.toggle("hidden", locked);
+$("pending-section").classList.toggle("hidden", locked);
+$("onboarding-section").classList.toggle("hidden", pending.length === 0);
+$("ob-title").textContent = locked ? "Iniziazione" : "Azioni iniziali";
+$("ob-sub").textContent = locked ? "Completa almeno una azione per sbloccare tutto il gioco." : "Le prime azioni del percorso: completale per guadagnare punti.";
+$("ob-stats").innerHTML = `<span class="chip chip-ok num">${stats.completed} completate</span><span class="chip num">${stats.refused} rifiutate</span><span class="chip chip-brass num">${stats.pending} in attesa</span>`;
+if (locked) $("gate-progress").textContent = stats.completed + " di " + stats.total + " completate · ne basta una";
 $("onboarding-list-card").innerHTML = pending.map(a => {
-return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip chip-brass">Obbligatoria</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3"><button onclick="startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">Completa</button></div></div>`;
+const sys = a.kind !== "task";
+let actions;
+if (sys) {
+actions = currentUserRole === "slave" ? `<button onclick="startSystemAction('${a.kind}')" class="btn btn-primary btn-sm flex-1">${a.kind === "name" ? "Imposta nome e colore" : "Imposta la password"}</button>` : `<button onclick="switchToSlave()" class="btn btn-brass btn-sm flex-1">Passa alla Schiava</button>`;
+} else {
+actions = `<button onclick="completeOnboarding('${a.id}')" class="btn btn-ok btn-sm flex-1">Completata</button>` + (a.required ? "" : `<button onclick="refuseOnboarding('${a.id}')" class="btn btn-refuse btn-sm flex-1">Rifiuta · −2</button>`);
+}
+return `<div class="card ob-card p-5"><div class="flex justify-between items-start gap-3 mb-3"><span class="chip ${a.required ? "chip-brass" : ""}">${a.required ? "Obbligatoria" : "Facoltativa"}</span><span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points} pt</span></div><p class="mb-4 text-[15px] leading-relaxed">${esc(a.description)}</p><div class="flex gap-3">${actions}</div></div>`;
 }).join("");
 }
+
+function pushSystem(text) {
+if (data.chatSystem) {
+data.chat.push({ id: crypto.randomUUID(), sender: "system", text: String(text), date: Date.now(), kind: "text" });
+if (data.chat.length > 600) data.chat = data.chat.slice(-600);
+}
 }
 
-function romanize(n) {
-const map = [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
-let s = ''; for (const [v,sym] of map) { while (n >= v) { s += sym; n -= v; } }
-return s || 'I';
+function applyPoints(delta) {
+const before = getCurrentRank();
+data.points += delta;
+const after = getCurrentRank();
+if (after.points > before.points) toast("Nuovo grado: " + after.name, "ok");
 }
-function timeLeft(ms) {
-const m = Math.max(1, Math.ceil(ms / 60000));
-if (m < 60) return m + " min";
-return Math.floor(m / 60) + " h " + (m % 60) + " min";
-}
-function toyBonus(a) { return (a.toys || []).filter(t => (a.usedToys || []).includes(t.id)).reduce((s, t) => s + t.points, 0); }
 
 window.startSystemAction = (kind) => {
-if (currentUserRole !== "slave") { toast("Solo la Schiava", "info"); return; }
-if (kind === "name") openNameModal();
+if (currentUserRole !== "slave") { toast("Questa azione la completa la Schiava", "info"); return; }
+if (kind === "name") openNameModal(); else openPasswordModal("slave");
 };
 
 window.updateSlavePreview = () => {
@@ -1069,12 +1097,13 @@ markSwatches("slave-swatches", col);
 window.pickSlaveColor = (c) => { slaveColorDraft = c; $("slave-color").value = c; window.updateSlavePreview(); };
 
 window.openNameModal = () => {
-if (currentUserRole !== "slave") return;
+if (currentUserRole !== "slave") { toast("Solo la Schiava", "info"); return; }
+const na = nameAction();
 slaveColorDraft = accountColor("slave");
 $("name-input").value = data.slaveName;
 $("slave-color").value = slaveColorDraft;
 $("slave-swatches").innerHTML = swatchHtml("pickSlaveColor", slaveColorDraft);
-$("name-hint").textContent = !data.nameSet ? "Prima impostazione." : "Puoi cambiare.";
+$("name-hint").textContent = !data.nameSet ? "Prima impostazione: scegli nome e colore." : "Puoi cambiare nome, colore o entrambi.";
 $("name-cost-warning").classList.toggle("hidden", data.nameSet);
 window.updateSlavePreview();
 $("name-modal").classList.remove("hidden");
@@ -1083,10 +1112,10 @@ setTimeout(() => { $("name-input").focus(); $("name-input").select(); }, 30);
 window.closeNameModal = () => { $("name-modal").classList.add("hidden"); };
 
 window.confirmSlaveName = async () => {
-if (currentUserRole !== "slave") return;
+if (currentUserRole !== "slave") { window.closeNameModal(); return; }
 const val = $("name-input").value.trim();
 const col = validHex(slaveColorDraft) ? slaveColorDraft : accountColor("slave");
-if (!val) { toast("Inserisci nome", "err"); shake("name-card"); return; }
+if (!val) { toast("Inserisci un nome", "err"); shake("name-card"); return; }
 const first = !data.nameSet;
 const nameChanged = val !== data.slaveName;
 const colorChanged = col.toLowerCase() !== accountColor("slave").toLowerCase();
@@ -1096,7 +1125,7 @@ data.slaveName = val;
 data.accounts.slave.color = col;
 window.closeNameModal();
 if (first) {
-const na = data.onboarding.find(a => a.kind === "name");
+const na = nameAction();
 if (na && na.status === "pending") completeOnboarding(na.id);
 else {
 data.nameSet = true;
@@ -1107,7 +1136,7 @@ toast("Profilo impostato: " + val, "ok");
 } else {
 applyPoints(-3);
 const what = nameChanged && colorChanged ? "nome e colore" : nameChanged ? "nome" : "colore";
-const desc = nameChanged ? `Cambio ${what}: ${prev} → ${val}${colorChanged ? " · " + prevCol.toUpperCase() + " → " + col.toUpperCase() : ""}` : `Cambio colore account: ${prevCol.toUpperCase()} → ${col.toUpperCase()}`;
+const desc = nameChanged ? `Cambio ${what}: ${prev} → ${val}${colorChanged ? " · " + prevCol.toUpperCase() + " → " + col.toUpperCase() : ""}` : `Cambio colore: ${prevCol.toUpperCase()} → ${col.toUpperCase()}`;
 data.history.unshift({ id: crypto.randomUUID(), description: desc, pointsChange: -3, status: "Modifica", category: "Profilo", date: Date.now(), originalPoints: 3, basePoints: 0, toyBonus: 0, toyNames: [], toyIds: [] });
 pushSystem("✎ " + val + " ha cambiato " + what + " · −3 punti");
 await saveData();
@@ -1131,6 +1160,93 @@ if (wasLocked) toast("+" + a.points + " punti · gioco sbloccato", "ok");
 else toast("+" + a.points + " punti · azione iniziale completata", "ok");
 }
 
+function refuseOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a || a.status !== "pending") return;
+if (a.required) { toast("Questa azione è obbligatoria", "err"); return; }
+a.status = "refused";
+applyPoints(-2);
+data.history.unshift({ id: crypto.randomUUID(), description: a.description, category: "Azione iniziale", pointsChange: -2, status: "Rifiutata", date: Date.now(), originalPoints: 2, basePoints: 0, toyBonus: 0, toyNames: [], toyIds: [], onboardingId: a.id });
+pushSystem("✕ " + data.slaveName + " ha rifiutato «" + a.description + "» · −2 pt");
+saveData();
+toast("Azione iniziale rifiutata · −2 punti", "err");
+}
+
+function toggleRequired(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+a.required = !a.required;
+saveData();
+toast(a.required ? "Ora è obbligatoria" : "Ora è facoltativa", "info");
+}
+
+function reopenOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+a.status = "pending";
+if (a.kind === "name") data.nameSet = false;
+saveData();
+toast("Azione riportata in attesa", "info");
+}
+
+function restartOnboarding() {
+if (!confirm("Riavviare l'iniziazione?")) return;
+data.onboarding.forEach(a => a.status = "pending");
+data.unlocked = false;
+data.nameSet = false;
+pushSystem("↺ Iniziazione riavviata.");
+saveData();
+toast("Iniziazione riavviata", "info");
+}
+
+function editOnboarding(id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (!a) return;
+$("edit-ob-id").value = a.id;
+$("new-ob-desc").value = a.description;
+$("new-ob-points").value = a.points;
+$("new-ob-required").checked = !!a.required;
+$("new-ob-desc").focus();
+}
+
+function resetOnboardingForm() {
+$("edit-ob-id").value = "";
+$("new-ob-desc").value = "";
+$("new-ob-points").value = "";
+$("new-ob-required").checked = false;
+}
+
+function saveOnboarding() {
+const id = $("edit-ob-id").value;
+const desc = $("new-ob-desc").value.trim();
+const pts = parseInt($("new-ob-points").value);
+const req = $("new-ob-required").checked;
+if (!desc) { toast("Inserisci una descrizione", "err"); return; }
+if (isNaN(pts)) { toast("Inserisci i punti", "err"); return; }
+if (id) {
+const a = data.onboarding.find(x => String(x.id) === String(id));
+if (a) { a.description = desc; a.points = pts; a.required = req; }
+} else {
+if (data.onboarding.length >= 5) { toast("Massimo 5 azioni iniziali", "err"); return; }
+data.onboarding.push({ id: Date.now(), kind: "task", description: desc, points: pts, status: "pending", required: req });
+}
+resetOnboardingForm();
+saveData();
+toast("Azione iniziale salvata", "ok");
+}
+
+function deleteOnboarding(id) {
+const idx = data.onboarding.findIndex(x => String(x.id) === String(id));
+if (idx === -1) return;
+if (data.onboarding[idx].kind !== "task") { toast("Le azioni di sistema non si possono eliminare", "err"); return; }
+const [removed] = data.onboarding.splice(idx, 1);
+saveData();
+toast("Azione iniziale eliminata", "info", "Ripristina", () => {
+data.onboarding.splice(Math.min(idx, data.onboarding.length), 0, removed);
+saveData();
+});
+}
+
 window.completeAction = async (id) => {
 const idx = data.pending.findIndex(a => a.id === id);
 if (idx === -1) return;
@@ -1139,10 +1255,10 @@ const bonus = toyBonus(action), total = action.points + bonus;
 const usedToys = (action.toys || []).filter(t => (action.usedToys || []).includes(t.id));
 applyPoints(total);
 data.history.unshift({ id: crypto.randomUUID(), description: action.description, category: action.category, pointsChange: total, status: "Completata", date: Date.now(), originalPoints: total, basePoints: action.points, toyBonus: bonus, toyNames: usedToys.map(t => t.name), toyIds: usedToys.map(t => t.id) });
-pushSystem("✦ " + data.slaveName + " ha completato «" + action.description + "» · +" + total + " pt" + (bonus ? " (toy +" + bonus + ")" : ""));
+pushSystem("✦ " + data.slaveName + " ha completato «" + action.description + "» · +" + total + " pt");
 data.pending.splice(idx, 1);
 await saveData();
-toast("+" + total + " punti" + (bonus ? " (toy +" + bonus + ")" : ""), "ok");
+toast("+" + total + " punti", "ok");
 };
 
 window.refuseAction = async (id) => {
@@ -1168,8 +1284,9 @@ await saveData();
 
 // CHAT
 window.sendChatMessage = async () => {
+if (!currentUserRole) { toast("Accedi per scrivere", "err"); return; }
 const ta = $("chat-input"), text = ta.value.trim();
-if (!text) { toast("Scrivi messaggio", "err"); return; }
+if (!text) { toast("Scrivi un messaggio", "err"); return; }
 const extra = replyTarget ? { replyToId: replyTarget.id, replyTo: { sender: replyTarget.sender, text: replyTarget.text } } : {};
 data.chat.push({ id: crypto.randomUUID(), sender: currentUserRole, text: text, date: Date.now(), kind: "text", ...extra });
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
@@ -1221,7 +1338,7 @@ list.forEach(m => {
 const key = new Date(m.date).toDateString();
 if (key !== lastDay) {
 lastDay = key;
-html += `<div class="day-sep"><span>${esc(new Date(m.date).toLocaleDateString("it-IT", {day:"2-digit",month:"long",year:"numeric"}))}</span></div>`;
+html += `<div class="day-sep"><span>${esc(dayLabel(m.date))}</span></div>`;
 }
 const rc = counts[m.id] || 0;
 const repliesChip = rc ? `<button onclick="jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs">↩ ${rc}</button>` : "";
@@ -1280,7 +1397,7 @@ toast("Eliminato", "info");
 window.setChatFilter = (f) => { chatFilter = f; renderChat(); };
 window.openChat = (from) => {
 if (!currentUserRole) return;
-chatReturnTo = from || "main";
+chatReturnTo = from || view;
 $("main-view").classList.add("hidden");
 $("admin-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
@@ -1310,7 +1427,7 @@ b.textContent = n > 9 ? "9+" : String(n);
 b.classList.toggle("hidden", n === 0);
 });
 }
-function exportChat() {
+window.exportChat = () => {
 if (!data.chat.length) { toast("Nessun messaggio", "err"); return; }
 const lines = [`M&S Game — chat tra ${data.masterName} e ${data.slaveName}`, `Esportata il ${fmtDateTime(Date.now())}`, ""];
 data.chat.forEach(m => {
@@ -1320,16 +1437,16 @@ if (m.replyTo) lines.push(`    ↳ in risposta a ${nameOf(m.replyTo.sender)}: ${
 });
 download("ms-game-chat.txt", lines.join("\n"), "text/plain;charset=utf-8");
 toast("Esportata", "ok");
-}
-function clearChat() {
+};
+window.clearChat = () => {
 if (!data.chat.length) { toast("Già vuota", "info"); return; }
 if (!confirm("Svuotare?")) return;
 const backup = data.chat.slice();
 data.chat = [];
 cancelReply();
 saveData();
-toast("Svuotata", "info");
-}
+toast("Svuotata", "info", "Ripristina", () => { data.chat = backup; saveData(); });
+};
 window.toggleChatSystem = async (on) => {
 data.chatSystem = !!on;
 await saveData();
@@ -1339,16 +1456,13 @@ toast(on ? "Attivi" : "Disattivati", "info");
 // HISTORY
 window.openHistory = (from) => {
 if (!currentUserRole) return;
-historyReturnTo = from || "main";
+historyReturnTo = from || view;
 $("main-view").classList.add("hidden");
 $("admin-view").classList.add("hidden");
 $("chat-view").classList.add("hidden");
 $("history-view").classList.remove("hidden");
 renderAll();
-requestAnimationFrame(() => {
-const b = $("history-scroll");
-if (b) b.scrollTop = 0;
-});
+requestAnimationFrame(() => { const b = $("history-scroll"); if (b) b.scrollTop = 0; });
 };
 window.closeHistory = () => {
 let t = historyReturnTo || "main";
@@ -1398,7 +1512,7 @@ ${h.category ? `<span class="chip">${esc(h.category)}</span>` : ""}
 <div class="text-right shrink-0">
 <p class="num text-lg font-semibold ${positive ? "t-ok" : "t-blood"}">${positive ? "+" : ""}${h.pointsChange}</p>
 <div class="msg-actions justify-end mt-1">
-<button onclick="cancelHistory('${h.id}')" class="icon-btn icon-btn-xs" title="Annulla">↩</button>
+<button onclick="cancelHistory('${h.id}')" class="icon-btn icon-btn-xs">↩</button>
 </div>
 </div>
 </div>`;
@@ -1417,11 +1531,20 @@ window.cancelHistory = async (id) => {
 const idx = data.history.findIndex(h => h.id === id);
 if (idx === -1) return;
 const h = data.history[idx];
+const ob = h.onboardingId != null ? data.onboarding.find(x => String(x.id) === String(h.onboardingId)) : null;
+const obPrev = ob ? ob.status : null;
+const namePrev = data.nameSet;
 applyPoints(-h.pointsChange);
+if (ob) { ob.status = "pending"; if (ob.kind === "name") data.nameSet = false; }
 data.history.splice(idx, 1);
 pushSystem("↺ Voce annullata: «" + h.description + "»");
 await saveData();
-toast("Annullata", "info");
+toast("Annullata", "info", "Ripristina", () => {
+data.history.splice(Math.min(idx, data.history.length), 0, h);
+applyPoints(h.pointsChange);
+if (ob) { ob.status = obPrev; if (ob.kind === "name") data.nameSet = namePrev; }
+saveData();
+});
 };
 window.exportHistory = () => {
 if (!data.history.length) { toast("Nessuna voce", "err"); return; }
@@ -1451,7 +1574,7 @@ window.showAdminSection = (name) => {
 document.querySelectorAll(".admin-section").forEach(el => el.classList.add("hidden"));
 $("admin-" + name).classList.remove("hidden");
 document.querySelectorAll(".admin-nav").forEach(b => b.classList.toggle("active", b.dataset.section === name));
-if (name === 'rooms' && auth.currentUser) showRoomsList(auth.currentUser.uid);
+if (name === 'rooms' && fbAuth.currentUser) showRoomsList(fbAuth.currentUser.uid);
 };
 
 function renderAdmin() {
@@ -1532,7 +1655,6 @@ ${expired ? '<span class="chip chip-blood">Scaduta</span>' : a.expiresAt ? `<spa
 ${a.documented ? `<span class="chip chip-ok">✓ Documentata</span>` : ""}
 </div>
 <p class="text-[15px]">${esc(a.description)}</p>
-${a.documented && a.proofNote ? `<p class="text-xs t-brass mt-1">Nota: ${esc(a.proofNote)}</p>` : ""}
 ${toys.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${toys.map(t => `<span class="chip chip-toy ${(a.usedToys || []).includes(t.id) ? "chip-on" : ""}">${esc(t.name)} +${t.points}</span>`).join("")}</div>` : ""}
 <p class="t-brass text-sm mt-2 num font-medium">${a.points} punti${bonus ? ` · +${bonus} toy` : ""}</p>
 </div>
@@ -1544,35 +1666,65 @@ ${toys.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${toys.map(t => `<span
 }).join("") || "<p class='t-faint text-sm italic'>Nessuna azione</p>";
 }
 
-function renderOnboardingAdmin(){
-const onboardingData = data.config?.onboarding || data.onboarding || [];
-const onboardingArray = Array.isArray(onboardingData) ? onboardingData : Object.values(onboardingData);
-const stats = { total: onboardingArray.length, completed: onboardingArray.filter(a => a.status === "completed").length, refused: onboardingArray.filter(a => a.status === "refused").length, pending: onboardingArray.filter(a => a.status === "pending").length };
-const unlocked = data.state?.unlocked ?? data.unlocked;
-$("ob-admin-status").innerHTML = unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
-$("ob-count").textContent = onboardingArray.length + "/5";
-$("onboarding-list").innerHTML = onboardingArray.map(a => {
+function renderOnboardingAdmin() {
+const stats = obStats();
+$("ob-admin-status").innerHTML = data.unlocked ? `<p class="text-sm t-ok">Sbloccato · ${stats.completed}/${stats.total}</p><span class="chip chip-ok">Sbloccato</span>` : `<p class="text-sm t-brass">Sigillato</p><span class="chip chip-brass num">${stats.completed}/${stats.total}</span>`;
+$("ob-count").textContent = data.onboarding.length + "/5";
+$("onboarding-list").innerHTML = data.onboarding.map(a => {
 const sys = a.kind !== "task";
 const chip = a.status === "completed" ? '<span class="chip chip-ok">Completata</span>' : a.status === "refused" ? '<span class="chip chip-blood">Rifiutata</span>' : '<span class="chip">In attesa</span>';
-return `<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3"><div class="min-w-0"><p class="truncate">${esc(a.description)} <span class="t-brass text-sm num font-medium">+${a.points}</span></p><div class="flex items-center gap-2 mt-1 flex-wrap">${chip}<button onclick="toggleRequired('${a.id}')" class="chip ${a.required ? "chip-brass" : ""}" title="Cambia">${a.required ? "Obbligatoria" : "Facoltativa"}</button>${sys ? '<span class="chip">Sistema</span>' : ""}</div></div><div class="flex gap-3 shrink-0 items-center">${a.status !== "pending" ? `<button onclick="reopenOnboarding('${a.id}')" class="link-btn">Riapri</button>` : ""}<button onclick="editOnboarding('${a.id}')" class="link-btn">Modifica</button>${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">Elimina</button>`}</div></div>`;
+return `
+<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
+<div class="min-w-0">
+<p class="truncate">${esc(a.description)} <span class="t-brass text-sm num font-medium">+${a.points}</span></p>
+<div class="flex items-center gap-2 mt-1 flex-wrap">
+${chip}
+<button onclick="toggleRequired('${a.id}')" class="chip ${a.required ? "chip-brass" : ""}" title="Cambia">${a.required ? "Obbligatoria" : "Facoltativa"}</button>
+${sys ? '<span class="chip">Sistema</span>' : ""}
+</div>
+</div>
+<div class="flex gap-3 shrink-0 items-center">
+${a.status !== "pending" ? `<button onclick="reopenOnboarding('${a.id}')" class="link-btn">Riapri</button>` : ""}
+<button onclick="editOnboarding('${a.id}')" class="link-btn">Modifica</button>
+${sys ? "" : `<button onclick="deleteOnboarding('${a.id}')" class="link-danger">Elimina</button>`}
+</div>
+</div>`;
 }).join("");
 }
 
-function renderAccountsAdmin(){
-const accountsData = data.accounts || { master: { pass: "", set: false, color: "#c1121f" }, slave: { pass: "", set: false, color: "#c9a962" } };
-const masterName = data.config?.masterName || data.masterName || "Master";
-const slaveName = data.config?.slaveName || data.slaveName || "Schiava";
+function renderAccountsAdmin() {
 const rows = [
-{ role: "master", name: masterName, desc: "Vede le Impostazioni, assegna azioni, governa il gioco." },
-{ role: "slave", name: slaveName, desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni." }
+{ role: "master", desc: "Vede le Impostazioni, assegna azioni, governa il gioco." },
+{ role: "slave", desc: "Vede card, storico e chat, cambia nome e colore, documenta le azioni." }
 ];
 $("accounts-list").innerHTML = rows.map(r => {
-const acc = accountsData[r.role] || { pass: "", set: false, color: "#c9a962" };
-const col = acc.color || "#c9a962";
-const initial = r.name.charAt(0).toUpperCase();
-return `<div class="card p-5"><div class="flex items-center gap-4 flex-wrap mb-4"><span class="avatar-ring" style="border-color:${tint(col, 55, "transparent")}"><span class="font-display text-lg" style="color:${col}">${esc(initial)}</span></span><div class="min-w-0 flex-1"><p class="font-display text-lg truncate" style="color:${col}">${esc(r.name)}</p><p class="text-xs t-faint mb-1">${r.desc}</p>${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}</div></div><label class="label block mb-2">Nome</label><input id="account-name-${r.role}" class="input mb-3" value="${esc(r.name)}" maxlength="40" /><label class="label block mb-2">Colore account</label><div class="flex items-center gap-3 flex-wrap mb-4"><input type="color" id="account-color-${r.role}" class="color-input" value="${col}" /><span class="chip num">${col.toUpperCase()}</span></div><div class="flex gap-3 flex-wrap"><button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button><button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button></div></div>`;
+const acc = data.accounts[r.role], col = accountColor(r.role);
+return `
+<div class="card p-5">
+<div class="flex items-center gap-4 flex-wrap mb-4">
+<span id="account-ring-${r.role}" class="avatar-ring" style="border-color:${tint(col, 55, "transparent")}"><span id="account-initial-${r.role}" class="font-display text-lg" style="color:${col}">${esc(initialOf(r.role))}</span></span>
+<div class="min-w-0 flex-1">
+<p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p>
+<p class="text-xs t-faint mb-1">${r.desc}</p>
+${acc.set ? '<span class="chip chip-ok">Password attiva</span>' : '<span class="chip chip-brass">Nessuna password</span>'}
+</div>
+</div>
+<label class="label block mb-2">Nome</label>
+<input id="account-name-${r.role}" class="input mb-3" value="${esc(nameOf(r.role))}" maxlength="40" oninput="previewAccountName('${r.role}',this.value)" />
+<label class="label block mb-2">Colore account</label>
+<div class="flex items-center gap-3 flex-wrap mb-4">
+<input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" />
+<span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span>
+<div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatchHtml(c => `pickAccountColor('${r.role}','${c}')`, col)}</div>
+</div>
+<div class="flex gap-3 flex-wrap">
+<button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>
+<button onclick="openPasswordModal('${r.role}')" class="btn btn-ghost btn-sm">${acc.set ? "Cambia password" : "Imposta password"}</button>
+<button onclick="deleteAccountPassword('${r.role}')" class="btn btn-refuse btn-sm" ${acc.set ? "" : "disabled"}>Elimina password</button>
+</div>
+</div>`;
 }).join("");
-$("session-info").textContent = "Stai usando l'app come " + (currentUserRole === "master" ? masterName : slaveName) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
+$("session-info").textContent = "Stai usando l'app come " + nameOf(currentUserRole) + (currentUserRole === "master" ? " (amministratore)." : " (Schiava).");
 }
 
 function previewAccountColor(role, color) {
@@ -1622,12 +1774,23 @@ if (!confirm(msg)) return;
 data.accounts[role].pass = "";
 data.accounts[role].set = false;
 if (role === "slave") {
-const pa = data.onboarding.find(a => a.kind === "password");
+const pa = passAction();
 if (pa) pa.status = "pending";
 }
 pushSystem("🔓 Il Master ha eliminato la password di " + nameOf(role) + ".");
 saveData();
 toast("Password eliminata", "info");
+}
+
+function hashPass(s) {
+let h = 0x811c9dc5, g = 0x01000193;
+const str = "ms-game::" + String(s);
+for (let i = 0; i < str.length; i++) {
+h ^= str.charCodeAt(i);
+h = Math.imul(h, 0x01000193) >>> 0;
+g = (Math.imul(g ^ str.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
+}
+return ("00000000" + h.toString(16)).slice(-8) + ("00000000" + g.toString(16)).slice(-8);
 }
 
 window.openAccountModal = () => {
@@ -1639,10 +1802,63 @@ $("account-avatar").textContent = initialOf(currentUserRole);
 $("account-name").textContent = nameOf(currentUserRole);
 $("account-name").style.color = col;
 $("account-role").textContent = currentUserRole === "master" ? "Amministratore" : "Schiava";
+$("account-pass-status").innerHTML = data.accounts[currentUserRole].set ? '<span class="t-ok">Password impostata.</span>' : '<span class="t-brass">Nessuna password.</span>';
+$("account-pass-btn").textContent = data.accounts[currentUserRole].set ? "Cambia la mia password" : "Imposta la mia password";
 $("account-modal").classList.remove("hidden");
 updateRoleUI();
 };
 window.closeAccountModal = () => { $("account-modal").classList.add("hidden"); };
+
+let passTargetRole = null;
+function openPasswordModal(role) {
+passTargetRole = role || currentUserRole;
+if (!passTargetRole) return;
+closeAccountModal();
+const acc = data.accounts[passTargetRole], pa = passAction();
+$("password-title").textContent = "Password di " + nameOf(passTargetRole);
+$("password-hint").textContent = !acc.set ? (passTargetRole === "slave" ? "Prima impostazione." : "Prima impostazione.") : "Scegli una nuova password (almeno 4 caratteri).";
+$("new-pass").value = "";
+$("confirm-pass").value = "";
+$("password-modal").classList.remove("hidden");
+setTimeout(() => { $("new-pass").focus(); }, 30);
+}
+function closePasswordModal() {
+$("password-modal").classList.add("hidden");
+passTargetRole = null;
+}
+function savePassword() {
+if (!passTargetRole) return;
+const a = $("new-pass").value, b = $("confirm-pass").value;
+if (a.length < 4) { toast("Almeno 4 caratteri", "err"); shake("password-card"); return; }
+if (a !== b) { toast("Le password non coincidono", "err"); shake("password-card"); return; }
+const role = passTargetRole, first = !data.accounts[role].set;
+data.accounts[role].pass = hashPass(a);
+data.accounts[role].set = true;
+closePasswordModal();
+if (role === "slave" && first) {
+const pa = passAction();
+if (pa && pa.status === "pending") completeOnboarding(pa.id);
+else {
+pushSystem("🔒 " + data.slaveName + " ha impostato la password.");
+saveData();
+}
+toast("Password impostata", "ok");
+} else {
+pushSystem("🔒 Password di " + nameOf(role) + " aggiornata.");
+saveData();
+toast("Password aggiornata", "ok");
+}
+}
+
+window.switchToSlave = () => {
+closeAccountModal();
+cancelReply();
+currentUserRole = null;
+view = "main";
+renderAll();
+showSlaveJoin();
+toast("Entra come " + data.slaveName, "info");
+};
 
 // ACTIONS
 window.assignAction = async (prefix = "") => {
@@ -1659,7 +1875,7 @@ data.pending.unshift({ id: actionId, description: desc, category: cat ? cat.name
 $(prefix + "action-desc").value = "";
 selectedToys[prefix].clear();
 renderToyPicker(prefix);
-pushSystem("▸ Nuova azione per " + data.slaveName + ": «" + desc + "» · " + points + " pt");
+pushSystem("▸ Nuova azione: «" + desc + "» · " + points + " pt");
 await saveData();
 toast("Assegnata", "ok");
 return true;
@@ -1763,14 +1979,17 @@ const idx = data.pending.findIndex(a => a.id === id);
 if (idx === -1) return;
 const [removed] = data.pending.splice(idx, 1);
 await saveData();
-toast("Eliminata", "info");
+toast("Eliminata", "info", "Ripristina", () => {
+data.pending.splice(Math.min(idx, data.pending.length), 0, removed);
+saveData();
+});
 };
 
 window.pauseGame = async () => {
 if (data.paused) return;
 data.paused = true;
 data.pausedAt = Date.now();
-pushSystem("⏸ " + nameOf(currentUserRole) + " ha messo il gioco in pausa (safeword). Scadenze congelate.");
+pushSystem("⏸ " + nameOf(currentUserRole) + " ha messo il gioco in pausa.");
 await saveData();
 toast("In pausa", "info");
 };
@@ -1793,76 +2012,314 @@ if (data.paused && data.pausedAt) $("pause-since").textContent = "In pausa dalle
 document.querySelectorAll("[data-pause-btn]").forEach(b => b.classList.toggle("hidden", data.paused));
 }
 
-function applyPoints(delta) {
-const before = getCurrentRank();
-data.points += delta;
-const after = getCurrentRank();
-if (after.points > before.points) toast("Nuovo grado: " + after.name, "ok");
+function toyOptions(sel, preserve) {
+const fresh = sel.options.length === 0;
+const prev = (preserve && !fresh) ? sel.value : "random";
+sel.innerHTML = '<option value="">Nessun toy</option><option value="random">Toy casuale</option>' + data.toys.map(t => `<option value="${t.id}">${esc(t.name)} (+${t.points})</option>`).join("");
+sel.value = [...sel.options].some(o => o.value === prev) ? prev : "random";
 }
 
-window.switchToSlave = () => {
-closeAccountModal();
-cancelReply();
-currentUserRole = null;
-view = "main";
-renderAll();
-showSlaveJoin();
-toast("Entra come " + data.slaveName, "info");
+let selectedToys = { "": new Set(), "m-": new Set() };
+function renderToyPicker(prefix) {
+const box = $(prefix + "action-toys");
+if (!box) return;
+box.innerHTML = data.toys.length ? data.toys.map(t => {
+const on = selectedToys[prefix].has(t.id);
+return `<button type="button" onclick="toggleToy('${prefix}',${t.id})" class="chip chip-toy ${on ? "chip-on" : ""}">${on ? "✓" : ""}${esc(t.name)} <span class="num">+${t.points}</span></button>`;
+}).join("") : '<span class="text-xs t-faint italic">Nessun toy</span>';
+}
+window.toggleToy = (prefix, id) => {
+const s = selectedToys[prefix];
+s.has(id) ? s.delete(id) : s.add(id);
+renderToyPicker(prefix);
 };
 
-function selectLoginRole(role) {
-loginRole = role;
-const acc = data.accounts[role];
-const needsPass = acc.set;
-$("login-tile-master").classList.toggle("tile-on", role === "master");
-$("login-tile-slave").classList.toggle("tile-on", role === "slave");
-$("login-tile-master").style.borderColor = role === "master" ? accountColor("master") : "";
-$("login-tile-slave").style.borderColor = role === "slave" ? accountColor("slave") : "";
-$("login-pass-wrap").classList.toggle("hidden", !needsPass);
-$("login-pass").value = "";
-$("login-hint").textContent = needsPass ? "Inserisci password di " + nameOf(role) + "." : (role === "slave" && !data.accounts.slave.set ? "Primo accesso di " + nameOf(role) + ": nessuna password." : "Nessuna password per " + nameOf(role) + ".");
-$("login-enter").classList.remove("hidden");
-if (needsPass) setTimeout(() => { $("login-pass").focus(); }, 30);
+// CATEGORIES
+function editCategory(id) {
+const c = data.categories.find(x => x.id === id);
+if (!c) return;
+$("edit-cat-id").value = c.id;
+$("new-cat-name").value = c.name;
+$("new-cat-points").value = c.basePoints;
+$("new-cat-template").value = c.template || "";
+}
+function resetCategoryForm() {
+$("edit-cat-id").value = "";
+$("new-cat-name").value = "";
+$("new-cat-points").value = "";
+$("new-cat-template").value = "";
+}
+function saveCategory() {
+const id = $("edit-cat-id").value;
+const name = $("new-cat-name").value.trim();
+const pts = parseInt($("new-cat-points").value) || 0;
+const template = $("new-cat-template").value.trim();
+if (!name) return toast("Inserisci un nome", "err");
+if (id) {
+const c = data.categories.find(x => x.id == id);
+if (c) { c.name = name; c.basePoints = pts; c.template = template; }
+} else {
+data.categories.push({ id: Date.now(), name, basePoints: pts, template });
+}
+resetCategoryForm();
+saveData();
+toast("Categoria salvata", "ok");
+}
+function deleteCategory(id) {
+const idx = data.categories.findIndex(c => c.id === id);
+if (idx === -1) return;
+const [removed] = data.categories.splice(idx, 1);
+saveData();
+toast("Categoria eliminata", "info", "Ripristina", () => {
+data.categories.splice(Math.min(idx, data.categories.length), 0, removed);
+saveData();
+});
 }
 
-window.doLogin = () => {
-if (!loginRole) { toast("Scegli profilo", "err"); return; }
-const acc = data.accounts[loginRole];
-if (acc.set && hashPass($("login-pass").value) !== acc.pass) {
-toast("Password errata", "err");
-shake("login-card");
-return;
+// TOYS
+function editToy(id) {
+const t = data.toys.find(x => x.id === id);
+if (!t) return;
+$("edit-toy-id").value = t.id;
+$("new-toy-name").value = t.name;
+$("new-toy-points").value = t.points;
 }
-currentUserRole = loginRole;
-$("login-pass").value = "";
-view = "main";
-renderAll();
-toast("Accesso come " + nameOf(loginRole), "ok");
+function resetToyForm() {
+$("edit-toy-id").value = "";
+$("new-toy-name").value = "";
+$("new-toy-points").value = "";
+}
+function saveToy() {
+const id = $("edit-toy-id").value;
+const name = $("new-toy-name").value.trim();
+const pts = parseInt($("new-toy-points").value) || 0;
+if (!name) return toast("Inserisci un nome", "err");
+if (id) {
+const t = data.toys.find(x => x.id == id);
+if (t) { t.name = name; t.points = pts; }
+} else {
+data.toys.push({ id: Date.now(), name, points: pts });
+}
+resetToyForm();
+saveData();
+toast("Toy salvato", "ok");
+}
+function deleteToy(id) {
+const idx = data.toys.findIndex(t => t.id === id);
+if (idx === -1) return;
+const [removed] = data.toys.splice(idx, 1);
+selectedToys[""].delete(id);
+selectedToys["m-"].delete(id);
+saveData();
+toast("Toy eliminato", "info", "Ripristina", () => {
+data.toys.splice(Math.min(idx, data.toys.length), 0, removed);
+saveData();
+});
+}
+
+// RANKS
+function editRank(level) {
+const r = data.ranks.find(x => x.level === level);
+if (!r) return;
+$("edit-rank-level").value = r.level;
+$("new-rank-name").value = r.name;
+$("new-rank-points").value = r.points;
+}
+function resetRankForm() {
+$("edit-rank-level").value = "";
+$("new-rank-name").value = "";
+$("new-rank-points").value = "";
+}
+function saveRank() {
+const level = $("edit-rank-level").value;
+const name = $("new-rank-name").value.trim();
+const pts = parseInt($("new-rank-points").value);
+if (!name || isNaN(pts)) return toast("Compila nome e punti", "err");
+if (level) {
+const r = data.ranks.find(x => x.level == level);
+if (r) { r.name = name; r.points = pts; }
+} else {
+const newLevel = data.ranks.length ? Math.max(...data.ranks.map(r => r.level)) + 1 : 1;
+data.ranks.push({ level: newLevel, name, points: pts });
+}
+resetRankForm();
+saveData();
+toast("Grado salvato", "ok");
+}
+function deleteRank(level) {
+if (data.ranks.length <= 1) return toast("Deve restare almeno un grado", "err");
+const idx = data.ranks.findIndex(r => r.level === level);
+if (idx === -1) return;
+const [removed] = data.ranks.splice(idx, 1);
+saveData();
+toast("Grado eliminato", "info", "Ripristina", () => {
+data.ranks.splice(Math.min(idx, data.ranks.length), 0, removed);
+saveData();
+});
+}
+
+// FRIENDS
+function editFriend(i) {
+$("edit-friend-index").value = i;
+$("new-friend").value = data.friends[i];
+}
+function resetFriendForm() {
+$("edit-friend-index").value = "";
+$("new-friend").value = "";
+}
+function saveFriend() {
+const idx = $("edit-friend-index").value;
+const name = $("new-friend").value.trim();
+if (!name) return;
+if (idx !== "") data.friends[idx] = name; else data.friends.push(name);
+resetFriendForm();
+saveData();
+}
+function removeFriend(i) {
+const [removed] = data.friends.splice(i, 1);
+saveData();
+toast("Amica rimossa", "info", "Ripristina", () => {
+data.friends.splice(Math.min(i, data.friends.length), 0, removed);
+saveData();
+});
+}
+
+// SETTINGS
+window.setTheme = async (t) => {
+data.theme = t;
+applyTheme();
+await saveData();
+};
+window.saveShareSettings = async () => {
+let link = $("set-telegram-link").value.trim();
+if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+data.shareTelegram = link;
+data.shareTemplate = $("set-share-template").value;
+await saveData();
+toast("Salvato", "ok");
+};
+window.resetShareTemplate = async () => {
+data.shareTemplate = SHARE_TEMPLATE;
+$("set-share-template").value = SHARE_TEMPLATE;
+await saveData();
+toast("Ripristinato", "info");
+};
+window.previewShare = () => {
+const sample = data.pending[0] || { description: "Azione di esempio", category: (data.categories[0] || {}).name || "Azione", points: 50, toys: data.toys.slice(0, 1), usedToys: data.toys.length ? [data.toys[0].id] : [], expiresAt: Date.now() + 3600000 };
+openShareSheet(buildActionShare(sample, { stato: "Anteprima" }), "Anteprima", "Template attuale");
 };
 
-function hashPass(s) {
-let h = 0x811c9dc5, g = 0x01000193;
-const str = "ms-game::" + String(s);
-for (let i = 0; i < str.length; i++) {
-h ^= str.charCodeAt(i);
-h = Math.imul(h, 0x01000193) >>> 0;
-g = (Math.imul(g ^ str.charCodeAt(i), 0x85ebca6b) + i) >>> 0;
-}
-return ("00000000" + h.toString(16)).slice(-8) + ("00000000" + g.toString(16)).slice(-8);
-}
+window.insertTag = (prefix, tag) => { insertAtCursor($(prefix + "action-desc"), tag); };
+window.insertAtCursor = insertAtCursor;
 
-function previewSetupColor(c) {
-$("setup-hex").textContent = String(c).toUpperCase();
-$("setup-color").value = c;
-markSwatches("setup-swatches", c);
+// SHARE
+function fillShareTemplate(ctx) {
+const t = (data.shareTemplate || SHARE_TEMPLATE).replace(/\{(\w+)\}/g, (m, k) => (ctx[k] !== undefined && ctx[k] !== null) ? String(ctx[k]) : "");
+return t.trim();
 }
-function pickSetupColor(c) {
-previewSetupColor(c);
+function buildActionShare(a, opts) {
+opts = opts || {};
+const bonus = opts.bonus != null ? opts.bonus : toyBonus(a);
+const total = opts.total != null ? opts.total : (a.points + bonus);
+const toys = opts.toys || a.toys || [];
+const now = data.paused && data.pausedAt ? data.pausedAt : Date.now();
+return fillShareTemplate({
+gioco: "M&S Game",
+schiava: data.slaveName,
+master: data.masterName,
+stato: opts.stato || "Azione in sospeso",
+azione: a.description,
+categoria: a.category || "Azione",
+punti: total,
+bonus: bonus,
+toy: toys.length ? "\nToys: " + toys.map(t => t.name + " (+" + t.points + ")").join(", ") : "",
+scadenza: opts.scadenza !== undefined ? opts.scadenza : (a.expiresAt ? "Scadenza: tra " + timeLeft(a.expiresAt - now) : "Nessuna scadenza"),
+nota: opts.nota ? "\nNota: " + opts.nota : "",
+data: fmtDateTime(Date.now())
+});
 }
+function openShareSheet(text, title, sub) {
+$("share-title").textContent = title || "Condividi";
+$("share-sub").textContent = sub || "";
+$("share-text").value = text;
+$("share-native").classList.toggle("hidden", typeof navigator.share !== "function");
+$("share-modal").classList.remove("hidden");
+}
+window.closeShareModal = () => { $("share-modal").classList.add("hidden"); };
+window.shareNative = async () => {
+const text = $("share-text").value;
+if (typeof navigator.share !== "function") return;
+try { await navigator.share({ title: "M&S Game", text }); } catch (e) {}
+};
+window.shareTelegram = async () => {
+const text = $("share-text").value;
+if (data.shareTelegram) {
+openExternal(data.shareTelegram);
+const ok = await copyText(text);
+toast(ok ? "Testo copiato" : "Copia manualmente", ok ? "ok" : "info");
+} else {
+openExternal("https://t.me/share/url?url=&text=" + encodeURIComponent(text));
+}
+};
+window.shareWhatsApp = async () => {
+const text = $("share-text").value;
+openExternal("https://wa.me/?text=" + encodeURIComponent(text));
+};
+window.copyShareText = async () => {
+const ok = await copyText($("share-text").value);
+toast(ok ? "Copiato" : "Errore", ok ? "ok" : "err");
+};
+window.shareActionById = (id) => {
+const a = data.pending.find(x => x.id === id);
+if (!a) return;
+openShareSheet(buildActionShare(a, { stato: a.documented ? "Azione documentata" : "Azione in sospeso", nota: a.documented ? a.proofNote : "" }), "Condividi azione", a.description);
+};
+window.shareHistory = (id) => {
+const h = data.history.find(x => x.id === id);
+if (!h) return;
+openShareSheet("⛓ M&S Game\n" + h.description + "\n" + (h.pointsChange >= 0 ? "+" : "") + h.pointsChange + " punti\n" + fmtDateTime(h.date), "Condividi", h.description);
+};
 
-function renderAuth() {
-// Handled by Firebase auth state
-}
+// PROOF
+let proofActionId = null;
+window.openProofModal = (id) => {
+const a = data.pending.find(x => x.id === id);
+if (!a) return;
+proofActionId = id;
+$("proof-action").innerHTML = `
+<div class="flex justify-between items-start gap-3 mb-2">
+<span class="chip">${esc(a.category)}</span>
+<span class="t-brass font-semibold num text-sm whitespace-nowrap">+${a.points + toyBonus(a)} pt</span>
+</div>
+<p class="text-[15px]">${esc(a.description)}</p>`;
+$("proof-note").value = a.proofNote || "Ho completato questa azione.";
+$("proof-complete").checked = false;
+$("proof-modal").classList.remove("hidden");
+setTimeout(() => { $("proof-note").focus(); $("proof-note").select(); }, 30);
+};
+window.closeProofModal = () => {
+$("proof-modal").classList.add("hidden");
+proofActionId = null;
+};
+window.publishProof = async (alsoShare) => {
+const a = data.pending.find(x => x.id === proofActionId);
+if (!a) return;
+const note = $("proof-note").value.trim();
+if (!note) { toast("Scrivi una nota", "err"); shake("proof-card"); return; }
+const alsoComplete = $("proof-complete").checked;
+a.documented = true;
+a.proofNote = note;
+a.proofAt = Date.now();
+data.chat.push({ id: crypto.randomUUID(), sender: currentUserRole || "slave", text: note, date: Date.now(), kind: "proof", actionId: a.id, actionTitle: a.description });
+if (data.chat.length > 600) data.chat = data.chat.slice(-600);
+if (currentUserRole) data.chatSeen[currentUserRole] = Date.now();
+const shareText = buildActionShare(a, { stato: "DOCUMENTAZIONE AZIONE", nota: note });
+const desc = a.description, id = a.id;
+window.closeProofModal();
+if (alsoComplete) await window.completeAction(id);
+else { await saveData(); toast("Prova pubblicata", "ok"); }
+if (alsoShare) openShareSheet(shareText, "Condividi la prova", desc);
+};
 
 window.exportData = () => {
 download("ms-game-backup.json", JSON.stringify(data, null, 2), "application/json");
@@ -1878,10 +2335,6 @@ data = JSON.parse(ev.target.result);
 selectedToys[""].clear();
 selectedToys["m-"].clear();
 replyTarget = null;
-$("setup-swatches").innerHTML = "";
-currentUserRole = null;
-loginRole = null;
-view = "main";
 saveData();
 toast("Importato", "ok");
 } catch (err) {
@@ -1893,45 +2346,16 @@ e.target.value = "";
 };
 window.resetAllData = async () => {
 if (currentUserRole !== "master") { toast("Solo il Master", "err"); return; }
-if (!confirm("Sei sicuro? Tutti i dati verranno cancellati.")) return;
+if (!confirm("Sei sicuro?")) return;
 data = JSON.parse(JSON.stringify(defaultData));
 selectedToys[""].clear();
 selectedToys["m-"].clear();
 replyTarget = null;
-chatQuery = "";
-chatFilter = "all";
-chatSort = "asc";
-historyQuery = "";
-historyFilter = "all";
-historySort = "recent";
-$("setup-swatches").innerHTML = "";
-currentUserRole = null;
-loginRole = null;
-view = "main";
+chatQuery = ""; chatFilter = "all"; chatSort = "asc";
+historyQuery = ""; historyFilter = "all"; historySort = "recent";
 await saveData();
 toast("Resettato", "info");
 };
-
-function setVal(id, v) {
-const el = $(id);
-if (el && document.activeElement !== el) el.value = v;
-}
-
-function openExternal(url) {
-const w = window.open(url, "_blank");
-if (w) {
-try { w.opener = null; } catch (e) {}
-return true;
-}
-return false;
-}
-
-function pushSystem(text) {
-if (data.chatSystem) {
-data.chat.push({ id: crypto.randomUUID(), sender: "system", text: String(text), date: Date.now(), kind: "text" });
-if (data.chat.length > 600) data.chat = data.chat.slice(-600);
-}
-}
 
 // BIND EVENTS
 $("auth-pass").addEventListener("keydown", e => { if (e.key === "Enter") handleAuth(); });
@@ -1944,10 +2368,10 @@ if (!$("name-modal").classList.contains("hidden")) closeNameModal();
 if (!$("action-modal").classList.contains("hidden")) closeActionModal();
 if (!$("share-modal").classList.contains("hidden")) closeShareModal();
 if (!$("proof-modal").classList.contains("hidden")) closeProofModal();
+if (!$("password-modal").classList.contains("hidden")) closePasswordModal();
 if (currentUserRole === "slave" && replyTarget) { cancelReply(); $("chat-input").focus(); }
 }
 });
-window.addEventListener("resize", () => { if (view === "chat") scrollChat(false); });
 
 // Expose functions to global scope
 window.connectToGame = connectToGame;
@@ -2023,7 +2447,6 @@ window.pauseGame = pauseGame;
 window.resumeGame = resumeGame;
 window.shareActionById = shareActionById;
 window.shareHistory = shareHistory;
-window.shareChatMessage = shareChatMessage;
 window.shareNative = shareNative;
 window.shareTelegram = shareTelegram;
 window.shareWhatsApp = shareWhatsApp;
