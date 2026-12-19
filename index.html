@@ -243,6 +243,39 @@ input, select, textarea, .input { font-size:16px !important; }
 .pts-card .label { letter-spacing:.13em; }
 .id-head, .pts-card { padding-left:15px; padding-right:15px; }
 }
+/* ===== GRADI · RIORDINO ===== */
+.rank-help{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px dashed var(--brass-soft);border-radius:.9rem;background:var(--brass-bg)}
+.rank-help svg{flex:none;margin-top:1px;color:var(--brass)}
+.rank-help p{font-size:.78rem;line-height:1.5;color:var(--muted)}
+.rank-help b{color:var(--brass);font-weight:600}
+.rank-warn{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:.8rem;border:1px solid color-mix(in srgb,var(--blood) 40%,transparent);background:color-mix(in srgb,var(--blood) 8%,transparent);font-size:.76rem;line-height:1.45;color:var(--blood-bright)}
+.rank-warn svg{flex:none;margin-top:1px}
+.rank-row{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num name" "meta tools";gap:7px 11px;align-items:center;padding:12px 13px;border:1px solid var(--line);border-radius:.95rem;background:var(--card-soft);transition:border-color .18s,box-shadow .18s,transform .18s,opacity .18s}
+.rank-row:hover{border-color:var(--brass-soft);box-shadow:0 10px 26px -18px var(--glow)}
+.rank-grip{display:none;grid-area:grip;align-items:center;justify-content:center;width:20px;color:var(--faint);cursor:grab;touch-action:none;transition:color .15s}
+.rank-row:hover .rank-grip{color:var(--brass)}
+.rank-grip:active{cursor:grabbing}
+.rank-num{grid-area:num;font-family:'Cinzel',serif;font-weight:700;font-size:.82rem;letter-spacing:.06em;color:var(--brass);background:var(--brass-bg);border:1px solid var(--brass-soft);border-radius:.6rem;padding:5px 9px;min-width:3.1rem;text-align:center}
+.rank-name{grid-area:name;font-family:'Cinzel',serif;font-size:1rem;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.rank-meta{grid-area:meta;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+.rank-tools{grid-area:tools;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rank-step{display:inline-flex;align-items:center;justify-content:center;width:1.95rem;height:1.95rem;border-radius:.55rem;border:1px solid var(--line-strong);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;flex:none}
+.rank-step:hover:not(:disabled){color:var(--brass);border-color:var(--brass);background:var(--brass-bg)}
+.rank-step:active:not(:disabled){transform:translateY(1px)}
+.rank-step:disabled{opacity:.26;cursor:not-allowed}
+.rank-jump{width:auto;min-width:5.6rem;padding:.34rem 1.9rem .34rem .6rem;font-size:.72rem;border-radius:.55rem;background-position:right .5rem center}
+.rank-dragging{opacity:.42;border-style:dashed;transform:scale(.99)}
+.rank-drag-active .rank-row{transition:none}
+.rank-drop-before::before,.rank-drop-after::after{content:'';position:absolute;left:8px;right:8px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--brass),var(--blood-bright));box-shadow:0 0 12px var(--glow)}
+.rank-drop-before::before{top:-8px}
+.rank-drop-after::after{bottom:-8px}
+.rank-flash{animation:rankFlash 1.3s ease}
+@keyframes rankFlash{0%,100%{box-shadow:0 0 0 0 transparent}14%,55%{box-shadow:0 0 0 2px var(--brass),0 0 30px -8px var(--brass)}}
+@media (min-width:640px){
+.rank-row{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"grip num name meta tools";gap:0 13px;padding:13px 15px}
+.rank-grip{display:flex}
+.rank-name{font-size:1.05rem}
+}
 </style>
 </head>
 <body class="min-h-screen">
@@ -1667,19 +1700,7 @@ $("toys-list").innerHTML = data.toys.map(t => `
 <button onclick="deleteToy(${t.id})" class="link-danger">Elimina</button>
 </div>
 </div>`).join("") || "<p class='t-faint text-sm italic'>Nessun toy</p>";
-const sortedRanks = [...data.ranks].sort((a, b) => a.points - b.points);
-$("ranks-list").innerHTML = sortedRanks.map((r, i) => `
-<div class="surface rounded-xl px-4 py-3 flex justify-between items-center gap-3">
-<span class="flex items-center gap-3 min-w-0">
-<span class="chip chip-brass shrink-0">${romanize(i + 1)}</span>
-<span class="font-display truncate">${esc(r.name)}</span>
-</span>
-<div class="flex items-center gap-4 shrink-0">
-<span class="t-muted num text-sm">${r.points.toLocaleString("it-IT")} pt</span>
-<button onclick="editRank(${r.level})" class="link-btn">Modifica</button>
-<button onclick="deleteRank(${r.level})" class="link-danger">Elimina</button>
-</div>
-</div>`).join("");
+renderRanksAdmin();
 setVal("set-telegram-link", data.shareTelegram);
 setVal("set-share-template", data.shareTemplate);
 $("set-chat-system").checked = data.chatSystem;
@@ -2492,6 +2513,143 @@ window.importData = importData;
 window.resetAllData = resetAllData;
 window.handleAuth = handleAuth;
 window.toggleAuthMode = toggleAuthMode;
+// ===== GRADI · RIORDINO =====
+const RANK_GRIP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+const RANK_UP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const RANK_DOWN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>';
+const RANK_INFO = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg>';
+const RANK_WARN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg>';
+let rankDragLevel = null;
+function rankSorted(){ return [...data.ranks].sort((a,b)=>a.points-b.points); }
+function clearRankDropMarks(){ document.querySelectorAll(".rank-drop-before,.rank-drop-after").forEach(el=>el.classList.remove("rank-drop-before","rank-drop-after")); }
+function endRankDrag(){
+rankDragLevel = null;
+clearRankDropMarks();
+document.querySelectorAll(".rank-dragging").forEach(el=>el.classList.remove("rank-dragging"));
+const b = $("ranks-list"); if (b) b.classList.remove("rank-drag-active");
+}
+function flashRank(level){
+requestAnimationFrame(()=>{
+const el = document.querySelector('[data-rank-row][data-rank-level="'+level+'"]');
+if (!el) return;
+el.classList.add("rank-flash");
+el.scrollIntoView({ block:"nearest" });
+setTimeout(()=>el.classList.remove("rank-flash"), 1350);
+});
+}
+function reorderRank(level, targetIndex){
+const sorted = rankSorted();
+const fromIdx = sorted.findIndex(r=>r.level===level);
+if (fromIdx < 0) return;
+const ladder = sorted.map(r=>r.points);
+const order = sorted.slice();
+const [item] = order.splice(fromIdx, 1);
+const ins = Math.max(0, Math.min(order.length, targetIndex));
+order.splice(ins, 0, item);
+const fromPos = fromIdx + 1, toPos = ins + 1;
+if (fromPos === toPos) { renderRanksAdmin(); return; }
+const prevPoints = data.ranks.map(r=>({ level:r.level, points:r.points }));
+const prevArray = data.ranks.slice();
+order.forEach((r,k)=>{ r.points = ladder[k]; });
+data.ranks = order;
+pushSystem("⇅ Gradi riordinati: «" + item.name + "» è ora Liv. " + romanize(toPos) + " · " + item.points.toLocaleString("it-IT") + " pt");
+renderAll();
+saveData();
+flashRank(level);
+toast("«" + item.name + "» · Liv. " + romanize(fromPos) + " → " + romanize(toPos), "info", "Annulla", () => {
+prevPoints.forEach(p=>{ const r = data.ranks.find(x=>x.level===p.level); if (r) r.points = p.points; });
+data.ranks = prevArray;
+pushSystem("↺ Riordino dei gradi annullato.");
+renderAll();
+saveData();
+flashRank(level);
+});
+}
+function moveRankStep(level, dir){
+const sorted = rankSorted();
+const i = sorted.findIndex(r=>r.level===level);
+if (i < 0) return;
+reorderRank(level, dir < 0 ? i - 1 : i + 1);
+}
+function moveRankToPos(level, pos){
+const p = parseInt(pos);
+if (isNaN(p)) return;
+reorderRank(level, p - 1);
+}
+function bindRankDrag(){
+const box = $("ranks-list");
+if (!box || box.dataset.dragBound === "1") return;
+box.dataset.dragBound = "1";
+box.addEventListener("dragstart", e => {
+const row = e.target.closest("[data-rank-row]");
+if (!row || e.target.closest("button,select,input")) { e.preventDefault(); return; }
+rankDragLevel = Number(row.dataset.rankLevel);
+row.classList.add("rank-dragging");
+box.classList.add("rank-drag-active");
+try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(rankDragLevel)); } catch(_){}
+});
+box.addEventListener("dragover", e => {
+if (rankDragLevel === null) return;
+e.preventDefault();
+try { e.dataTransfer.dropEffect = "move"; } catch(_){}
+clearRankDropMarks();
+const row = e.target.closest("[data-rank-row]");
+if (!row || Number(row.dataset.rankLevel) === rankDragLevel) return;
+const r = row.getBoundingClientRect();
+row.classList.add(e.clientY < r.top + r.height / 2 ? "rank-drop-before" : "rank-drop-after");
+});
+box.addEventListener("drop", e => {
+if (rankDragLevel === null) return;
+e.preventDefault();
+const row = e.target.closest("[data-rank-row]");
+const from = rankDragLevel;
+const before = !!row && row.classList.contains("rank-drop-before");
+const toLevel = row ? Number(row.dataset.rankLevel) : null;
+endRankDrag();
+if (toLevel === null || toLevel === from) { renderRanksAdmin(); return; }
+const reduced = rankSorted().filter(r=>r.level !== from);
+let ins = reduced.findIndex(r=>r.level === toLevel);
+if (ins < 0) { renderRanksAdmin(); return; }
+if (!before) ins += 1;
+reorderRank(from, ins);
+});
+box.addEventListener("dragend", () => { endRankDrag(); renderRanksAdmin(); });
+}
+function renderRanksAdmin(){
+const box = $("ranks-list");
+if (!box || !data || rankDragLevel !== null) return;
+const sorted = rankSorted();
+if (!sorted.length) {
+box.innerHTML = "<p class='t-faint text-sm italic'>Nessun grado. Creane uno qui sotto.</p>";
+return;
+}
+const pts = data.points || 0;
+const cur = sorted.filter(r=>pts >= r.points).pop() || sorted[0];
+const dup = sorted.some((r,i)=> i > 0 && r.points === sorted[i-1].points);
+const last = sorted.length - 1;
+box.innerHTML =
+'<div class="rank-help">' + RANK_INFO + '<p>La posizione decide <b>numero romano</b> e <b>soglia di punti</b>. Spostando un grado gli assegni la soglia di quella posizione e tutti gli altri scalano di conseguenza. Trascina dalla maniglia, oppure usa le frecce o il salto di posizione.</p></div>' +
+(dup ? '<div class="rank-warn">' + RANK_WARN + '<span>Due gradi hanno la stessa soglia: il gioco non può distinguerli. Modifica i punti di uno dei due.</span></div>' : '') +
+sorted.map((r,i)=>{
+const opts = sorted.map((_,k)=>'<option value="'+(k+1)+'"'+(k===i?' selected':'')+'>Liv. '+romanize(k+1)+'</option>').join("");
+return '<div class="rank-row" draggable="true" data-rank-row data-rank-level="'+r.level+'">' +
+'<span class="rank-grip" title="Trascina per riordinare">'+RANK_GRIP+'</span>' +
+'<span class="rank-num">'+romanize(i+1)+'</span>' +
+'<span class="rank-name">'+esc(r.name)+'</span>' +
+'<span class="rank-meta"><span class="num">'+r.points.toLocaleString("it-IT")+' pt</span>'+(r.level===cur.level?'<span class="chip chip-ok chip-xs">attuale</span>':'')+'</span>' +
+'<span class="rank-tools">' +
+'<button type="button" class="rank-step" onclick="moveRankStep('+r.level+',-1)" '+(i===0?'disabled':'')+' title="Sposta su" aria-label="Sposta su">'+RANK_UP+'</button>' +
+'<button type="button" class="rank-step" onclick="moveRankStep('+r.level+',1)" '+(i===last?'disabled':'')+' title="Sposta giù" aria-label="Sposta giù">'+RANK_DOWN+'</button>' +
+'<select class="input rank-jump" onchange="moveRankToPos('+r.level+',this.value)" title="Sposta in posizione" aria-label="Sposta in posizione">'+opts+'</select>' +
+'<button type="button" onclick="editRank('+r.level+')" class="link-btn">Modifica</button>' +
+'<button type="button" onclick="deleteRank('+r.level+')" class="link-danger">Elimina</button>' +
+'</span></div>';
+}).join("");
+bindRankDrag();
+}
+window.renderRanksAdmin = renderRanksAdmin;
+window.moveRankStep = moveRankStep;
+window.moveRankToPos = moveRankToPos;
 </script>
 </body>
 </html>
