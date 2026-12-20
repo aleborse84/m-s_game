@@ -841,7 +841,9 @@ function shake(id){ const el=$(id); if(!el)return; el.classList.remove("shake");
 // DB SYNC
 async function saveData() {
 if (!currentGameId || !data) return;
-try { await set(ref(db, 'games/' + currentGameId), data); }
+const payload = JSON.parse(JSON.stringify(data));
+delete payload.chatSeen;
+try { await update(ref(db, 'games/' + currentGameId), payload); }
 catch (e) { toast("Errore salvataggio: " + e.message, "err"); }
 }
 function connectToGame(gameId, role) {
@@ -1174,6 +1176,7 @@ if (data.chatSystem) {
 data.chat.push({ id: crypto.randomUUID(), sender: "system", text: String(text), date: Date.now(), kind: "text" });
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
 }
+markChatRead(true);
 }
 function applyPoints(delta) {
 const before = getCurrentRank();
@@ -1503,13 +1506,15 @@ if (!box) return;
 box.scrollTop = (chatSort === "desc" && force) ? 0 : box.scrollHeight;
 }
 function updateChatBadges() {
-if (!currentUserRole) return;
-const seen = data.chatSeen[currentUserRole] || 0;
+if (!currentUserRole || !data) return;
+if (!data.chatSeen || typeof data.chatSeen !== "object") data.chatSeen = { master:0, slave:0 };
+const seen = Number(data.chatSeen[currentUserRole]) || 0;
 const n = data.chat.filter(m => m.date > seen && m.sender !== currentUserRole).length;
 document.querySelectorAll("[data-chat-badge]").forEach(b => {
 b.textContent = n > 9 ? "9+" : String(n);
 b.classList.toggle("hidden", n === 0);
 });
+if (n > 0 && isChatOpen() && document.visibilityState !== "hidden") markChatRead();
 }
 window.exportChat = () => {
 if (!data.chat.length) { toast("Nessun messaggio", "err"); return; }
@@ -2650,6 +2655,47 @@ bindRankDrag();
 window.renderRanksAdmin = renderRanksAdmin;
 window.moveRankStep = moveRankStep;
 window.moveRankToPos = moveRankToPos;
+// ===== NOTIFICHE CHAT · LETTURA SEPARATA PER RUOLO =====
+function isChatOpen() {
+const v = $("chat-view");
+return !!v && !v.classList.contains("hidden");
+}
+function markChatRead(force) {
+if (!currentUserRole || !currentGameId || !data) return;
+if (!data.chatSeen || typeof data.chatSeen !== "object") data.chatSeen = { master:0, slave:0 };
+const role = currentUserRole;
+const prev = Number(data.chatSeen[role]) || 0;
+const unread = data.chat.filter(m => m.date > prev && m.sender !== role).length;
+if (!unread && !force) return;
+const ts = Math.max(Date.now(), prev + 1);
+data.chatSeen[role] = ts;
+updateChatBadges();
+set(ref(db, "games/" + currentGameId + "/chatSeen/" + role), ts).catch(() => {});
+}
+window.openChat = (from) => {
+if (!currentUserRole) return;
+chatReturnTo = from || view;
+$("main-view").classList.add("hidden");
+$("admin-view").classList.add("hidden");
+$("history-view").classList.add("hidden");
+$("chat-view").classList.remove("hidden");
+renderChat();
+markChatRead(true);
+$("chat-input").focus();
+};
+window.closeChat = () => {
+markChatRead(true);
+cancelReply();
+let t = chatReturnTo || "main";
+if (t === "settings" && currentUserRole !== "master") t = "main";
+$("chat-view").classList.add("hidden");
+$(t === "settings" ? "admin-view" : "main-view").classList.remove("hidden");
+renderAll();
+};
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState !== "hidden" && isChatOpen()) markChatRead();
+});
+window.addEventListener("focus", () => { if (isChatOpen()) markChatRead(); });
 </script>
 </body>
 </html>
