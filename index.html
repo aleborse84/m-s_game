@@ -122,10 +122,12 @@ select.input { appearance:none; padding-right:2.5rem; background-image:url("data
 .icon-btn:hover { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
 .icon-btn-xs { width:1.7rem; height:1.7rem; border-radius:.45rem; border-color:transparent; }
 .icon-btn-danger:hover { color:var(--blood-bright); border-color:color-mix(in srgb,var(--blood) 45%,transparent); background:var(--glow); }
+.icon-btn.has-unread { color:var(--blood-bright); border-color:color-mix(in srgb,var(--blood) 45%,transparent); }
 .name-edit-btn { color:var(--faint); border:1px solid var(--line-strong); border-radius:.5rem; padding:.28rem; line-height:0; transition:all .15s; background:transparent; }
 .name-edit-btn:hover { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
 .btn:focus-visible, .icon-btn:focus-visible, .chip:focus-visible, .link-btn:focus-visible, .link-danger:focus-visible, .name-edit-btn:focus-visible, .tile:focus-visible, .quote-block:focus-visible, .swatch:focus-visible, .color-input:focus-visible, .rank-step:focus-visible, .del-btn:focus-visible, .del-yes:focus-visible, .del-no:focus-visible { outline:2px solid var(--brass); outline-offset:2px; }
-.badge { position:absolute; top:-.3rem; right:-.3rem; min-width:1.05rem; height:1.05rem; padding:0 .25rem; border-radius:999px; background:var(--blood-bright); color:#fff; font-size:.6rem; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--bg); }
+.badge { position:absolute; top:-.32rem; right:-.32rem; min-width:1.1rem; height:1.1rem; padding:0 .28rem; border-radius:999px; background:linear-gradient(180deg,var(--blood-bright),var(--blood-deep)); color:#fff; font-size:.6rem; font-weight:700; line-height:1; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--bg), 0 0 12px -2px var(--glow); animation:badgePop .28s cubic-bezier(.22,1,.36,1); }
+@keyframes badgePop { from { transform:scale(.4); opacity:0; } }
 .chip { display:inline-flex; align-items:center; gap:.35rem; padding:.18rem .65rem; border-radius:999px; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; border:1px solid var(--line-strong); color:var(--muted); }
 .chip-brass { color:var(--brass); border-color:var(--brass-soft); background:var(--brass-bg); }
 .chip-blood { color:#fff; background:var(--blood); border-color:var(--blood); }
@@ -166,6 +168,7 @@ button.chip-toy:hover { border-color:var(--brass); }
 .bubble-system-text { text-align:center; line-height:1.5; word-break:break-word; }
 .bubble-name { font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; margin-bottom:.25rem; }
 .bubble-text { font-size:.9rem; line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+.bubble-new { box-shadow:0 0 0 1px color-mix(in srgb,var(--blood) 28%,transparent), 0 0 24px -12px var(--glow); }
 .msg-actions { display:flex; gap:.15rem; opacity:.45; transition:opacity .15s; }
 .bubble:hover .msg-actions, .bubble:focus-within .msg-actions, .bubble-system:hover .msg-actions, .bubble-system:focus-within .msg-actions, .led-card:hover .msg-actions, .led-card:focus-within .msg-actions { opacity:1; }
 @media (hover:none){ .msg-actions { opacity:.9; } }
@@ -188,6 +191,9 @@ button.chip-toy:hover { border-color:var(--brass); }
 .day-sep { display:flex; align-items:center; gap:.75rem; margin:1.1rem 0 .6rem; }
 .day-sep::before, .day-sep::after { content:''; flex:1; height:1px; background:var(--line); }
 .day-sep span { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+.unread-sep { display:flex; align-items:center; gap:.7rem; margin:1rem 0 .7rem; }
+.unread-sep::before, .unread-sep::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--blood-bright),transparent); }
+.unread-sep span { font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:#fff; background:linear-gradient(180deg,var(--blood-bright),var(--blood-deep)); padding:.2rem .6rem; border-radius:999px; box-shadow:0 6px 18px -8px var(--glow); white-space:nowrap; }
 .composer { border-top:1px solid var(--line); background:var(--header-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
 .chat-ta { resize:none; max-height:120px; overflow-y:auto; }
 .msg-in { animation:msgIn .22s ease; }
@@ -368,7 +374,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">M&S</span><span id="room-code-badge" class="chip chip-brass chip-xs hidden"><span class="sync-dot" data-sync-dot></span><span id="room-code-display"></span></span></div>
 <div class="flex items-center gap-2 shrink-0">
 <button onclick="openHistory('main')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
-<button onclick="openChat('main')" class="icon-btn" title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+<button onclick="openChat('main')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
 <button data-master-only onclick="openSettings()" class="icon-btn" title="Impostazioni" aria-label="Impostazioni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></button>
 <button onclick="openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
@@ -415,6 +421,16 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>
 <div class="pts-foot"><span id="points-to-next" class="num pts-remaining">500 punti mancanti</span></div>
 </div>
+<div id="chat-teaser" class="mt-4 hidden">
+<button onclick="openChat('main')" class="card w-full p-4 flex items-center gap-3 text-left" style="border-color:color-mix(in srgb,var(--blood) 35%,transparent)">
+<span class="avatar-ring" style="width:2.4rem;height:2.4rem;border-color:color-mix(in srgb,var(--blood) 45%,transparent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blood-bright)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg></span>
+<span class="min-w-0 flex-1">
+<span class="block text-sm font-medium" id="chat-teaser-title">Nuovi messaggi</span>
+<span class="block text-xs t-faint truncate" id="chat-teaser-sub"></span>
+</span>
+<span class="chip chip-blood shrink-0 num" id="chat-teaser-count">0</span>
+</button>
+</div>
 <div id="lock-gate" class="mt-6 hidden">
 <div class="card stitch gate-card p-6 text-center">
 <div class="flex justify-center mb-4"><div class="gate-ring w-16 h-16 rounded-full flex items-center justify-center" style="border:2px solid var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div></div>
@@ -450,7 +466,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
 <div class="flex items-center gap-3 min-w-0"><button onclick="closeHistory()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Storico</p><p id="history-sub" class="text-xs t-faint truncate"></p></div></div>
 <div class="flex items-center gap-2 shrink-0">
-<button onclick="openChat('history')" class="icon-btn" title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+<button onclick="openChat('history')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
 <button onclick="openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
 </div>
@@ -521,7 +537,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div id="reply-preview" class="hidden"></div>
 <div class="flex items-center gap-2 mb-2"><span class="label shrink-0">Stai scrivendo come</span><span id="chat-author-chip" class="chip truncate"><span id="chat-author-name">Schiava</span></span></div>
 <div class="flex gap-2 items-end"><textarea id="chat-input" rows="1" class="input chat-ta flex-1" placeholder="Scrivi un messaggio…" oninput="autoGrow(this)"></textarea><button id="chat-send" onclick="sendChatMessage()" class="btn btn-primary" style="height:2.9rem;padding:0 1rem" title="Invia" aria-label="Invia"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg></button></div>
-<p class="text-[10px] t-faint mt-1.5">Invio per inviare · Shift+Invio a capo · ↩ rispondi · 🗑 in basso a destra elimina il singolo messaggio (anche quelli di sistema)</p>
+<p class="text-[10px] t-faint mt-1.5">Invio per inviare · Shift+Invio a capo · ↩ rispondi · 🗑 in basso a destra elimina il singolo messaggio</p>
 </div>
 </div>
 </div>
@@ -643,7 +659,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni</span></div>
 <div class="flex items-center gap-2 shrink-0">
 <button onclick="openHistory('settings')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
-<button onclick="openChat('settings')" class="icon-btn" title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
+<button onclick="openChat('settings')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span data-chat-badge class="badge hidden num">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
 <button onclick="closeSettings()" class="btn btn-ghost btn-sm">← Card</button>
 <button onclick="openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
@@ -674,7 +690,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <div class="card p-5"><p class="label mb-2">Punti</p><p class="num text-3xl font-light" id="admin-points">0</p></div>
 <div class="card p-5"><p class="label mb-2">Grado</p><p class="text-xl font-display" id="admin-rank">Novizia</p></div>
 <div class="card p-5"><p class="label mb-2">In sospeso</p><p class="num text-3xl font-light t-brass" id="admin-pending-count">0</p></div>
-<div class="card p-5"><p class="label mb-2">Messaggi</p><p class="num text-3xl font-light t-blood" id="admin-chat-count">0</p></div>
+<div class="card p-5"><p class="label mb-2">Non letti</p><p class="num text-3xl font-light t-blood" id="admin-unread-count">0</p></div>
 </div>
 <div class="flex gap-3 flex-wrap"><button onclick="showAdminSection('assign')" class="btn btn-primary">+ Assegna</button><button onclick="showAdminSection('draw')" class="btn btn-brass">Sorteggia</button><button onclick="openHistory('settings')" class="btn btn-ghost">Storico</button><button onclick="openChat('settings')" class="btn btn-ghost">Chat</button></div>
 </div>
@@ -735,7 +751,7 @@ input, select, textarea, .input { font-size:16px !important; }
 </div>
 <div id="admin-accounts" class="admin-section hidden">
 <h2 class="font-display text-2xl t-blood mb-1">Account</h2>
-<p class="t-faint text-sm mb-6">Due profili. Il Master cambia nomi, colori e la propria password. La Schiava entra con il codice stanza. Se il Master modifica il profilo della Schiava, lei non perde punti; se lo cambia lei dopo la prima impostazione, costa 3 punti.</p>
+<p class="t-faint text-sm mb-6">Due profili. Il Master cambia nomi, colori e la propria password. La Schiava entra con il codice stanza. Le notifiche della chat sono separate: se legge il Master, alla Schiava restano finché non apre la chat.</p>
 <div id="accounts-list" class="space-y-4 mb-6"></div>
 <div class="card p-5"><h3 class="label mb-2">Sessione</h3><p id="session-info" class="text-sm t-muted mb-3"></p><div class="flex gap-3 flex-wrap"><button onclick="switchToSlave()" class="btn btn-brass btn-sm">Passa alla Schiava</button><button onclick="doLogout()" class="btn btn-ghost btn-sm">Esci</button></div></div>
 </div>
@@ -743,7 +759,7 @@ input, select, textarea, .input { font-size:16px !important; }
 <h2 class="font-display text-2xl t-blood mb-6">Preferenze</h2>
 <div class="space-y-6">
 <div class="card p-5"><h3 class="font-medium mb-3">Tema</h3><div class="flex gap-3"><button data-theme-btn="dark" onclick="setTheme('dark')" class="btn btn-ghost btn-sm">Dark</button><button data-theme-btn="light" onclick="setTheme('light')" class="btn btn-ghost btn-sm">Light</button></div></div>
-<div class="card p-5"><h3 class="font-medium mb-1">Chat</h3><p class="text-xs t-faint mb-3">Eventi di gioco in chat. Ogni messaggio, anche di sistema, si può eliminare singolarmente dal cestino in basso a destra.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema</span></label></div>
+<div class="card p-5"><h3 class="font-medium mb-1">Chat</h3><p class="text-xs t-faint mb-3">Eventi di gioco in chat. Ogni messaggio, anche di sistema, genera una notifica separata per Master e Schiava.</p><label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="set-chat-system" onchange="toggleChatSystem(this.checked)" class="w-4 h-4" style="accent-color:var(--brass)" /><span class="text-sm">Messaggi di sistema</span></label></div>
 <div class="card p-5"><h3 class="font-medium mb-1">Condivisione</h3><p class="text-xs t-faint mb-3">Link del gruppo Telegram.</p><input id="set-telegram-link" placeholder="https://t.me/..." class="input mb-4" /><label class="label block mb-2">Template</label><textarea id="set-share-template" rows="8" class="input mb-2" style="line-height:1.55"></textarea><div id="share-tokens" class="flex flex-wrap gap-1.5 mb-3"></div><div class="flex gap-3 flex-wrap"><button onclick="saveShareSettings()" class="btn btn-primary btn-sm">Salva</button><button onclick="previewShare()" class="btn btn-brass btn-sm">Anteprima</button><button onclick="resetShareTemplate()" class="btn btn-ghost btn-sm">Ripristina</button></div></div>
 <div class="card p-5"><h3 class="font-medium mb-3">Esporta / Importa</h3><div class="flex gap-3 flex-wrap"><button onclick="exportData()" class="btn btn-ghost btn-sm">↓ Esporta</button><label class="btn btn-ghost btn-sm cursor-pointer">↑ Importa<input type="file" accept=".json" class="hidden" onchange="importData(event)" /></label><button onclick="exportChat()" class="btn btn-ghost btn-sm">↓ Chat</button><button onclick="exportHistory()" class="btn btn-ghost btn-sm">↓ Storico</button></div></div>
 </div>
@@ -804,7 +820,7 @@ const defaultData = {
 masterName:"Master", slaveName:"Schiava",
 accounts:{ master:{color:DEFAULT_COLORS.master}, slave:{color:DEFAULT_COLORS.slave} },
 points:0, theme:"dark", paused:false, pausedAt:null, unlocked:false, nameSet:false, friends:[],
-chat:[{ id:"seed-1", sender:"system", text:"Chat interna attivata.", date:Date.now()-1000*60*62, kind:"text" }],
+chat:[{ id:"seed-1", seq:1, sender:"system", text:"Chat interna attivata.", date:Date.now()-1000*60*62, kind:"text" }],
 chatSeen:{ master:0, slave:0 }, chatSystem:true, shareTelegram:"", shareTemplate:SHARE_TEMPLATE,
 onboarding:[
 { id:"name", kind:"name", description:"Imposta il tuo nome da schiava e il colore del profilo", points:10, status:"pending", required:true },
@@ -845,6 +861,7 @@ pending:[], history:[]
 let currentGameId = null, currentUserRole = null, data = null;
 let dbUnsubscribe = null, roomsUnsubscribe = null, currentRooms = {}, roomsUid = null;
 let chatQuery="", chatFilter="all", chatSort="asc", chatReturnTo="main", replyTarget=null, chatForceScroll=false;
+let chatUnreadMarker = null;
 let armedDeleteId = null, armedDeleteTimer = null;
 let historyQuery="", historyFilter="all", historySort="recent", historyReturnTo="main";
 let selectedToys = { "": new Set(), "m-": new Set() };
@@ -994,15 +1011,36 @@ toyNames: toArr(h.toyNames).filter(x=>typeof x==="string"),
 toyIds: toArr(h.toyIds),
 onboardingId: h.onboardingId ?? null
 }));
-out.chat = toArr(d.chat).filter(m=>m && typeof m === "object").map(m=>{
-const msg = { id:m.id||uid(), sender:["master","slave","system"].includes(m.sender)?m.sender:"system", text:String(m.text||""), date:Number(m.date)||Date.now(), kind:m.kind==="proof"?"proof":"text" };
+const rawChat = toArr(d.chat).filter(m=>m && typeof m === "object").map(m=>{
+const msg = { id:m.id||uid(), sender:["master","slave","system"].includes(m.sender)?m.sender:"system", text:String(m.text||""), date:Number(m.date)||Date.now(), kind:m.kind==="proof"?"proof":"text", seq:Number(m.seq)||0 };
 if (m.actionTitle) { msg.actionTitle = String(m.actionTitle); msg.actionId = m.actionId || null; }
 if (m.replyTo && m.replyToId) { msg.replyTo = { sender:m.replyTo.sender||"system", text:String(m.replyTo.text||"") }; msg.replyToId = m.replyToId; }
 return msg;
-}).sort((a,b)=>a.date-b.date);
-const seen = d.chatSeen || {};
-out.chatSeen = { master:Number(seen.master)||0, slave:Number(seen.slave)||0 };
+}).sort((a,b)=> (a.date-b.date) || (a.seq-b.seq));
+let cursor = 0;
+rawChat.forEach(m=>{ if (!Number.isFinite(m.seq) || m.seq <= cursor) m.seq = cursor + 1; cursor = m.seq; });
+out.chat = rawChat;
+const seenRaw = d.chatSeen || {};
+const conv = v => {
+const n = Number(v) || 0;
+if (n <= 0) return 0;
+if (n > 100000000000) {
+let s = 0;
+out.chat.forEach(m=>{ if (m.date <= n) s = Math.max(s, m.seq); });
+return s;
+}
+return Math.min(n, cursor);
+};
+out.chatSeen = { master: conv(seenRaw.master), slave: conv(seenRaw.slave) };
 return out;
+}
+function maxSeq(){ return data && data.chat.length ? data.chat.reduce((s,m)=>Math.max(s, Number(m.seq)||0), 0) : 0; }
+function nextSeq(){ return maxSeq() + 1; }
+function seenOf(role){ return Number((data && data.chatSeen && data.chatSeen[role]) || 0); }
+function unreadOf(role){
+if (!data || !role) return 0;
+const s = seenOf(role);
+return data.chat.filter(m => (Number(m.seq)||0) > s && m.sender !== role).length;
 }
 
 async function persist(payload){
@@ -1032,13 +1070,6 @@ toast("Salvataggio non riuscito: " + ((e && e.message) || "riprova"), "err");
 return false;
 } finally { writeDepth--; }
 }
-async function saveData(){
-if (!currentGameId || !data) return false;
-writeDepth++; setSync("busy");
-try { await persist(data); setSync("ok"); return true; }
-catch(e){ setSync("err"); toast("Errore salvataggio: " + ((e&&e.message)||"riprova"), "err"); return false; }
-finally { writeDepth--; }
-}
 
 function connectToGame(gameId, role){
 currentGameId = gameId; currentUserRole = role;
@@ -1051,6 +1082,7 @@ $("chat-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
 $("main-view").classList.remove("hidden");
 view = "main";
+chatUnreadMarker = null;
 disarmDelete(true);
 if (dbUnsubscribe) { dbUnsubscribe(); dbUnsubscribe = null; }
 setSync("busy");
@@ -1061,12 +1093,20 @@ else { toast("Stanza non trovata", "err"); if (fbAuth.currentUser) showRoomsList
 return;
 }
 const raw = snap.val() || {};
-serverSeen = { master:Number((raw.chatSeen||{}).master)||0, slave:Number((raw.chatSeen||{}).slave)||0 };
+const rs = raw.chatSeen || {};
+serverSeen = { master:Number(rs.master)||0, slave:Number(rs.slave)||0 };
 if (writeDepth > 0) return;
+const prevUnread = data ? unreadOf(currentUserRole) : 0;
 data = normalize(raw);
+if (data.chatSeen[currentUserRole] < serverSeen[currentUserRole]) data.chatSeen[currentUserRole] = serverSeen[currentUserRole];
 setSync("ok");
 applyTheme();
 renderAll();
+const nowUnread = unreadOf(currentUserRole);
+if (nowUnread > prevUnread && !isChatOpen()) {
+const last = data.chat.filter(m=>m.sender!==currentUserRole).slice(-1)[0];
+if (last) toast((last.sender==="system" ? "Evento di gioco" : nameOf(last.sender)) + ": " + last.text.slice(0,60), "info", "Apri chat", ()=>openChat("main"));
+}
 }, err => { setSync("err"); toast("Errore di connessione: " + ((err&&err.message)||"riprova"), "err"); });
 }
 
@@ -1172,7 +1212,8 @@ let code = generateRoomCode(), guard = 0;
 while (currentRooms[code] && guard++ < 12) code = generateRoomCode();
 const payload = clone(defaultData);
 payload.createdAt = Date.now();
-payload.chat = [{ id:uid(), sender:"system", text:"Stanza creata. Benvenuta.", date:Date.now(), kind:"text" }];
+payload.chat = [{ id:uid(), seq:1, sender:"system", text:"Stanza creata. Benvenuta.", date:Date.now(), kind:"text" }];
+payload.chatSeen = { master:1, slave:0 };
 try {
 setSync("busy");
 await set(ref(db, "games/" + code), payload);
@@ -1335,7 +1376,7 @@ return `<div class="card ob-card p-5 pop-in"><div class="flex justify-between it
 }
 function pushSystem(text){
 if (!data.chatSystem) return;
-data.chat.push({ id:uid(), sender:"system", text:String(text), date:Date.now(), kind:"text" });
+data.chat.push({ id:uid(), seq:nextSeq(), sender:"system", text:String(text), date:Date.now(), kind:"text" });
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
 }
 function applyPoints(delta){
@@ -1686,9 +1727,9 @@ const desc = a.description, id = a.id;
 closeProofModal();
 const ok = await mutate(()=>{
 a.documented = true; a.proofNote = note; a.proofAt = Date.now();
-data.chat.push({ id:uid(), sender:currentUserRole||"slave", text:note, date:Date.now(), kind:"proof", actionId:a.id, actionTitle:a.description });
+data.chat.push({ id:uid(), seq:nextSeq(), sender:currentUserRole||"slave", text:note, date:Date.now(), kind:"proof", actionId:a.id, actionTitle:a.description });
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
-if (currentUserRole) data.chatSeen[currentUserRole] = Date.now();
+if (currentUserRole) data.chatSeen[currentRole||currentUserRole] = maxSeq();
 });
 if (!ok) return;
 if (alsoComplete) await completeAction(id);
@@ -1707,9 +1748,11 @@ replyTarget = null; renderReplyBar();
 ta.value = ""; autoGrow(ta);
 chatForceScroll = true;
 const ok = await mutate(()=>{
-data.chat.push(Object.assign({ id:uid(), sender:currentUserRole, text, date:Date.now(), kind:"text" }, extra));
+const seq = nextSeq();
+data.chat.push(Object.assign({ id:uid(), seq, sender:currentUserRole, text, date:Date.now(), kind:"text" }, extra));
 if (data.chat.length > 600) data.chat = data.chat.slice(-600);
-data.chatSeen[currentUserRole] = Date.now();
+data.chatSeen[currentUserRole] = Math.max(seenOf(currentUserRole), seq);
+serverSeen[currentUserRole] = data.chatSeen[currentUserRole];
 });
 if (ok) { requestAnimationFrame(()=>scrollChat(true)); ta.focus(); if (wasReply) toast("Risposta inviata","ok"); }
 }
@@ -1741,7 +1784,7 @@ let list = data.chat.filter(m=>{
 if (chatFilter !== "all" && m.sender !== chatFilter) return false;
 if (q && !(m.text||"").toLowerCase().includes(q) && !(m.actionTitle||"").toLowerCase().includes(q) && !(m.replyTo && m.replyTo.text.toLowerCase().includes(q))) return false;
 return true;
-}).slice().sort((a,b)=>a.date-b.date);
+}).slice().sort((a,b)=>(a.seq-b.seq)||(a.date-b.date));
 if (chatSort === "desc") list.reverse();
 $("chat-count").textContent = list.length + (list.length===1?" messaggio":" messaggi");
 const box=$("chat-messages");
@@ -1751,15 +1794,22 @@ if (!list.length) {
 box.innerHTML = '<div class="max-w-3xl mx-auto h-full flex flex-col items-center justify-center text-center py-16"><div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="border:1px dashed var(--brass-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brass)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg></div><p class="font-display text-lg t-brass mb-1">'+(q||chatFilter!=="all"?"Nessun risultato":"Nessun messaggio")+'</p><p class="text-sm t-faint max-w-xs">'+(q||chatFilter!=="all"?"Cambia filtro o ricerca.":"Scrivi qui sotto. Usa ↩ per rispondere, 🗑 in basso a destra per eliminare.")+'</p></div>';
 renderReplyBar(); chatForceScroll = false; return;
 }
-let html='<div class="max-w-3xl mx-auto">', lastDay="";
+let html='<div class="max-w-3xl mx-auto">', lastDay="", markerDone=false;
+const marker = chatUnreadMarker;
 list.forEach(m=>{
+const isNew = marker !== null && (Number(m.seq)||0) > marker && m.sender !== currentUserRole;
+if (isNew && !markerDone && chatSort === "asc") {
+markerDone = true;
+const n = list.filter(x=>(Number(x.seq)||0) > marker && x.sender !== currentUserRole).length;
+html += `<div class="unread-sep"><span>${n} nuov${n===1?"o":"i"}</span></div>`;
+}
 const key = new Date(m.date).toDateString();
 if (key !== lastDay) { lastDay = key; html += `<div class="day-sep"><span>${esc(dayLabel(m.date))}</span></div>`; }
 const rc = counts[m.id]||0;
 const repliesChip = rc ? `<button onclick="jumpToMessage('${firstReply[m.id]}')" class="chip chip-brass chip-xs" title="Vai alla prima risposta">↩ ${rc}</button>` : "";
 const armed = armedDeleteId === m.id;
 if (m.sender === "system") {
-html += `<div class="flex justify-center my-1.5 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble-system${armed?" bubble-armed":""}">
+html += `<div class="flex justify-center my-1.5 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble-system${armed?" bubble-armed":""}${isNew?" bubble-new":""}">
 <p class="bubble-system-text">${esc(m.text)}</p>
 <div class="bubble-foot">
 <span class="foot-left"><span class="text-[10px] t-faint num">${fmtTime(m.date)}</span>${repliesChip}<span class="msg-actions"><button onclick="replyToMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Rispondi" aria-label="Rispondi">${ICON_REPLY}</button><button onclick="copyChatMessage('${m.id}')" class="icon-btn icon-btn-xs" title="Copia" aria-label="Copia">${ICON_COPY}</button></span></span>
@@ -1778,7 +1828,7 @@ quote = alive
 : `<span class="quote-block quote-static" style="${qstyle}">${inner}</span>`;
 }
 const proof = m.kind === "proof" && m.actionTitle ? `<div class="proof-ref"><span class="chip chip-brass mb-1">✓ Prova documentata</span><p class="text-xs t-muted mt-1">${esc(m.actionTitle)}</p></div>` : "";
-html += `<div class="flex ${mine?"justify-end":"justify-start"} mb-2 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble ${mine?"bubble-mine":"bubble-other"}${armed?" bubble-armed":""}" style="${style}">
+html += `<div class="flex ${mine?"justify-end":"justify-start"} mb-2 msg-in" data-msg-id="${esc(m.id)}"><div class="bubble ${mine?"bubble-mine":"bubble-other"}${armed?" bubble-armed":""}${isNew?" bubble-new":""}" style="${style}">
 <p class="bubble-name" style="color:${col}">${esc(nameOf(m.sender))}${mine?" · tu":""}</p>
 ${quote}${proof}
 <p class="bubble-text">${esc(m.text)}</p>
@@ -1842,7 +1892,7 @@ if (i !== -1) data.chat.splice(i,1);
 if (ok) toast(isSys ? "Messaggio di sistema eliminato" : "Messaggio eliminato","info","Ripristina", async ()=>{
 await mutate(()=>{
 data.chat.push(removed);
-data.chat.sort((a,b)=>a.date-b.date);
+data.chat.sort((a,b)=>(a.seq-b.seq)||(a.date-b.date));
 });
 });
 }
@@ -1861,20 +1911,31 @@ async function copyChatMessage(id){ const m=data.chat.find(x=>x.id===id); if(!m)
 function setChatFilter(f){ chatFilter=f; disarmDelete(true); renderChat(); }
 function setChatQuery(v){ chatQuery=v; disarmDelete(true); renderChat(); }
 function setChatSort(v){ chatSort=v; renderChat(); scrollChat(true); }
+function isChatOpen(){ const v=$("chat-view"); return !!v && !v.classList.contains("hidden"); }
 function openChat(from){
-if (!currentUserRole) return;
+if (!currentUserRole || !data) return;
 chatReturnTo = from || view;
+chatUnreadMarker = unreadOf(currentUserRole) > 0 ? seenOf(currentUserRole) : null;
 $("main-view").classList.add("hidden");
 $("admin-view").classList.add("hidden");
 $("history-view").classList.add("hidden");
 $("chat-view").classList.remove("hidden");
 view = "chat";
 chatForceScroll = true;
-renderChat(); markChatRead(true);
+markChatRead(true);
+renderChat();
+requestAnimationFrame(()=>{
+if (chatUnreadMarker !== null) {
+const sep = document.querySelector(".unread-sep");
+if (sep) { sep.scrollIntoView({ block:"center" }); }
+else scrollChat(true);
+} else scrollChat(true);
 $("chat-input").focus();
+});
 }
 function closeChat(){
 markChatRead(true); cancelReply(); disarmDelete(true);
+chatUnreadMarker = null;
 let t = chatReturnTo || "main";
 if (t === "settings" && currentUserRole !== "master") t = "main";
 $("chat-view").classList.add("hidden");
@@ -1883,25 +1944,49 @@ view = t === "settings" ? "settings" : "main";
 renderAll();
 }
 function scrollChat(force){ const b=$("chat-messages"); if(!b) return; b.scrollTop = (chatSort==="desc"&&force) ? 0 : b.scrollHeight; }
-function isChatOpen(){ const v=$("chat-view"); return !!v && !v.classList.contains("hidden"); }
-function updateChatBadges(){
-if (!currentUserRole || !data) return;
-const seen = Number(data.chatSeen[currentUserRole]) || 0;
-const n = data.chat.filter(m=>m.date>seen && m.sender!==currentUserRole).length;
-document.querySelectorAll("[data-chat-badge]").forEach(b=>{ b.textContent = n>9?"9+":String(n); b.classList.toggle("hidden", n===0); });
-if (n>0 && isChatOpen() && document.visibilityState !== "hidden") markChatRead();
-}
 function markChatRead(force){
 if (!currentUserRole || !currentGameId || !data) return;
 const role = currentUserRole;
-const prev = Number(data.chatSeen[role]) || 0;
-const unread = data.chat.filter(m=>m.date>prev && m.sender!==role).length;
-if (!unread && !force) return;
-const ts = Math.max(Date.now(), prev+1);
-data.chatSeen[role] = ts;
-serverSeen[role] = Math.max(serverSeen[role]||0, ts);
+const top = maxSeq();
+const prev = seenOf(role);
+if (top <= prev && !force) { updateChatBadges(); return; }
+const value = Math.max(top, prev);
+data.chatSeen[role] = value;
+serverSeen[role] = Math.max(Number(serverSeen[role])||0, value);
+updateChatBadges();
+set(ref(db, "games/"+currentGameId+"/chatSeen/"+role), value).catch(()=>{});
+}
+function updateChatBadges(){
+if (!data || !currentUserRole) {
 document.querySelectorAll("[data-chat-badge]").forEach(b=>b.classList.add("hidden"));
-set(ref(db, "games/"+currentGameId+"/chatSeen/"+role), ts).catch(()=>{});
+document.querySelectorAll("[data-chat-btn]").forEach(b=>b.classList.remove("has-unread"));
+const t=$("chat-teaser"); if(t) t.classList.add("hidden");
+const au=$("admin-unread-count"); if(au) au.textContent="0";
+return;
+}
+const n = unreadOf(currentUserRole);
+const label = n > 99 ? "99+" : String(n);
+document.querySelectorAll("[data-chat-badge]").forEach(b=>{
+if (n === 0) { b.classList.add("hidden"); b.textContent = "0"; }
+else { if (b.textContent !== label) b.textContent = label; b.classList.remove("hidden"); }
+});
+document.querySelectorAll("[data-chat-btn]").forEach(b=>{
+b.classList.toggle("has-unread", n>0);
+b.title = n>0 ? ("Chat · " + n + " messaggi non letti") : "Chat";
+b.setAttribute("aria-label", n>0 ? ("Chat, " + n + " messaggi non letti") : "Chat");
+});
+const au=$("admin-unread-count"); if(au) au.textContent = String(n);
+const teaser=$("chat-teaser");
+if (teaser) {
+if (n>0) {
+teaser.classList.remove("hidden");
+$("chat-teaser-count").textContent = label;
+$("chat-teaser-title").textContent = n===1 ? "1 messaggio non letto" : n + " messaggi non letti";
+const last = data.chat.filter(m=>(Number(m.seq)||0) > seenOf(currentUserRole) && m.sender !== currentUserRole).slice(-1)[0];
+$("chat-teaser-sub").textContent = last ? ((last.sender==="system"?"Sistema":nameOf(last.sender)) + " · " + last.text) : "";
+} else teaser.classList.add("hidden");
+}
+if (n>0 && isChatOpen() && document.visibilityState !== "hidden") markChatRead();
 }
 function exportChat(){
 if (!data.chat.length) { toast("Nessun messaggio","err"); return; }
@@ -1919,9 +2004,10 @@ async function clearChat(){
 if (!data.chat.length) { toast("La chat è già vuota","info"); return; }
 if (!confirm("Eliminare TUTTI i " + data.chat.length + " messaggi della chat? Potrai ripristinarli subito dal toast.")) return;
 const backup = data.chat.slice();
+const backupSeen = clone(data.chatSeen);
 cancelReply(); disarmDelete(true);
-const ok = await mutate(()=>{ data.chat = []; });
-if (ok) toast("Chat svuotata","info","Ripristina", async ()=>{ await mutate(()=>{ data.chat = backup.slice().sort((a,b)=>a.date-b.date); }); });
+const ok = await mutate(()=>{ data.chat = []; data.chatSeen = { master:0, slave:0 }; });
+if (ok) toast("Chat svuotata","info","Ripristina", async ()=>{ await mutate(()=>{ data.chat = backup.slice().sort((a,b)=>a.seq-b.seq); data.chatSeen = backupSeen; }); });
 }
 async function toggleChatSystem(on){ await mutate(()=>{ data.chatSystem = !!on; }); toast(on?"Eventi in chat attivi":"Eventi in chat disattivati","info"); }
 
@@ -1934,7 +2020,7 @@ $("admin-view").classList.add("hidden");
 $("chat-view").classList.add("hidden");
 $("history-view").classList.remove("hidden");
 view = "history";
-renderHistory();
+renderHistory(); updateChatBadges();
 requestAnimationFrame(()=>{ const b=$("history-scroll"); if(b) b.scrollTop=0; });
 }
 function closeHistory(){
@@ -2104,13 +2190,13 @@ $("history-view").classList.add("hidden");
 $("admin-view").classList.remove("hidden");
 view = "settings";
 showAdminSection("dashboard");
-renderAdmin();
+renderAdmin(); updateChatBadges();
 }
 function closeSettings(){
 $("admin-view").classList.add("hidden");
 $("main-view").classList.remove("hidden");
 view = "main";
-renderMain();
+renderMain(); updateChatBadges();
 }
 function showAdminSection(name){
 document.querySelectorAll(".admin-section").forEach(el=>el.classList.add("hidden"));
@@ -2123,7 +2209,7 @@ function renderAdmin(){
 $("admin-points").textContent = (data.points||0).toLocaleString("it-IT");
 $("admin-rank").textContent = getCurrentRank().name;
 $("admin-pending-count").textContent = data.pending.length;
-$("admin-chat-count").textContent = data.chat.length;
+$("admin-unread-count").textContent = String(unreadOf(currentUserRole));
 $("admin-lock-banner").classList.toggle("hidden", !!data.unlocked);
 renderOnboardingAdmin();
 renderAccountsAdmin();
@@ -2176,8 +2262,10 @@ $("accounts-list").innerHTML = rows.map(r=>{
 const col = accountColor(r.role);
 const swatches = COLOR_PRESETS.map(c=>`<button type="button" data-color="${c}" onclick="pickAccountColor('${r.role}','${c}')" class="swatch ${c.toLowerCase()===col.toLowerCase()?"swatch-on":""}" style="background:${c}" title="${c}"></button>`).join("");
 const accessChip = r.role==="master" ? '<span class="chip chip-ok">Email + password</span>' : '<span class="chip chip-brass">Entra con il codice stanza</span>';
+const unread = unreadOf(r.role);
+const unreadChip = `<span class="chip ${unread>0?"chip-blood":""} num">${unread} non letti</span>`;
 const passBtns = r.role==="master" ? '<button onclick="openPasswordModal()" class="btn btn-ghost btn-sm">Cambia password</button><button onclick="sendMasterPasswordReset()" class="btn btn-brass btn-sm">Reset via email</button>' : "";
-return `<div class="card p-5"><div class="flex items-center gap-4 flex-wrap mb-4"><span id="account-ring-${r.role}" class="avatar-ring" style="border-color:${tint(col,55,"transparent")}"><span id="account-initial-${r.role}" class="font-display text-lg" style="color:${col}">${esc(initialOf(r.role))}</span></span><div class="min-w-0 flex-1"><p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p><p class="text-xs t-faint mb-1">${r.desc}</p>${accessChip}</div></div><label class="label block mb-2">Nome</label><input id="account-name-${r.role}" class="input mb-3" value="${esc(nameOf(r.role))}" maxlength="40" oninput="previewAccountName('${r.role}',this.value)" /><label class="label block mb-2">Colore account</label><div class="flex items-center gap-3 flex-wrap mb-4"><input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" /><span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span><div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatches}</div></div><div class="flex gap-3 flex-wrap"><button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>${passBtns}</div></div>`;
+return `<div class="card p-5"><div class="flex items-center gap-4 flex-wrap mb-4"><span id="account-ring-${r.role}" class="avatar-ring" style="border-color:${tint(col,55,"transparent")}"><span id="account-initial-${r.role}" class="font-display text-lg" style="color:${col}">${esc(initialOf(r.role))}</span></span><div class="min-w-0 flex-1"><p id="account-name-preview-${r.role}" class="font-display text-lg truncate" style="color:${col}">${esc(nameOf(r.role))}</p><p class="text-xs t-faint mb-1">${r.desc}</p><div class="flex gap-2 flex-wrap">${accessChip}${unreadChip}</div></div></div><label class="label block mb-2">Nome</label><input id="account-name-${r.role}" class="input mb-3" value="${esc(nameOf(r.role))}" maxlength="40" oninput="previewAccountName('${r.role}',this.value)" /><label class="label block mb-2">Colore account</label><div class="flex items-center gap-3 flex-wrap mb-4"><input type="color" id="account-color-${r.role}" class="color-input" value="${col}" oninput="previewAccountColor('${r.role}',this.value)" /><span id="account-hex-${r.role}" class="chip num">${col.toUpperCase()}</span><div id="account-swatches-${r.role}" class="flex flex-wrap gap-1.5">${swatches}</div></div><div class="flex gap-3 flex-wrap"><button onclick="saveAccountProfile('${r.role}')" class="btn btn-primary btn-sm">Salva profilo</button>${passBtns}</div></div>`;
 }).join("");
 $("session-info").textContent = "Stai usando l'app come " + nameOf(currentUserRole) + (currentUserRole==="master"?" (amministratore).":" (Schiava).");
 }
@@ -2225,11 +2313,13 @@ $("account-avatar").textContent = initialOf(currentUserRole);
 $("account-name").textContent = nameOf(currentUserRole);
 $("account-name").style.color = col;
 $("account-role").textContent = currentUserRole==="master" ? "Amministratore" : "Schiava";
+const unread = unreadOf(currentUserRole);
+const unreadLine = '<br><span class="'+(unread>0?"t-blood":"t-faint")+'">'+(unread>0 ? unread+" messaggi non letti in chat." : "Nessun messaggio non letto.")+'</span>';
 if (currentUserRole==="master") {
 const email = fbAuth.currentUser && fbAuth.currentUser.email ? fbAuth.currentUser.email : "account email";
-$("account-pass-status").innerHTML = '<span class="t-ok">Accesso con email e password.</span><br><span class="t-faint">'+esc(email)+'</span>';
+$("account-pass-status").innerHTML = '<span class="t-ok">Accesso con email e password.</span><br><span class="t-faint">'+esc(email)+'</span>'+unreadLine;
 } else {
-$("account-pass-status").innerHTML = '<span class="t-brass">Accesso con il codice stanza.</span><br><span class="t-faint">Nessuna password richiesta.</span>';
+$("account-pass-status").innerHTML = '<span class="t-brass">Accesso con il codice stanza.</span><br><span class="t-faint">Nessuna password richiesta.</span>'+unreadLine;
 }
 $("account-modal").classList.remove("hidden");
 updateRoleUI();
@@ -2543,7 +2633,7 @@ if (isChatOpen() && replyTarget) { cancelReply(); $("chat-input").focus(); }
 document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState !== "hidden" && isChatOpen()) markChatRead(); });
 window.addEventListener("focus", ()=>{ if (isChatOpen()) markChatRead(); });
 window.addEventListener("resize", ()=>{ if (isChatOpen()) scrollChat(false); });
-setInterval(()=>{ if (data && view === "main" && writeDepth === 0) renderMain(); }, 30000);
+setInterval(()=>{ if (data && view === "main" && writeDepth === 0) { renderMain(); updateChatBadges(); } }, 30000);
 paintPassToggles();
 
 Object.assign(window, {
