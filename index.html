@@ -69,6 +69,8 @@ body::before{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;op
 .surface{background:var(--card-soft);border:1px solid var(--line)}
 .stitch::after{content:'';position:absolute;inset:7px;pointer-events:none;border:1px dashed var(--brass-soft);border-radius:calc(1.25rem - 5px)}
 .app-header{background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow:visible}
+.header-left{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1 1 auto;overflow:hidden}
+.header-tools{display:flex;align-items:center;gap:.5rem;flex:0 0 auto}
 .label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:600}
 .t-muted{color:var(--muted)}.t-faint{color:var(--faint)}.t-blood{color:var(--blood-bright)}.t-brass{color:var(--brass)}.t-ok{color:var(--ok)}
 .input{width:100%;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:.75rem;padding:.75rem 1rem;color:var(--text);font-size:.9rem;transition:border-color .2s,box-shadow .2s}
@@ -116,16 +118,15 @@ select.input{appearance:none;padding-right:2.5rem;background-image:url("data:ima
 .name-edit-btn:hover{color:var(--brass);border-color:var(--brass-soft);background:var(--brass-bg)}
 .btn:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,.link-btn:focus-visible,.link-danger:focus-visible,.name-edit-btn:focus-visible,.quote-block:focus-visible,.swatch:focus-visible,.color-input:focus-visible,.rank-step:focus-visible,.del-btn:focus-visible,.del-yes:focus-visible,.del-no:focus-visible,.pass-toggle:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 
-/* BADGE */
-.chat-badge{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
-background:linear-gradient(180deg,#ff5257,var(--blood-deep));color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center;
+/* BADGE NON LETTI · solo numero sull'icona chat */
+.chat-badge{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+background:linear-gradient(180deg,#ff5257,var(--blood-deep));color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;
 box-shadow:0 0 0 2.5px var(--bg),0 4px 14px -2px rgba(193,18,31,.85);z-index:9;pointer-events:none;font-variant-numeric:tabular-nums}
 .chat-badge.pop{animation:badgePop .42s cubic-bezier(.2,1.5,.4,1)}
 .chat-badge::after{content:'';position:absolute;inset:-4px;border-radius:999px;border:1.5px solid rgba(229,56,59,.6);animation:badgeRing 1.8s ease-out infinite}
 @keyframes badgePop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.28)}100%{transform:scale(1);opacity:1}}
 @keyframes badgeRing{0%{transform:scale(.8);opacity:.9}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
 .icon-btn.has-unread{color:var(--blood-bright);border-color:color-mix(in srgb,var(--blood) 52%,transparent);background:color-mix(in srgb,var(--blood) 9%,transparent)}
-.unread-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.16rem .55rem;border-radius:999px;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#ff5257,var(--blood-deep));box-shadow:0 4px 14px -6px var(--glow);cursor:pointer;border:0}
 .unread-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 17px;border-radius:1.1rem;border:1px solid color-mix(in srgb,var(--blood) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--blood) 14%,var(--card)),var(--card) 72%);box-shadow:0 18px 44px -26px var(--glow);cursor:pointer;transition:transform .18s,box-shadow .18s}
 .unread-card:hover{transform:translateY(-2px);box-shadow:0 24px 52px -24px var(--glow)}
 .unread-pip{min-width:2.5rem;height:2.5rem;padding:0 .55rem;border-radius:.8rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ff5257,var(--blood-deep));color:#fff;font-weight:800;font-size:1.05rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -10px var(--glow);font-variant-numeric:tabular-nums}
@@ -139,6 +140,9 @@ button.chip{cursor:pointer}
 button.chip:hover{filter:brightness(1.2)}
 .chip-on{background:var(--brass);color:var(--bg);border-color:var(--brass)}
 .chip-xs{padding:.1rem .45rem;font-size:.56rem}
+#room-code-badge{min-width:0;flex:0 1 auto;overflow:hidden}
+#room-code-display{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:400px){ #room-code-badge{display:none !important} }
 .avatar-ring{width:2.6rem;height:2.6rem;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--brass-soft);transition:border-color .2s}
 .progress-track{height:.6rem;background:var(--track);border-radius:999px;box-shadow:inset 0 1px 3px rgba(0,0,0,.3);overflow:hidden}
 .progress-fill{height:100%;position:relative;overflow:hidden;border-radius:999px;background:linear-gradient(90deg,var(--blood-deep),var(--blood-bright));transition:width .7s cubic-bezier(.22,1,.36,1)}
@@ -346,13 +350,12 @@ button,.btn,.icon-btn,.chip,.link-btn,.link-danger,.swatch,.name-edit-btn,a,labe
 <div id="main-view" class="min-h-screen relative z-10 hidden">
 <header class="app-header sticky top-0 z-40">
 <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-2 min-w-0">
+<div class="header-left">
 <svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg>
 <span class="font-display t-brass tracking-[0.28em] text-xs uppercase truncate">M&S</span>
 <span id="room-code-badge" class="chip chip-brass chip-xs hidden"><span class="sync-dot" data-sync-dot></span><span id="room-code-display"></span></span>
-<button class="unread-pill" data-unread-pill style="display:none" onclick="openChat('main')"><span data-unread-pill-n>0</span> nuovi</button>
 </div>
-<div class="flex items-center gap-2 shrink-0">
+<div class="header-tools">
 <button onclick="openHistory('main')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
 <button onclick="openChat('main')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span class="chat-badge" data-chat-badge style="display:none">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
@@ -404,8 +407,8 @@ button,.btn,.icon-btn,.chip,.link-btn,.link-danger,.swatch,.name-edit-btn,a,labe
 
 <div id="history-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0"><div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0"><button onclick="closeHistory()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Storico</p><p id="history-sub" class="text-xs t-faint truncate"></p></div></div>
-<div class="flex items-center gap-2 shrink-0">
+<div class="header-left"><button onclick="closeHistory()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Storico</p><p id="history-sub" class="text-xs t-faint truncate"></p></div></div>
+<div class="header-tools">
 <button onclick="openChat('history')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span class="chat-badge" data-chat-badge style="display:none">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
 <button onclick="openAccountModal()" class="icon-btn" title="Account" aria-label="Account"><span data-account-initial class="font-display text-sm">M</span></button>
@@ -435,8 +438,8 @@ button,.btn,.icon-btn,.chip,.link-btn,.link-danger,.swatch,.name-edit-btn,a,labe
 
 <div id="chat-view" class="hidden h-[100dvh] flex flex-col relative z-10">
 <header class="app-header shrink-0"><div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0"><button onclick="closeChat()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Chat</p><p id="chat-title-names" class="text-xs t-faint truncate"></p></div></div>
-<div class="flex items-center gap-2 shrink-0">
+<div class="header-left"><button onclick="closeChat()" class="icon-btn" title="Indietro" aria-label="Indietro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="min-w-0"><p class="font-display t-brass tracking-[0.25em] text-xs uppercase">Chat</p><p id="chat-title-names" class="text-xs t-faint truncate"></p></div></div>
+<div class="header-tools">
 <button onclick="toggleChatSound()" class="icon-btn" data-sound-btn title="Suono notifiche" aria-label="Suono notifiche"></button>
 <button onclick="openHistory('chat')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
@@ -554,8 +557,8 @@ button,.btn,.icon-btn,.chip,.link-btn,.link-danger,.swatch,.name-edit-btn,a,labe
 
 <div id="admin-view" class="hidden min-h-screen relative z-10">
 <header class="app-header sticky top-0 z-40"><div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-<div class="flex items-center gap-3 min-w-0"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni</span></div>
-<div class="flex items-center gap-2 shrink-0">
+<div class="header-left"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" class="shrink-0"><circle cx="24" cy="24" r="15" stroke="var(--brass)" stroke-width="6"/></svg><span class="font-display t-brass tracking-[0.3em] text-xs uppercase truncate">Impostazioni</span></div>
+<div class="header-tools">
 <button onclick="openHistory('settings')" class="icon-btn" title="Storico" aria-label="Storico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.5 8.5 0 006 6"/><path d="M3 3.5V7h3.5"/><path d="M12 8v4.5l3 1.8"/></svg></button>
 <button onclick="openChat('settings')" class="icon-btn" data-chat-btn title="Chat" aria-label="Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-5 3 1.5-4.5A8 8 0 013 12a8 8 0 018-8h2a8 8 0 018 8z"/></svg><span class="chat-badge" data-chat-badge style="display:none">0</span></button>
 <button data-pause-btn onclick="pauseGame()" class="btn btn-safe btn-sm" title="Safeword"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span class="hidden sm:inline">Safeword</span></button>
@@ -1073,10 +1076,6 @@ document.querySelectorAll("[data-chat-btn]").forEach(b=>{
 b.classList.toggle("has-unread",n>0);
 const t=n>0?("Chat · "+n+" non letti"):"Chat";
 b.title=t;b.setAttribute("aria-label",t);
-});
-document.querySelectorAll("[data-unread-pill]").forEach(p=>{
-p.style.display=n>0?"inline-flex":"none";
-const s=p.querySelector("[data-unread-pill-n]");if(s)s.textContent=label;
 });
 const wrap=$("unread-card-wrap");
 if(wrap){
